@@ -97,7 +97,7 @@ public class RoninEntity extends AbstractIllager {
         super.registerGoals();
         
         // Basic AI goals
-        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(this));
         
         // Patrol gating goal - makes patrols cautious and watch from distance
         this.goalSelector.addGoal(1, new PatrolCautiousEngagementGoal(this));
@@ -117,8 +117,7 @@ public class RoninEntity extends AbstractIllager {
         // Targeting
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this).setAlertOthers());  // Removed AbstractIllager.class so it retaliates against ALL attackers
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, IronGolem.class, true));
+        // Villager and iron golem targeting removed - Ronin is passive toward villages, same as Samurai clans
         
         // Target all clan samurai/ashigaru/sohei using entity type tags
         this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.Mob.class, 10, true, false, 
@@ -239,6 +238,15 @@ public class RoninEntity extends AbstractIllager {
 
     public boolean hasRangedWeapon() {
         return this.getMainHandItem().getItem() == Items.BOW;
+    }
+
+    @Override
+    public boolean isAlliedTo(Entity other) {
+        if (other == null) return false;
+        // Treat iron golems as allies so they won't retaliate/target Ronin
+        if (other instanceof IronGolem) return true;
+        if (other instanceof RoninEntity) return true;
+        return super.isAlliedTo(other);
     }
     
     @Override

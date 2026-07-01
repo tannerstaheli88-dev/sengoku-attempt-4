@@ -13,8 +13,8 @@ import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.phys.Vec3;
-import com.shioh.sengoku.entity.BanditEntity;
 import com.shioh.sengoku.entity.RoninEntity;
+import com.shioh.sengoku.entity.BanditEntity;
 import com.shioh.sengoku.entity.OnikumaEntity;
 import com.shioh.sengoku.entity.SarugamiEntity;
 import com.shioh.sengoku.entity.HitotsumeNyudoEntity;
@@ -269,13 +269,22 @@ private void choosePath() {
 private boolean isValidThreat(LivingEntity entity) {
     if (entity == villager) return false;
     if (!entity.isAlive()) return false;
+    if (entity instanceof com.shioh.sengoku.entity.RoninEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.SatomiSamuraiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.SatomiAshigaruEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.SatomiSoheiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.KobayakawaSamuraiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.KobayakawaSamuraiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.KobayakawaSoheiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.TakedaSamuraiEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.TakedaAshigaruEntity) return false;
+    if (entity instanceof com.shioh.sengoku.entity.TakedaSoheiEntity) return false;
 
     boolean isThreatType = entity instanceof AbstractSkeleton
         || entity instanceof Spider
         || entity instanceof AbstractIllager
         || entity instanceof Zombie
         || entity instanceof BanditEntity
-        || entity instanceof RoninEntity
         || entity instanceof OnikumaEntity
         || entity instanceof SarugamiEntity
         || entity instanceof HitotsumeNyudoEntity;
