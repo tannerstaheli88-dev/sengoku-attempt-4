@@ -1,0 +1,632 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import java.util.Optional;
+import java.util.UUID;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+
+public class cgh
+extends bul
+implements btt,
+buo<jm<cgi>> {
+    private static final ajw<Boolean> ch = aka.a(cgh.class, ajy.k);
+    private static final ajw<Integer> ci = aka.a(cgh.class, ajy.b);
+    private static final ajw<Integer> cj = aka.a(cgh.class, ajy.b);
+    private static final ajw<jm<cgi>> ck = aka.a(cgh.class, ajy.y);
+    public static final Predicate<btn> cg = $$0 -> {
+        bsx<?> $$1 = $$0.am();
+        return $$1 == bsx.aJ || $$1 == bsx.aG || $$1 == bsx.Q;
+    };
+    private static final float cl = 8.0f;
+    private static final float cm = 40.0f;
+    private static final float cn = 0.125f;
+    private float co;
+    private float cp;
+    private boolean cq;
+    private boolean cr;
+    private float cs;
+    private float ct;
+    private static final bqc cu = azp.a(20, 39);
+    @Nullable
+    private UUID cv;
+
+    public cgh(bsx<? extends cgh> $$0, dcw $$1) {
+        super((bsx<? extends bul>)$$0, $$1);
+        this.b(false, false);
+        this.a(epv.f, -1.0f);
+        this.a(epv.g, -1.0f);
+    }
+
+    @Override
+    protected void B() {
+        this.bW.a(1, new cag(this));
+        this.bW.a(1, new bul.a(1.5, awg.G));
+        this.bW.a(2, new cbr(this));
+        this.bW.a(3, new a<chl>(this, chl.class, 24.0f, 1.5, 1.5));
+        this.bW.a(4, new cas(this, 0.4f));
+        this.bW.a(5, new caw(this, 1.0, true));
+        this.bW.a(6, new cak(this, 1.0, 10.0f, 2.0f));
+        this.bW.a(7, new bzy(this, 1.0));
+        this.bW.a(8, new cbz(this, 1.0));
+        this.bW.a(9, new bzu(this, 8.0f));
+        this.bW.a(10, new cau(this, cmx.class, 8.0f));
+        this.bW.a(10, new cbh(this));
+        this.bX.a(1, new ccj(this));
+        this.bX.a(2, new cck(this));
+        this.bX.a(3, new cce(this, new Class[0]).a(new Class[0]));
+        this.bX.a(4, new ccf<cmx>(this, cmx.class, 10, true, false, this::a_));
+        this.bX.a(5, new cci<cfe>(this, cfe.class, false, cg));
+        this.bX.a(6, new cci<cgf>(this, cgf.class, false, cgf.cc));
+        this.bX.a(7, new ccf<cjl>((btp)this, cjl.class, false));
+        this.bX.a(8, new ccl<cgh>(this, true));
+    }
+
+    public akr gu() {
+        cgi $$0 = this.gv().a();
+        if (this.s()) {
+            return $$0.b();
+        }
+        if (this.ad_()) {
+            return $$0.c();
+        }
+        return $$0.a();
+    }
+
+    public jm<cgi> gv() {
+        return this.ao.a(ck);
+    }
+
+    public void i(jm<cgi> $$0) {
+        this.ao.a(ck, $$0);
+    }
+
+    public static buv.a gw() {
+        return btp.C().a(buw.v, 0.3f).a(buw.s, 8.0).a(buw.c, 4.0);
+    }
+
+    @Override
+    protected void a(aka.a $$0) {
+        super.a($$0);
+        ka $$1 = this.dQ();
+        jz<cgi> $$2 = $$1.d(lu.m);
+        $$0.a(ck, (jm)$$2.b(cgj.j).or($$2::a).orElseThrow());
+        $$0.a(ch, false);
+        $$0.a(ci, cti.o.a());
+        $$0.a(cj, 0);
+    }
+
+    @Override
+    protected void b(jd $$0, dtc $$1) {
+        this.a(avp.CT, 0.15f, 1.0f);
+    }
+
+    @Override
+    public void b(ub $$0) {
+        super.b($$0);
+        $$0.a("CollarColor", (byte)this.gz().a());
+        this.gv().e().ifPresent($$1 -> $$0.a("variant", $$1.a().toString()));
+        this.a_($$0);
+    }
+
+    @Override
+    public void a(ub $$02) {
+        super.a($$02);
+        Optional.ofNullable(akr.c($$02.l("variant"))).map($$0 -> akq.a(lu.m, $$0)).flatMap($$0 -> this.dQ().d(lu.m).b((akq<cgi>)$$0)).ifPresent(this::i);
+        if ($$02.b("CollarColor", 99)) {
+            this.a(cti.a($$02.h("CollarColor")));
+        }
+        this.a(this.dO(), $$02);
+    }
+
+    @Override
+    @Nullable
+    public buh a(ddl $$0, bqp $$1, btr $$2, @Nullable buh $$3) {
+        jm<cgi> $$7;
+        jm<ddw> $$4 = $$0.t(this.do());
+        if ($$3 instanceof b) {
+            b $$5 = (b)$$3;
+            jm<cgi> $$6 = $$5.a;
+        } else {
+            $$7 = cgj.a(this.dQ(), $$4);
+            $$3 = new b($$7);
+        }
+        this.i($$7);
+        return super.a($$0, $$1, $$2, $$3);
+    }
+
+    @Override
+    protected avo v() {
+        if (this.ad_()) {
+            return avp.CO;
+        }
+        if (this.ah.a(3) == 0) {
+            if (this.s() && this.ew() < 20.0f) {
+                return avp.CU;
+            }
+            return avp.CR;
+        }
+        return avp.CM;
+    }
+
+    @Override
+    protected avo d(brk $$0) {
+        if (this.g($$0)) {
+            return avp.CK;
+        }
+        return avp.CQ;
+    }
+
+    @Override
+    protected avo n_() {
+        return avp.CN;
+    }
+
+    @Override
+    protected float fa() {
+        return 0.4f;
+    }
+
+    @Override
+    public void m_() {
+        super.m_();
+        if (!this.dO().B && this.cq && !this.cr && !this.gg() && this.aF()) {
+            this.cr = true;
+            this.cs = 0.0f;
+            this.ct = 0.0f;
+            this.dO().a((bsr)this, (byte)8);
+        }
+        if (!this.dO().B) {
+            this.a((aqu)this.dO(), true);
+        }
+    }
+
+    @Override
+    public void l() {
+        super.l();
+        if (!this.bE()) {
+            return;
+        }
+        this.cp = this.co;
+        this.co = this.gB() ? (this.co += (1.0f - this.co) * 0.4f) : (this.co += (0.0f - this.co) * 0.4f);
+        if (this.bh()) {
+            this.cq = true;
+            if (this.cr && !this.dO().B) {
+                this.dO().a((bsr)this, (byte)56);
+                this.gC();
+            }
+        } else if ((this.cq || this.cr) && this.cr) {
+            if (this.cs == 0.0f) {
+                this.a(avp.CS, this.fa(), (this.ah.i() - this.ah.i()) * 0.2f + 1.0f);
+                ((bsr)this).a((jm<dxz>)dxz.u);
+            }
+            this.ct = this.cs;
+            this.cs += 0.05f;
+            if (this.ct >= 2.0f) {
+                this.cq = false;
+                this.cr = false;
+                this.ct = 0.0f;
+                this.cs = 0.0f;
+            }
+            if (this.cs > 0.4f) {
+                float $$0 = (float)this.dv();
+                int $$1 = (int)(ayo.a((this.cs - 0.4f) * (float)Math.PI) * 7.0f);
+                exc $$2 = this.dr();
+                for (int $$3 = 0; $$3 < $$1; ++$$3) {
+                    float $$4 = (this.ah.i() * 2.0f - 1.0f) * this.dj() * 0.5f;
+                    float $$5 = (this.ah.i() * 2.0f - 1.0f) * this.dj() * 0.5f;
+                    this.dO().a(lm.am, this.dt() + (double)$$4, (double)($$0 + 0.8f), this.dz() + (double)$$5, $$2.c, $$2.d, $$2.e);
+                }
+            }
+        }
+    }
+
+    private void gC() {
+        this.cr = false;
+        this.cs = 0.0f;
+        this.ct = 0.0f;
+    }
+
+    @Override
+    public void a(brk $$0) {
+        this.cq = false;
+        this.cr = false;
+        this.ct = 0.0f;
+        this.cs = 0.0f;
+        super.a($$0);
+    }
+
+    public boolean gx() {
+        return this.cq;
+    }
+
+    public float H(float $$0) {
+        return Math.min(0.75f + ayo.i($$0, this.ct, this.cs) / 2.0f * 0.25f, 1.0f);
+    }
+
+    public float g(float $$0, float $$1) {
+        float $$2 = (ayo.i($$0, this.ct, this.cs) + $$1) / 1.8f;
+        if ($$2 < 0.0f) {
+            $$2 = 0.0f;
+        } else if ($$2 > 1.0f) {
+            $$2 = 1.0f;
+        }
+        return ayo.a($$2 * (float)Math.PI) * ayo.a($$2 * (float)Math.PI * 11.0f) * 0.15f * (float)Math.PI;
+    }
+
+    public float I(float $$0) {
+        return ayo.i($$0, this.cp, this.co) * 0.15f * (float)Math.PI;
+    }
+
+    @Override
+    public int ac() {
+        if (this.x()) {
+            return 20;
+        }
+        return super.ac();
+    }
+
+    @Override
+    public boolean a(brk $$0, float $$1) {
+        if (this.b($$0)) {
+            return false;
+        }
+        if (!this.dO().B) {
+            this.z(false);
+        }
+        return super.a($$0, $$1);
+    }
+
+    @Override
+    public boolean d(bsy $$0) {
+        return true;
+    }
+
+    @Override
+    protected void f(brk $$0, float $$1) {
+        if (!this.g($$0)) {
+            super.f($$0, $$1);
+            return;
+        }
+        cuq $$2 = this.fO();
+        int $$3 = $$2.n();
+        int $$4 = $$2.o();
+        $$2.a(ayo.f($$1), (btn)this, bsy.g);
+        if (bsp.b.a($$3, $$4) != bsp.b.a(this.fO())) {
+            this.a(avp.CJ);
+            dcw dcw2 = this.dO();
+            if (dcw2 instanceof aqu) {
+                aqu $$5 = (aqu)dcw2;
+                $$5.a(new li(lm.S, cut.oq.w()), this.dt(), this.dv() + 1.0, this.dz(), 20, 0.2, 0.1, 0.2, 0.1);
+            }
+        }
+    }
+
+    private boolean g(brk $$0) {
+        return this.gA() && !$$0.a(awg.C);
+    }
+
+    @Override
+    protected void t() {
+        if (this.s()) {
+            this.f(buw.s).a(40.0);
+            this.v(40.0f);
+        } else {
+            this.f(buw.s).a(8.0);
+        }
+    }
+
+    @Override
+    protected void b(brk $$0, float $$1) {
+        this.a($$0, $$1, bsy.g);
+    }
+
+    /*
+     * Enabled force condition propagation
+     * Lifted jumps to return sites
+     */
+    @Override
+    public bqr b(cmx $$0, bqq $$1) {
+        cuq $$2 = $$0.b($$1);
+        cul $$3 = $$2.g();
+        if (!(!this.dO().B || this.o_() && this.o($$2))) {
+            boolean $$4 = this.j($$0) || this.s() || $$2.a(cut.rz) && !this.s() && !this.ad_();
+            return $$4 ? bqr.c : bqr.e;
+        }
+        if (this.s()) {
+            if (this.o($$2) && this.ew() < this.eN()) {
+                $$2.a(1, (btn)$$0);
+                cpr $$5 = $$2.a(kq.v);
+                float $$6 = $$5 != null ? (float)$$5.b() : 1.0f;
+                this.c(2.0f * $$6);
+                return bqr.a(this.dO().x_());
+            }
+            if ($$3 instanceof ctj) {
+                ctj $$7 = (ctj)$$3;
+                if (this.j($$0)) {
+                    cti $$8 = $$7.c();
+                    if ($$8 == this.gz()) return super.b($$0, $$1);
+                    this.a($$8);
+                    $$2.a(1, (btn)$$0);
+                    return bqr.a;
+                }
+            }
+            if ($$2.a(cut.or) && this.j($$0) && this.fO().e() && !this.o_()) {
+                this.m($$2.c(1));
+                $$2.a(1, (btn)$$0);
+                return bqr.a;
+            }
+            if ($$2.a(cut.rV) && this.j($$0) && this.gA() && (!dae.a(this.fO(), dad.E) || $$0.f())) {
+                $$2.a(1, (btn)$$0, cgh.d($$1));
+                this.a(avp.az);
+                cuq $$9 = this.fO();
+                this.m(cuq.l);
+                this.b($$9);
+                return bqr.a;
+            }
+            if (csh.h.a().d().get().a($$2) && this.x() && this.gA() && this.j($$0) && this.fO().m()) {
+                $$2.h(1);
+                this.a(avp.CL);
+                cuq $$10 = this.fO();
+                int $$11 = (int)((float)$$10.o() * 0.125f);
+                $$10.b(Math.max(0, $$10.n() - $$11));
+                return bqr.a;
+            }
+            bqr $$12 = super.b($$0, $$1);
+            if ($$12.a() || !this.j($$0)) return $$12;
+            this.z(!this.gk());
+            this.bn = false;
+            this.bV.n();
+            this.h((btn)null);
+            return bqr.b;
+        }
+        if (!$$2.a(cut.rz) || this.ad_()) return super.b($$0, $$1);
+        $$2.a(1, (btn)$$0);
+        this.g($$0);
+        return bqr.a;
+    }
+
+    private void g(cmx $$0) {
+        if (this.ah.a(3) == 0) {
+            this.a($$0);
+            this.bV.n();
+            this.h((btn)null);
+            this.z(true);
+            this.dO().a((bsr)this, (byte)7);
+        } else {
+            this.dO().a((bsr)this, (byte)6);
+        }
+    }
+
+    @Override
+    public void b(byte $$0) {
+        if ($$0 == 8) {
+            this.cr = true;
+            this.cs = 0.0f;
+            this.ct = 0.0f;
+        } else if ($$0 == 56) {
+            this.gC();
+        } else {
+            super.b($$0);
+        }
+    }
+
+    public float gy() {
+        if (this.ad_()) {
+            return 1.5393804f;
+        }
+        if (this.s()) {
+            float $$0 = this.eN();
+            float $$1 = ($$0 - this.ew()) / $$0;
+            return (0.55f - $$1 * 0.4f) * (float)Math.PI;
+        }
+        return 0.62831855f;
+    }
+
+    @Override
+    public boolean o(cuq $$0) {
+        return $$0.a(awn.ad);
+    }
+
+    @Override
+    public int fN() {
+        return 8;
+    }
+
+    @Override
+    public int a() {
+        return this.ao.a(cj);
+    }
+
+    @Override
+    public void a(int $$0) {
+        this.ao.a(cj, $$0);
+    }
+
+    @Override
+    public void c() {
+        this.a(cu.a(this.ah));
+    }
+
+    @Override
+    @Nullable
+    public UUID b() {
+        return this.cv;
+    }
+
+    @Override
+    public void a(@Nullable UUID $$0) {
+        this.cv = $$0;
+    }
+
+    public cti gz() {
+        return cti.a(this.ao.a(ci));
+    }
+
+    public boolean gA() {
+        return this.fO().a(cut.or);
+    }
+
+    @Override
+    private void a(cti $$0) {
+        this.ao.a(ci, $$0.a());
+    }
+
+    @Nullable
+    public cgh b(aqu $$0, bsl $$1) {
+        cgh $$2 = bsx.bs.a($$0);
+        if ($$2 != null && $$1 instanceof cgh) {
+            cgh $$3 = (cgh)$$1;
+            if (this.ah.h()) {
+                $$2.i(this.gv());
+            } else {
+                $$2.i($$3.gv());
+            }
+            if (this.s()) {
+                $$2.b(this.aa_());
+                $$2.b(true, true);
+                if (this.ah.h()) {
+                    $$2.a(this.gz());
+                } else {
+                    $$2.a($$3.gz());
+                }
+            }
+        }
+        return $$2;
+    }
+
+    public void A(boolean $$0) {
+        this.ao.a(ch, $$0);
+    }
+
+    /*
+     * WARNING - void declaration
+     */
+    @Override
+    public boolean a(cfe $$0) {
+        void $$2;
+        if ($$0 == this) {
+            return false;
+        }
+        if (!this.s()) {
+            return false;
+        }
+        if (!($$0 instanceof cgh)) {
+            return false;
+        }
+        cgh $$1 = (cgh)$$0;
+        if (!$$2.s()) {
+            return false;
+        }
+        if ($$2.x()) {
+            return false;
+        }
+        return this.gs() && $$2.gs();
+    }
+
+    public boolean gB() {
+        return this.ao.a(ch);
+    }
+
+    @Override
+    public boolean a(btn $$0, btn $$1) {
+        bul $$6;
+        chi $$5;
+        if ($$0 instanceof cjp || $$0 instanceof cjx || $$0 instanceof ciw) {
+            return false;
+        }
+        if ($$0 instanceof cgh) {
+            cgh $$2 = (cgh)$$0;
+            return !$$2.s() || $$2.T_() != $$1;
+        }
+        if ($$0 instanceof cmx) {
+            cmx $$4;
+            cmx $$3 = (cmx)$$0;
+            if ($$1 instanceof cmx && !($$4 = (cmx)$$1).a($$3)) {
+                return false;
+            }
+        }
+        if ($$0 instanceof chi && ($$5 = (chi)$$0).gz()) {
+            return false;
+        }
+        return !($$0 instanceof bul) || !($$6 = (bul)$$0).s();
+    }
+
+    @Override
+    public boolean y() {
+        return !this.ad_();
+    }
+
+    @Override
+    public exc cM() {
+        return new exc(0.0, 0.6f * this.cL(), this.dj() * 0.4f);
+    }
+
+    public static boolean c(bsx<cgh> $$0, dcx $$1, btr $$2, jd $$3, ayw $$4) {
+        return $$1.a_($$3.e()).a(awe.cg) && cgh.a($$1, $$3);
+    }
+
+    @Override
+    @Nullable
+    public /* synthetic */ bsl a(aqu aqu2, bsl bsl2) {
+        return this.b(aqu2, bsl2);
+    }
+
+    @Override
+    public /* synthetic */ Object d() {
+        return this.gv();
+    }
+
+    @Override
+    public /* synthetic */ void a(Object object) {
+        this.i((jm)object);
+    }
+
+    class a<T extends btn>
+    extends bzt<T> {
+        private final cgh j;
+
+        public a(cgh $$0, Class<T> $$1, float $$2, double $$3, double $$4) {
+            super($$0, $$1, $$2, $$3, $$4);
+            this.j = $$0;
+        }
+
+        @Override
+        public boolean b() {
+            if (super.b() && this.b instanceof chl) {
+                return !this.j.s() && this.a((chl)this.b);
+            }
+            return false;
+        }
+
+        private boolean a(chl $$0) {
+            return $$0.go() >= cgh.this.ah.a(5);
+        }
+
+        @Override
+        public void d() {
+            cgh.this.h((btn)null);
+            super.d();
+        }
+
+        @Override
+        public void a() {
+            cgh.this.h((btn)null);
+            super.a();
+        }
+    }
+
+    public static class b
+    extends bsl.a {
+        public final jm<cgi> a;
+
+        public b(jm<cgi> $$0) {
+            super(false);
+            this.a = $$0;
+        }
+    }
+}
+

@@ -1,0 +1,60 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.brigadier.StringReader
+ *  com.mojang.brigadier.arguments.ArgumentType
+ *  com.mojang.brigadier.context.CommandContext
+ *  com.mojang.brigadier.exceptions.CommandSyntaxException
+ *  com.mojang.brigadier.exceptions.DynamicCommandExceptionType
+ */
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import java.util.Arrays;
+import java.util.Collection;
+
+public class fu
+implements ArgumentType<akr> {
+    private static final Collection<String> a = Arrays.asList("foo", "foo:bar", "012");
+    private static final DynamicCommandExceptionType b = new DynamicCommandExceptionType($$0 -> wz.b("advancement.advancementNotFound", $$0));
+    private static final DynamicCommandExceptionType c = new DynamicCommandExceptionType($$0 -> wz.b("recipe.notFound", $$0));
+
+    public static fu a() {
+        return new fu();
+    }
+
+    public static ag a(CommandContext<et> $$0, String $$1) throws CommandSyntaxException {
+        akr $$2 = fu.c($$0, $$1);
+        ag $$3 = ((et)$$0.getSource()).l().aE().a($$2);
+        if ($$3 == null) {
+            throw b.create((Object)$$2);
+        }
+        return $$3;
+    }
+
+    public static czb<?> b(CommandContext<et> $$0, String $$1) throws CommandSyntaxException {
+        czd $$2 = ((et)$$0.getSource()).l().aJ();
+        akr $$3 = fu.c($$0, $$1);
+        return $$2.a($$3).orElseThrow(() -> c.create((Object)$$3));
+    }
+
+    public static akr c(CommandContext<et> $$0, String $$1) {
+        return (akr)$$0.getArgument($$1, akr.class);
+    }
+
+    public akr a(StringReader $$0) throws CommandSyntaxException {
+        return akr.a($$0);
+    }
+
+    public Collection<String> getExamples() {
+        return a;
+    }
+
+    public /* synthetic */ Object parse(StringReader stringReader) throws CommandSyntaxException {
+        return this.a(stringReader);
+    }
+}
+

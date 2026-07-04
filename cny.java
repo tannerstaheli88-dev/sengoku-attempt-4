@@ -1,0 +1,64 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class cny
+extends cnw {
+    private static final bsu b = bsu.c(0.0f, 0.0f);
+
+    public cny(bsx<? extends cny> $$0, dcw $$1) {
+        super((bsx<? extends cnw>)$$0, $$1);
+    }
+
+    public cny(dcw $$0, btn $$1) {
+        super((bsx<? extends cnw>)bsx.C, $$1, $$0);
+    }
+
+    public cny(dcw $$0, double $$1, double $$2, double $$3) {
+        super((bsx<? extends cnw>)bsx.C, $$1, $$2, $$3, $$0);
+    }
+
+    @Override
+    public void b(byte $$0) {
+        if ($$0 == 3) {
+            double $$1 = 0.08;
+            for (int $$2 = 0; $$2 < 8; ++$$2) {
+                this.dO().a(new li(lm.S, this.p()), this.dt(), this.dv(), this.dz(), ((double)this.ah.i() - 0.5) * 0.08, ((double)this.ah.i() - 0.5) * 0.08, ((double)this.ah.i() - 0.5) * 0.08);
+            }
+        }
+    }
+
+    @Override
+    protected void a(ewz $$0) {
+        super.a($$0);
+        $$0.a().a(this.dP().b((bsr)this, this.s()), 0.0f);
+    }
+
+    @Override
+    protected void a(exa $$0) {
+        super.a($$0);
+        if (!this.dO().B) {
+            if (this.ah.a(8) == 0) {
+                int $$1 = 1;
+                if (this.ah.a(32) == 0) {
+                    $$1 = 4;
+                }
+                for (int $$2 = 0; $$2 < $$1; ++$$2) {
+                    cfj $$3 = bsx.t.a(this.dO());
+                    if ($$3 == null) continue;
+                    $$3.c_(-24000);
+                    $$3.b(this.dt(), this.dv(), this.dz(), this.dE(), 0.0f);
+                    if (!$$3.a(b)) break;
+                    this.dO().b($$3);
+                }
+            }
+            this.dO().a((bsr)this, (byte)3);
+            this.aq();
+        }
+    }
+
+    @Override
+    protected cul t() {
+        return cut.qR;
+    }
+}
+

@@ -13,16 +13,20 @@
               "Name": "minecraft:dirt"
             }
           },
-          "foliage_placer": {
-            "type": "minecraft:mega_pine_foliage_placer",
-            "offset": 1,
-            "radius": 2,
-            "crown_height": {
-              "type": "minecraft:uniform",
-              "min_inclusive": 3,
-              "max_inclusive": 6
-            }
-          },
+    "foliage_placer": {
+      "type": "minecraft:mega_pine_foliage_placer",
+      "crown_height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 3,
+        "max_inclusive": 8
+      },
+      "offset": 1,
+      "radius": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 0,
+        "max_inclusive": 1
+      }
+    },
           "foliage_provider": {
             "type": "minecraft:weighted_state_provider",
             "entries": [
@@ -53,7 +57,7 @@
           "ignore_vines": true,
           "minimum_size": {
             "type": "minecraft:two_layers_feature_size",
-            "limit": 0,
+            "limit": 2,
             "lower_size": 0,
             "min_clipped_height": 16,
             "upper_size": 0

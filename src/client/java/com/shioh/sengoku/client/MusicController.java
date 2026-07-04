@@ -62,7 +62,7 @@ public class MusicController {
     private static final int YOMI_REPLAY_INTERVAL = 6200; // 8 minutes
     private static final int COMBAT_YOMI_REPLAY_INTERVAL = 1200; // used to be 3200
     private static final int RUINS_REPLAY_INTERVAL = 3800; // 8 minutes
-    private static final int VILLAGE_REPLAY_INTERVAL = 7600; // 8 minutes
+    private static final int VILLAGE_REPLAY_INTERVAL = 5000; // 8 minutes
     private static final int CASTLE_REPLAY_INTERVAL = 3100; // 8 minutes
     private static final int CASTLE_COMBAT_REPLAY_INTERVAL = 1200; // used to be 3500
     private static final int COMBAT_BASIC_REPLAY_INTERVAL = 1200; // used to be 4000

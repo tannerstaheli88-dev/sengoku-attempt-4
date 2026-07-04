@@ -1,0 +1,83 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  it.unimi.dsi.fastutil.booleans.BooleanConsumer
+ */
+import it.unimi.dsi.fastutil.booleans.BooleanConsumer;
+
+public class fnl
+extends fod {
+    private static final wz a = wz.c("addServer.enterName");
+    private static final wz b = wz.c("addServer.enterIp");
+    private fim c;
+    private final BooleanConsumer r;
+    private final fzt s;
+    private fiv u;
+    private fiv v;
+    private final fod w;
+
+    public fnl(fod $$0, BooleanConsumer $$1, fzt $$2) {
+        super(wz.c("addServer.title"));
+        this.w = $$0;
+        this.r = $$1;
+        this.s = $$2;
+    }
+
+    @Override
+    protected void aT_() {
+        this.v = new fiv(this.o, this.m / 2 - 100, 66, 200, 20, wz.c("addServer.enterName"));
+        this.v.a(this.s.a);
+        this.v.b((String $$0) -> this.C());
+        this.d(this.v);
+        this.u = new fiv(this.o, this.m / 2 - 100, 106, 200, 20, wz.c("addServer.enterIp"));
+        this.u.f(128);
+        this.u.a(this.s.b);
+        this.u.b((String $$0) -> this.C());
+        this.d(this.u);
+        this.c(fit.a(fzt.a::a).a((fzt.a)fzt.a.values()).a(this.s.b()).a(this.m / 2 - 100, this.n / 4 + 72, 200, 20, wz.c("addServer.resourcePack"), ($$0, $$1) -> this.s.a((fzt.a)((Object)$$1))));
+        this.c = this.c(fim.a(wz.c("addServer.add"), (fim $$0) -> this.m()).a(this.m / 2 - 100, this.n / 4 + 96 + 18, 200, 20).a());
+        this.c(fim.a(wy.e, (fim $$0) -> this.r.accept(false)).a(this.m / 2 - 100, this.n / 4 + 120 + 18, 200, 20).a());
+        this.C();
+    }
+
+    @Override
+    protected void aI_() {
+        this.b(this.v);
+    }
+
+    @Override
+    public void a(fgo $$0, int $$1, int $$2) {
+        String $$3 = this.u.a();
+        String $$4 = this.v.a();
+        this.b($$0, $$1, $$2);
+        this.u.a($$3);
+        this.v.a($$4);
+    }
+
+    private void m() {
+        this.s.a = this.v.a();
+        this.s.b = this.u.a();
+        this.r.accept(true);
+    }
+
+    @Override
+    public void d() {
+        this.l.a(this.w);
+    }
+
+    private void C() {
+        this.c.j = gax.b(this.u.a()) && !this.v.a().isEmpty();
+    }
+
+    @Override
+    public void a(fhz $$0, int $$1, int $$2, float $$3) {
+        super.a($$0, $$1, $$2, $$3);
+        $$0.a(this.o, this.k, this.m / 2, 17, 0xFFFFFF);
+        $$0.b(this.o, a, this.m / 2 - 100 + 1, 53, 0xA0A0A0);
+        $$0.b(this.o, b, this.m / 2 - 100 + 1, 94, 0xA0A0A0);
+        this.v.a($$0, $$1, $$2, $$3);
+        this.u.a($$0, $$1, $$2, $$3);
+    }
+}
+

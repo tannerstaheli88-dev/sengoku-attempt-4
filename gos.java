@@ -1,0 +1,31 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class gos<T extends cmx>
+extends gov<T, fwp<T>> {
+    private final fwk a;
+
+    public gos(gmf<T, fwp<T>> $$0, fyg $$1) {
+        super($$0);
+        this.a = new fwk($$1.a(fyj.aH));
+    }
+
+    @Override
+    public void a(fbi $$0, gez $$1, int $$2, T $$3, float $$4, float $$5, float $$6, float $$7, float $$8, float $$9) {
+        this.a($$0, $$1, $$2, $$3, $$4, $$5, $$8, $$9, true);
+        this.a($$0, $$1, $$2, $$3, $$4, $$5, $$8, $$9, false);
+    }
+
+    private void a(fbi $$02, gez $$1, int $$2, T $$3, float $$4, float $$5, float $$6, float $$7, boolean $$8) {
+        ub $$9 = $$8 ? ((cmx)$$3).gp() : ((cmx)$$3).gq();
+        bsx.a($$9.l("id")).filter($$0 -> $$0 == bsx.ax).ifPresent($$10 -> {
+            $$02.a();
+            $$02.a($$8 ? 0.4f : -0.4f, $$3.cb() ? -1.3f : -1.5f, 0.0f);
+            cfu.b $$11 = cfu.b.a($$9.h("Variant"));
+            fbm $$12 = $$1.getBuffer(this.a.a(glw.a($$11)));
+            this.a.a($$02, $$12, $$2, gqc.d, $$4, $$5, $$6, $$7, $$2.ai);
+            $$02.b();
+        });
+    }
+}
+

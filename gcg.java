@@ -1,0 +1,37 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class gcg
+extends gcl {
+    gcg(fzf $$0, double $$1, double $$2, double $$3) {
+        super($$0, $$1, $$2, $$3, 0.0, 0.0, 0.0);
+        this.t = 8;
+    }
+
+    @Override
+    public void a() {
+        for (int $$0 = 0; $$0 < 6; ++$$0) {
+            double $$1 = this.g + (this.r.j() - this.r.j()) * 4.0;
+            double $$2 = this.h + (this.r.j() - this.r.j()) * 4.0;
+            double $$3 = this.i + (this.r.j() - this.r.j()) * 4.0;
+            this.c.a(lm.w, $$1, $$2, $$3, (double)((float)this.s / (float)this.t), 0.0, 0.0);
+        }
+        ++this.s;
+        if (this.s == this.t) {
+            this.k();
+        }
+    }
+
+    public static class a
+    implements gcq<lq> {
+        public gcn a(lq $$0, fzf $$1, double $$2, double $$3, double $$4, double $$5, double $$6, double $$7) {
+            return new gcg($$1, $$2, $$3, $$4);
+        }
+
+        @Override
+        public /* synthetic */ gcn createParticle(lk lk2, fzf fzf2, double d2, double d3, double d4, double d5, double d6, double d7) {
+            return this.a((lq)lk2, fzf2, d2, d3, d4, d5, d6, d7);
+        }
+    }
+}
+

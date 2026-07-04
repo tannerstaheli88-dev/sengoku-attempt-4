@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -21,9 +20,6 @@ public class PatrolMusicSync {
     private static final TagKey<EntityType<?>> RONIN_ELITE_TAG =
             TagKey.create(Registries.ENTITY_TYPE,
                     ResourceLocation.parse("minecraft:initiate_ronin_music_elite"));
-    private static final TagKey<Structure> CASTLE_TAG =
-            TagKey.create(Registries.STRUCTURE,
-                    ResourceLocation.parse("minecraft:castle_music"));
 
     private static final Map<UUID, Boolean> LAST_SENT = new HashMap<>();
     private static final Map<UUID, Integer> AGGRO_HOLD_TICKS = new HashMap<>();
@@ -34,6 +30,24 @@ public class PatrolMusicSync {
         if ((tickCounter = (tickCounter + 1) % 20) != 0) return;
 
         for (ServerPlayer player : level.players()) {
+
+            // Hard rule: no patrol music inside any castle_music structure.
+            // Uses CastleMusicSync's own tracked state as the single source of
+            // truth, instead of an independent geometry check — two different
+            // checks (piece-level vs structure-bounding-box) can disagree at
+            // boundaries and cause patrol music to override castle ambience.
+            boolean insideCastle = CastleMusicSync.isInsideCastle(player.getUUID());
+
+            if (insideCastle) {
+                AGGRO_HOLD_TICKS.put(player.getUUID(), 0);
+                Boolean last = LAST_SENT.get(player.getUUID());
+                if (last == null || last) {
+                    LAST_SENT.put(player.getUUID(), false);
+                    ServerPlayNetworking.send(player, new PatrolMusicPayload(false));
+                }
+                continue;
+            }
+
             int aggroCount = 0;
             boolean eliteTriggered = false;
 
@@ -108,15 +122,6 @@ public class PatrolMusicSync {
             AGGRO_HOLD_TICKS.put(player.getUUID(), Math.max(0, holdTicks));
 
             active = active || holdTicks > 0;
-
-            // Block patrol music if inside a castle
-            boolean insideCastle =
-                    level.structureManager()
-                         .getStructureWithPieceAt(player.blockPosition(), CASTLE_TAG)
-                         .isValid();
-            if (insideCastle) {
-                active = false;
-            }
 
             if (last == null || last != active) {
                 LAST_SENT.put(player.getUUID(), active);

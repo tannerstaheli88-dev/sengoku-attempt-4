@@ -1,0 +1,33 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  it.unimi.dsi.fastutil.doubles.DoubleList
+ */
+import it.unimi.dsi.fastutil.doubles.DoubleList;
+
+public class ext
+extends exv {
+    private final exv b;
+    private final ji.a c;
+    private static final DoubleList d = new exi(1);
+
+    public ext(exv $$0, ji.a $$1, int $$2) {
+        super(ext.a($$0.a, $$1, $$2));
+        this.b = $$0;
+        this.c = $$1;
+    }
+
+    private static exl a(exl $$0, ji.a $$1, int $$2) {
+        return new exu($$0, $$1.a($$2, 0, 0), $$1.a(0, $$2, 0), $$1.a(0, 0, $$2), $$1.a($$2 + 1, $$0.a, $$0.a), $$1.a($$0.b, $$2 + 1, $$0.b), $$1.a($$0.c, $$0.c, $$2 + 1));
+    }
+
+    @Override
+    public DoubleList a(ji.a $$0) {
+        if ($$0 == this.c) {
+            return d;
+        }
+        return this.b.a($$0);
+    }
+}
+

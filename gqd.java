@@ -1,0 +1,46 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
+import javax.annotation.Nullable;
+
+public class gqd
+extends gqe {
+    @Nullable
+    private CompletableFuture<gqe.a> f;
+
+    public gqd(aue $$0, akr $$1, Executor $$2) {
+        super($$1);
+        this.f = CompletableFuture.supplyAsync(() -> gqe.a.a($$0, $$1), $$2);
+    }
+
+    @Override
+    protected gqe.a b(aue $$0) {
+        if (this.f != null) {
+            gqe.a $$1 = this.f.join();
+            this.f = null;
+            return $$1;
+        }
+        return gqe.a.a($$0, this.e);
+    }
+
+    public CompletableFuture<Void> d() {
+        return this.f == null ? CompletableFuture.completedFuture(null) : this.f.thenApply($$0 -> null);
+    }
+
+    @Override
+    public void a(gqm $$0, aue $$1, akr $$2, Executor $$3) {
+        this.f = CompletableFuture.supplyAsync(() -> gqe.a.a($$1, this.e), ad.g());
+        this.f.thenRunAsync(() -> $$0.a(this.e, (gpw)this), gqd.a($$3));
+    }
+
+    private static Executor a(Executor $$0) {
+        return $$1 -> $$0.execute(() -> RenderSystem.recordRenderCall($$1::run));
+    }
+}
+

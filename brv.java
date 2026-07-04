@@ -1,0 +1,46 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  org.joml.Vector3f
+ */
+import java.util.function.ToIntFunction;
+import org.joml.Vector3f;
+
+class brv
+extends brx {
+    private final float c;
+    private final ToIntFunction<ayw> d;
+
+    protected brv(bry $$0, int $$1, float $$2, ToIntFunction<ayw> $$3) {
+        super($$0, $$1, lm.G);
+        this.c = $$2;
+        this.d = $$3;
+    }
+
+    @Override
+    public void a(btn $$0, int $$1, brk $$2, float $$3) {
+        if ($$0.dR().i() <= this.c) {
+            int $$4 = this.d.applyAsInt($$0.dR());
+            for (int $$5 = 0; $$5 < $$4; ++$$5) {
+                this.a($$0.dO(), $$0, $$0.dt(), $$0.dv() + (double)$$0.dk() / 2.0, $$0.dz());
+            }
+        }
+    }
+
+    private void a(dcw $$0, btn $$1, double $$2, double $$3, double $$4) {
+        ckk $$5 = bsx.aM.a($$0);
+        if ($$5 == null) {
+            return;
+        }
+        ayw $$6 = $$1.dR();
+        float $$7 = 1.5707964f;
+        float $$8 = ayo.b($$6, -1.5707964f, 1.5707964f);
+        Vector3f $$9 = $$1.bM().j().mul(0.3f).mul(1.0f, 1.5f, 1.0f).rotateY($$8);
+        $$5.b($$2, $$3, $$4, $$0.E_().i() * 360.0f, 0.0f);
+        $$5.i(new exc($$9));
+        $$0.b($$5);
+        $$5.a(avp.wZ);
+    }
+}
+

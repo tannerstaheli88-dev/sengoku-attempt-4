@@ -1,0 +1,86 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.base.Predicates
+ *  com.mojang.serialization.MapCodec
+ */
+import com.google.common.base.Predicates;
+import com.mojang.serialization.MapCodec;
+import java.util.function.Predicate;
+
+public class din
+extends dfy {
+    public static final MapCodec<din> a = din.b(din::new);
+    public static final dtw b = dju.aE;
+    public static final dtt c = dts.h;
+    protected static final exv d = dfy.a(0.0, 0.0, 0.0, 16.0, 13.0, 16.0);
+    protected static final exv e = dfy.a(4.0, 13.0, 4.0, 12.0, 16.0, 12.0);
+    protected static final exv f = exs.a(d, e);
+    private static dth g;
+
+    public MapCodec<din> a() {
+        return a;
+    }
+
+    public din(dtb.d $$0) {
+        super($$0);
+        this.k((dtc)((dtc)((dtc)this.E.b()).a(b, ji.c)).a(c, false));
+    }
+
+    @Override
+    protected boolean f_(dtc $$0) {
+        return true;
+    }
+
+    @Override
+    protected exv a(dtc $$0, dcc $$1, jd $$2, exh $$3) {
+        return $$0.c(c) != false ? f : d;
+    }
+
+    @Override
+    public dtc a(cyd $$0) {
+        return (dtc)((dtc)this.o().a(b, $$0.g().g())).a(c, false);
+    }
+
+    @Override
+    protected boolean c_(dtc $$0) {
+        return true;
+    }
+
+    @Override
+    protected int a(dtc $$0, dcw $$1, jd $$2) {
+        if ($$0.c(c).booleanValue()) {
+            return 15;
+        }
+        return 0;
+    }
+
+    @Override
+    protected dtc a(dtc $$0, dmm $$1) {
+        return (dtc)$$0.a(b, $$1.a($$0.c(b)));
+    }
+
+    @Override
+    protected dtc a(dtc $$0, dkv $$1) {
+        return $$0.a($$1.a($$0.c(b)));
+    }
+
+    @Override
+    protected void a(dtd.a<dfy, dtc> $$0) {
+        $$0.a(b, c);
+    }
+
+    public static dth b() {
+        if (g == null) {
+            g = dti.a().a("?vvv?", ">???<", ">???<", ">???<", "?^^^?").a('?', dtg.a(dtl.a)).a('^', dtg.a(dtl.a(dga.fy).a(c, (Predicate<Object>)Predicates.equalTo((Object)true)).a(b, (Predicate<Object>)Predicates.equalTo((Object)ji.d)))).a('>', dtg.a(dtl.a(dga.fy).a(c, (Predicate<Object>)Predicates.equalTo((Object)true)).a(b, (Predicate<Object>)Predicates.equalTo((Object)ji.e)))).a('v', dtg.a(dtl.a(dga.fy).a(c, (Predicate<Object>)Predicates.equalTo((Object)true)).a(b, (Predicate<Object>)Predicates.equalTo((Object)ji.c)))).a('<', dtg.a(dtl.a(dga.fy).a(c, (Predicate<Object>)Predicates.equalTo((Object)true)).a(b, (Predicate<Object>)Predicates.equalTo((Object)ji.f)))).b();
+        }
+        return g;
+    }
+
+    @Override
+    protected boolean a(dtc $$0, ept $$1) {
+        return false;
+    }
+}
+

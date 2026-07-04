@@ -39,6 +39,16 @@ public class YukiOnnaPatrolSpawner implements CustomSpawner {
     private static final int MIN_SPAWN_DISTANCE = 150;
     private static final long SPAWN_RECORD_LIFETIME = 1000; // 5 minutes
 
+    // --- One-time per-weather-event spawn roll ---
+    // Tracks whether it was raining last tick, per dimension, so we can detect the
+    // false->true edge (start of a rain/thunder event) and the true->false edge (end of it).
+    private static final Map<ResourceKey<Level>, Boolean> rainingLastTick = new ConcurrentHashMap<>();
+    // Caches the outcome of the one-time roll for the CURRENT weather event, per dimension.
+    // Absent = no decision made yet for the current (non-raining) state.
+    // Present + true = she's allowed to attempt a spawn sometime during this storm.
+    // Present + false = she already lost her roll for this storm; don't re-roll until it ends.
+    private static final Map<ResourceKey<Level>, Boolean> weatherSpawnAllowed = new ConcurrentHashMap<>();
+
     private static class SpawnRecord {
         final BlockPos pos;
         final long time;
@@ -65,6 +75,35 @@ public static void recordDeath(ServerLevel level, long time) {
         } catch (Throwable ignored) {}
     }
 
+    /**
+     * Detects the start/end of a rain or thunder weather event for this dimension and,
+     * on the tick rain starts, performs a single roll deciding whether Yuki Onna is
+     * "in play" for the entire duration of that storm. The result is cached until the
+     * weather clears, at which point it's discarded so the next storm gets a fresh roll.
+     *
+     * @return true if Yuki Onna is allowed to attempt a spawn during the current weather.
+     */
+    private boolean updateWeatherRollAndCheck(ServerLevel level, RandomSource random, SengokuConfig config) {
+        ResourceKey<Level> dim = level.dimension();
+        boolean currentlyRaining = level.isRaining();
+        boolean wasRaining = rainingLastTick.getOrDefault(dim, false);
+
+        if (currentlyRaining && !wasRaining) {
+            // Rain (or thunder) just started: roll once for the whole event.
+            double weatherMultiplier = level.isThundering() ? 1.0D : 0.5D;
+            double effectiveChance = Math.min(config.yukiOnnaSpawnChance * weatherMultiplier, 1.0D);
+            boolean allowed = random.nextDouble() < effectiveChance;
+            weatherSpawnAllowed.put(dim, allowed);
+            sengokuFabric.LOGGER.debug("YukiOnnaPatrolSpawner: new weather event started, one-time roll={} (chance={})", allowed, effectiveChance);
+        } else if (!currentlyRaining && wasRaining) {
+            // Weather cleared: forget the old decision so the next storm rolls fresh.
+            weatherSpawnAllowed.remove(dim);
+        }
+
+        rainingLastTick.put(dim, currentlyRaining);
+        return weatherSpawnAllowed.getOrDefault(dim, false);
+    }
+
     @Override
     public int tick(ServerLevel level, boolean spawnHostiles, boolean spawnPassives) {
         if (!spawnHostiles) return 0;
@@ -76,6 +115,13 @@ public static void recordDeath(ServerLevel level, long time) {
         RandomSource random = level.random;
         long currentTime = level.getGameTime();
         SengokuConfig config = SengokuConfig.getInstance();
+
+        // Always update the weather edge-detection, even if we bail out early below,
+        // so a storm that starts/ends while other checks are failing still gets tracked.
+        boolean weatherRollPassed = updateWeatherRollAndCheck(level, random, config);
+        if (!weatherRollPassed) {
+            return 0;
+        }
 
         // Respect the spawn-based cooldown window before another attempt.
         try {
@@ -137,17 +183,12 @@ public static void recordDeath(ServerLevel level, long time) {
         }
 
         BlockPos immutablePos = spawnPos.immutable();
-        double weatherMultiplier = level.isThundering()
-                ? 1.0D
-                : (level.isRaining() && getPrecipitationAt(level, immutablePos) != Biome.Precipitation.NONE ? 0.9D : 0.0D);
-        if (weatherMultiplier <= 0.0D) {
-            sengokuFabric.LOGGER.debug("YukiOnnaPatrolSpawner: no rain/thunder at {}", immutablePos);
-            return 0;
-        }
 
-        double effectiveChance = Math.min(config.yukiOnnaSpawnChance * weatherMultiplier, 1.0D);
-        if (random.nextDouble() >= effectiveChance) {
-            sengokuFabric.LOGGER.debug("YukiOnnaPatrolSpawner: spawn chance roll failed (chance={})", effectiveChance);
+        // Require precipitation (rain/snow) at the spawn position specifically, or a thunderstorm.
+        // (The one-time roll above only checked global dimension weather; this still confirms
+        // the chosen position itself is actually experiencing precipitation, e.g. not a desert biome.)
+        if (!level.isThundering() && !(level.isRaining() && getPrecipitationAt(level, immutablePos) != Biome.Precipitation.NONE)) {
+            sengokuFabric.LOGGER.debug("YukiOnnaPatrolSpawner: no precipitation at {} (isRainingAt={}, isThundering={})", immutablePos, level.isRainingAt(immutablePos), level.isThundering());
             return 0;
         }
 
@@ -177,12 +218,8 @@ public static void recordDeath(ServerLevel level, long time) {
             return 0;
         }
 
-        // Require precipitation (rain/snow) at the spawn position or a thunderstorm
-        if (!level.isThundering() && !(level.isRaining() && getPrecipitationAt(level, immutablePos) != Biome.Precipitation.NONE)) {
-            sengokuFabric.LOGGER.debug("YukiOnnaPatrolSpawner: no precipitation at {} (isRainingAt={}, isThundering={})", immutablePos, level.isRainingAt(immutablePos), level.isThundering());
-            return 0;
-        }
-        // Random delay gate: only attempt ~10% of eligible ticks to avoid instant predictable spawns
+        // Random delay gate: spreads out exactly WHEN during the storm she spawns, now that
+        // "whether she spawns at all this storm" was already decided by the one-time weather roll.
         if (random.nextDouble() >= 0.001) {
             return 0;
         }

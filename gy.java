@@ -1,0 +1,124 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.brigadier.ImmutableStringReader
+ *  com.mojang.brigadier.StringReader
+ *  com.mojang.brigadier.exceptions.CommandSyntaxException
+ */
+import com.mojang.brigadier.ImmutableStringReader;
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+
+public class gy
+implements gr {
+    private final gx a;
+    private final gx b;
+    private final gx c;
+
+    public gy(gx $$0, gx $$1, gx $$2) {
+        this.a = $$0;
+        this.b = $$1;
+        this.c = $$2;
+    }
+
+    @Override
+    public exc a(et $$0) {
+        exc $$1 = $$0.d();
+        return new exc(this.a.a($$1.c), this.b.a($$1.d), this.c.a($$1.e));
+    }
+
+    @Override
+    public exb b(et $$0) {
+        exb $$1 = $$0.k();
+        return new exb((float)this.a.a($$1.i), (float)this.b.a($$1.j));
+    }
+
+    @Override
+    public boolean a() {
+        return this.a.a();
+    }
+
+    @Override
+    public boolean b() {
+        return this.b.a();
+    }
+
+    @Override
+    public boolean c() {
+        return this.c.a();
+    }
+
+    public boolean equals(Object $$0) {
+        if (this == $$0) {
+            return true;
+        }
+        if (!($$0 instanceof gy)) {
+            return false;
+        }
+        gy $$1 = (gy)$$0;
+        if (!this.a.equals($$1.a)) {
+            return false;
+        }
+        if (!this.b.equals($$1.b)) {
+            return false;
+        }
+        return this.c.equals($$1.c);
+    }
+
+    public static gy a(StringReader $$0) throws CommandSyntaxException {
+        int $$1 = $$0.getCursor();
+        gx $$2 = gx.a($$0);
+        if (!$$0.canRead() || $$0.peek() != ' ') {
+            $$0.setCursor($$1);
+            throw gw.a.createWithContext((ImmutableStringReader)$$0);
+        }
+        $$0.skip();
+        gx $$3 = gx.a($$0);
+        if (!$$0.canRead() || $$0.peek() != ' ') {
+            $$0.setCursor($$1);
+            throw gw.a.createWithContext((ImmutableStringReader)$$0);
+        }
+        $$0.skip();
+        gx $$4 = gx.a($$0);
+        return new gy($$2, $$3, $$4);
+    }
+
+    public static gy a(StringReader $$0, boolean $$1) throws CommandSyntaxException {
+        int $$2 = $$0.getCursor();
+        gx $$3 = gx.a($$0, $$1);
+        if (!$$0.canRead() || $$0.peek() != ' ') {
+            $$0.setCursor($$2);
+            throw gw.a.createWithContext((ImmutableStringReader)$$0);
+        }
+        $$0.skip();
+        gx $$4 = gx.a($$0, false);
+        if (!$$0.canRead() || $$0.peek() != ' ') {
+            $$0.setCursor($$2);
+            throw gw.a.createWithContext((ImmutableStringReader)$$0);
+        }
+        $$0.skip();
+        gx $$5 = gx.a($$0, $$1);
+        return new gy($$3, $$4, $$5);
+    }
+
+    public static gy a(double $$0, double $$1, double $$2) {
+        return new gy(new gx(false, $$0), new gx(false, $$1), new gx(false, $$2));
+    }
+
+    public static gy a(exb $$0) {
+        return new gy(new gx(false, $$0.i), new gx(false, $$0.j), new gx(true, 0.0));
+    }
+
+    public static gy d() {
+        return new gy(new gx(true, 0.0), new gx(true, 0.0), new gx(true, 0.0));
+    }
+
+    public int hashCode() {
+        int $$0 = this.a.hashCode();
+        $$0 = 31 * $$0 + this.b.hashCode();
+        $$0 = 31 * $$0 + this.c.hashCode();
+        return $$0;
+    }
+}
+

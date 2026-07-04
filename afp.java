@@ -1,0 +1,93 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class afp
+implements zg<abu> {
+    public static final yx<wk, afp> a = zg.a(afp::a, afp::new);
+    public static final float b = 8.0f;
+    private final jm<avo> c;
+    private final avq d;
+    private final int e;
+    private final int f;
+    private final int g;
+    private final float h;
+    private final float i;
+    private final long j;
+
+    public afp(jm<avo> $$0, avq $$1, double $$2, double $$3, double $$4, float $$5, float $$6, long $$7) {
+        this.c = $$0;
+        this.d = $$1;
+        this.e = (int)($$2 * 8.0);
+        this.f = (int)($$3 * 8.0);
+        this.g = (int)($$4 * 8.0);
+        this.h = $$5;
+        this.i = $$6;
+        this.j = $$7;
+    }
+
+    private afp(wk $$0) {
+        this.c = (jm)avo.d.decode($$0);
+        this.d = $$0.b(avq.class);
+        this.e = $$0.readInt();
+        this.f = $$0.readInt();
+        this.g = $$0.readInt();
+        this.h = $$0.readFloat();
+        this.i = $$0.readFloat();
+        this.j = $$0.readLong();
+    }
+
+    @Override
+    private void a(wk $$0) {
+        avo.d.encode($$0, this.c);
+        $$0.a(this.d);
+        $$0.p(this.e);
+        $$0.p(this.f);
+        $$0.p(this.g);
+        $$0.a(this.h);
+        $$0.a(this.i);
+        $$0.b(this.j);
+    }
+
+    @Override
+    public zi<afp> a() {
+        return agg.aS;
+    }
+
+    @Override
+    public void a(abu $$0) {
+        $$0.a(this);
+    }
+
+    public jm<avo> b() {
+        return this.c;
+    }
+
+    public avq e() {
+        return this.d;
+    }
+
+    public double f() {
+        return (float)this.e / 8.0f;
+    }
+
+    public double g() {
+        return (float)this.f / 8.0f;
+    }
+
+    public double h() {
+        return (float)this.g / 8.0f;
+    }
+
+    public float i() {
+        return this.h;
+    }
+
+    public float j() {
+        return this.i;
+    }
+
+    public long k() {
+        return this.j;
+    }
+}
+

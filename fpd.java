@@ -1,0 +1,82 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class fpd
+extends fos {
+    private final dqr u;
+    private fit<dqr.a> v;
+    private fit<Boolean> w;
+    private fit<Boolean> x;
+    private dqr.a y = dqr.a.c;
+    private boolean z;
+    private boolean A;
+
+    public fpd(dqr $$0) {
+        this.u = $$0;
+    }
+
+    @Override
+    dbx m() {
+        return this.u.b();
+    }
+
+    @Override
+    int C() {
+        return 135;
+    }
+
+    @Override
+    protected void aT_() {
+        super.aT_();
+        this.v = this.c(fit.a((T $$0) -> switch ($$0) {
+            default -> throw new MatchException(null, null);
+            case dqr.a.a -> wz.c("advMode.mode.sequence");
+            case dqr.a.b -> wz.c("advMode.mode.auto");
+            case dqr.a.c -> wz.c("advMode.mode.redstone");
+        }).a((dqr.a)dqr.a.values()).a().a(this.y).a(this.m / 2 - 50 - 100 - 4, 165, 100, 20, wz.c("advMode.mode"), ($$0, $$1) -> {
+            this.y = $$1;
+        }));
+        this.w = this.c(fit.a(wz.c("advMode.mode.conditional"), wz.c("advMode.mode.unconditional")).a().a(this.z).a(this.m / 2 - 50, 165, 100, 20, wz.c("advMode.type"), ($$0, $$1) -> {
+            this.z = $$1;
+        }));
+        this.x = this.c(fit.a(wz.c("advMode.mode.autoexec.bat"), wz.c("advMode.mode.redstoneTriggered")).a().a(this.A).a(this.m / 2 + 50 + 4, 165, 100, 20, wz.c("advMode.triggering"), ($$0, $$1) -> {
+            this.A = $$1;
+        }));
+        this.f(false);
+    }
+
+    private void f(boolean $$0) {
+        this.c.j = $$0;
+        this.s.j = $$0;
+        this.v.j = $$0;
+        this.w.j = $$0;
+        this.x.j = $$0;
+    }
+
+    public void E() {
+        dbx $$0 = this.u.b();
+        this.a.a($$0.m());
+        boolean $$1 = $$0.p();
+        this.y = this.u.l();
+        this.z = this.u.u();
+        this.A = this.u.d();
+        this.s.a(Boolean.valueOf($$1));
+        this.v.a(this.y);
+        this.w.a((Boolean)this.z);
+        this.x.a((Boolean)this.A);
+        this.c($$1);
+        this.f(true);
+    }
+
+    @Override
+    public void a(fgo $$0, int $$1, int $$2) {
+        super.a($$0, $$1, $$2);
+        this.f(true);
+    }
+
+    @Override
+    protected void a(dbx $$0) {
+        this.l.L().b(new ahw(jd.a($$0.g()), this.a.a(), this.y, $$0.p(), this.z, this.A));
+    }
+}
+

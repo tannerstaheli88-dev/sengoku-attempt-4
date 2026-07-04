@@ -1,0 +1,58 @@
+Summary for C:\Users\Tanner Staheli\.gradle\caches\fabric-loom\1.21.1\minecraft-client.jar
+Decompiled with CFR 0.152
+
+
+bt
+----------------------------
+
+a(bsr )
+  Unable to fully structure code
+
+
+uh
+----------------------------
+
+c(java.io.DataInput uv uk )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Tried to end blocks [8[CASE], 4[SWITCH]], but top level block is 9[SWITCH]
+
+
+amt
+----------------------------
+
+a(T java.util.List<T> java.util.function.Function<T, T> java.util.function.IntPredicate com.mojang.brigadier.context.ContextChain<T> ub ht<T> amt$a<T, java.util.Collection<ig<T>>> hn )
+  Exception : org.benf.cfr.reader.util.ConfusedCFRException: Started 2 blocks at once
+
+
+arq
+----------------------------
+
+a(aqb dcd )
+  Unable to fully structure code
+
+
+ayf
+----------------------------
+
+a(java.nio.file.Path java.net.URL java.util.Map<java.lang.String, java.lang.String> com.google.common.hash.HashFunction com.google.common.hash.HashCode int java.net.Proxy ayf$a )
+  Loose catch block
+
+
+btn
+----------------------------
+
+m_()
+  Unable to fully structure code
+
+
+cfy
+----------------------------
+
+b(aqu bsl )
+  Unable to fully structure code
+
+
+edq
+----------------------------
+
+a(dcx ejj java.util.Set<jd> java.util.Set<jd> java.util.Set<jd> )
+  Unable to fully structure code

@@ -1,0 +1,188 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import java.util.Optional;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+
+public class eqe {
+    private static final int c = 2;
+    public static final int a = 21;
+    private static final int d = 3;
+    public static final int b = 21;
+    private static final dtb.f e = ($$0, $$1, $$2) -> $$0.a(dga.co);
+    private static final float f = 4.0f;
+    private static final double g = 1.0;
+    private final dcx h;
+    private final ji.a i;
+    private final ji j;
+    private int k;
+    @Nullable
+    private jd l;
+    private int m;
+    private final int n;
+
+    public static Optional<eqe> a(dcx $$02, jd $$1, ji.a $$2) {
+        return eqe.a($$02, $$1, (eqe $$0) -> $$0.a() && $$0.k == 0, $$2);
+    }
+
+    public static Optional<eqe> a(dcx $$0, jd $$1, Predicate<eqe> $$2, ji.a $$3) {
+        Optional<eqe> $$4 = Optional.of(new eqe($$0, $$1, $$3)).filter($$2);
+        if ($$4.isPresent()) {
+            return $$4;
+        }
+        ji.a $$5 = $$3 == ji.a.a ? ji.a.c : ji.a.a;
+        return Optional.of(new eqe($$0, $$1, $$5)).filter($$2);
+    }
+
+    public eqe(dcx $$0, jd $$1, ji.a $$2) {
+        this.h = $$0;
+        this.i = $$2;
+        this.j = $$2 == ji.a.a ? ji.e : ji.d;
+        this.l = this.a($$1);
+        if (this.l == null) {
+            this.l = $$1;
+            this.n = 1;
+            this.m = 1;
+        } else {
+            this.n = this.d();
+            if (this.n > 0) {
+                this.m = this.e();
+            }
+        }
+    }
+
+    @Nullable
+    private jd a(jd $$0) {
+        int $$1 = Math.max(this.h.I_(), $$0.v() - 21);
+        while ($$0.v() > $$1 && eqe.a(this.h.a_($$0.e()))) {
+            $$0 = $$0.e();
+        }
+        ji $$2 = this.j.g();
+        int $$3 = this.a($$0, $$2) - 1;
+        if ($$3 < 0) {
+            return null;
+        }
+        return $$0.a($$2, $$3);
+    }
+
+    private int d() {
+        int $$0 = this.a(this.l, this.j);
+        if ($$0 < 2 || $$0 > 21) {
+            return 0;
+        }
+        return $$0;
+    }
+
+    private int a(jd $$0, ji $$1) {
+        jd.a $$2 = new jd.a();
+        for (int $$3 = 0; $$3 <= 21; ++$$3) {
+            $$2.g($$0).c($$1, $$3);
+            dtc $$4 = this.h.a_($$2);
+            if (!eqe.a($$4)) {
+                if (!e.test($$4, this.h, $$2)) break;
+                return $$3;
+            }
+            dtc $$5 = this.h.a_($$2.c(ji.a));
+            if (!e.test($$5, this.h, $$2)) break;
+        }
+        return 0;
+    }
+
+    private int e() {
+        jd.a $$0 = new jd.a();
+        int $$1 = this.a($$0);
+        if ($$1 < 3 || $$1 > 21 || !this.a($$0, $$1)) {
+            return 0;
+        }
+        return $$1;
+    }
+
+    private boolean a(jd.a $$0, int $$1) {
+        for (int $$2 = 0; $$2 < this.n; ++$$2) {
+            jd.a $$3 = $$0.g(this.l).c(ji.b, $$1).c(this.j, $$2);
+            if (e.test(this.h.a_($$3), this.h, $$3)) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private int a(jd.a $$0) {
+        for (int $$1 = 0; $$1 < 21; ++$$1) {
+            $$0.g(this.l).c(ji.b, $$1).c(this.j, -1);
+            if (!e.test(this.h.a_($$0), this.h, $$0)) {
+                return $$1;
+            }
+            $$0.g(this.l).c(ji.b, $$1).c(this.j, this.n);
+            if (!e.test(this.h.a_($$0), this.h, $$0)) {
+                return $$1;
+            }
+            for (int $$2 = 0; $$2 < this.n; ++$$2) {
+                $$0.g(this.l).c(ji.b, $$1).c(this.j, $$2);
+                dtc $$3 = this.h.a_($$0);
+                if (!eqe.a($$3)) {
+                    return $$1;
+                }
+                if (!$$3.a(dga.ed)) continue;
+                ++this.k;
+            }
+        }
+        return 21;
+    }
+
+    private static boolean a(dtc $$0) {
+        return $$0.i() || $$0.a(awe.aL) || $$0.a(dga.ed);
+    }
+
+    public boolean a() {
+        return this.l != null && this.n >= 2 && this.n <= 21 && this.m >= 3 && this.m <= 21;
+    }
+
+    public void b() {
+        dtc $$0 = (dtc)dga.ed.o().a(dlc.b, this.i);
+        jd.c(this.l, this.l.a(ji.b, this.m - 1).a(this.j, this.n - 1)).forEach($$1 -> this.h.a((jd)$$1, $$0, 18));
+    }
+
+    public boolean c() {
+        return this.a() && this.k == this.n * this.m;
+    }
+
+    public static exc a(l.a $$0, ji.a $$1, exc $$2, bsu $$3) {
+        double $$12;
+        double $$9;
+        double $$4 = (double)$$0.b - (double)$$3.a();
+        double $$5 = (double)$$0.c - (double)$$3.b();
+        jd $$6 = $$0.a;
+        if ($$4 > 0.0) {
+            double $$7 = (double)$$6.a($$1) + (double)$$3.a() / 2.0;
+            double $$8 = ayo.a(ayo.c($$2.a($$1) - $$7, 0.0, $$4), 0.0, 1.0);
+        } else {
+            $$9 = 0.5;
+        }
+        if ($$5 > 0.0) {
+            ji.a $$10 = ji.a.b;
+            double $$11 = ayo.a(ayo.c($$2.a($$10) - (double)$$6.a($$10), 0.0, $$5), 0.0, 1.0);
+        } else {
+            $$12 = 0.0;
+        }
+        ji.a $$13 = $$1 == ji.a.a ? ji.a.c : ji.a.a;
+        double $$14 = $$2.a($$13) - ((double)$$6.a($$13) + 0.5);
+        return new exc($$9, $$12, $$14);
+    }
+
+    public static exc a(exc $$0, aqu $$12, bsr $$2, bsu $$3) {
+        if ($$3.a() > 4.0f || $$3.b() > 4.0f) {
+            return $$0;
+        }
+        double $$4 = (double)$$3.b() / 2.0;
+        exc $$5 = $$0.b(0.0, $$4, 0.0);
+        exv $$6 = exs.a(ewx.a($$5, $$3.a(), 0.0, $$3.a()).b(0.0, 1.0, 0.0).g(1.0E-6));
+        Optional<exc> $$7 = $$12.a($$2, $$6, $$5, (double)$$3.a(), (double)$$3.b(), (double)$$3.a());
+        Optional<exc> $$8 = $$7.map($$1 -> $$1.a(0.0, $$4, 0.0));
+        return $$8.orElse($$0);
+    }
+}
+

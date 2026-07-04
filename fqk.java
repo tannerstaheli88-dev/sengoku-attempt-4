@@ -1,0 +1,66 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.authlib.yggdrasil.ProfileResult
+ */
+import com.mojang.authlib.yggdrasil.ProfileResult;
+import java.lang.invoke.MethodHandle;
+import java.lang.runtime.ObjectMethods;
+import java.util.List;
+
+public class fqk
+implements fqn {
+    private static final int a = 10;
+    private static final int b = 2;
+    private final List<ProfileResult> c;
+
+    public fqk(a $$0) {
+        this.c = $$0.a();
+    }
+
+    @Override
+    public int a() {
+        return this.c.size() * 12 + 2;
+    }
+
+    @Override
+    public int a(fhx $$0) {
+        int $$1 = 0;
+        for (ProfileResult $$2 : this.c) {
+            int $$3 = $$0.b($$2.profile().getName());
+            if ($$3 <= $$1) continue;
+            $$1 = $$3;
+        }
+        return $$1 + 10 + 6;
+    }
+
+    @Override
+    public void a(fhx $$0, int $$1, int $$2, fhz $$3) {
+        for (int $$4 = 0; $$4 < this.c.size(); ++$$4) {
+            ProfileResult $$5 = this.c.get($$4);
+            int $$6 = $$2 + 2 + $$4 * 12;
+            fjl.a($$3, fgo.Q().am().b($$5.profile()), $$1 + 2, $$6, 10);
+            $$3.b($$0, $$5.profile().getName(), $$1 + 10 + 4, $$6 + 2, -1);
+        }
+    }
+
+    public record a(List<ProfileResult> a) implements csa
+    {
+        @Override
+        public final String toString() {
+            return ObjectMethods.bootstrap("toString", new MethodHandle[]{a.class, "profiles", "a"}, this);
+        }
+
+        @Override
+        public final int hashCode() {
+            return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{a.class, "profiles", "a"}, this);
+        }
+
+        @Override
+        public final boolean equals(Object $$0) {
+            return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{a.class, "profiles", "a"}, this, $$0);
+        }
+    }
+}
+

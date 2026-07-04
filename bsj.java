@@ -1,0 +1,25 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+class bsj
+extends brx {
+    protected bsj(bry $$0, int $$1) {
+        super($$0, $$1);
+    }
+
+    @Override
+    public boolean a(btn $$0, int $$1) {
+        $$0.a($$0.dP().q(), 1.0f);
+        return true;
+    }
+
+    @Override
+    public boolean a(int $$0, int $$1) {
+        int $$2 = 40 >> $$1;
+        if ($$2 > 0) {
+            return $$0 % $$2 == 0;
+        }
+        return true;
+    }
+}
+

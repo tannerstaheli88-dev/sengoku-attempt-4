@@ -86,8 +86,10 @@
     "SlotMaxStackMixin",
     "ServerPlayerGameModeMixin",
     "VindicatorGoalMixin",
+    "VindicatorArmPoseMixin",
     "LivingEntityVindicatorParryMixin"
     ,"IronGolemTargetClearMixin"
+    ,"MobWeaponBlockingMixin"
     ,"PolarBearHostilityMixin"
     ,"LevelPreventDeadCoralMixin"
     ,"PigBehaviorMixin"
@@ -109,6 +111,7 @@
     ,"FoxSafeAvoidanceMixin"
     ,"MoonPhaseSpawnMixin"
     ,"LivingEntitySuffocationMixin"
+    ,"VindicatorAlwaysArmedMixin"
   ],
     "core": [
       "FireBlockNetherMixin"

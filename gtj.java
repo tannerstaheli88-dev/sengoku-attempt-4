@@ -1,0 +1,23 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public abstract class gtj
+extends gti
+implements gub {
+    private boolean n;
+
+    protected gtj(avo $$0, avq $$1, ayw $$2) {
+        super($$0, $$1, $$2);
+    }
+
+    @Override
+    public boolean m() {
+        return this.n;
+    }
+
+    protected final void n() {
+        this.n = true;
+        this.i = false;
+    }
+}
+

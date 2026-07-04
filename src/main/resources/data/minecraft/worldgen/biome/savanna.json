@@ -88,6 +88,7 @@
     ],
     [
       "minecraft:glow_lichen",
+	  "shioh:foliage/grass/patch_pampas_grass_transition",
       "minecraft:patch_tall_grass_2",
 	  "shioh:foliage/grass/silver_patch",
 	  "shioh:foliage/trees/secondary/harvest_trees",

@@ -884,6 +884,9 @@
                     }, {
                         "name": "music/game/pokopoko",
                         "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/daytime27",
+                        "stream": true
                     }
                 ],
                 "subtitle": "subtitles.music.day"
@@ -1155,6 +1158,18 @@
                         "stream": true
                     }, {
                         "name": "sengoku:music/day_time/village6",
+                        "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/village7",
+                        "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/village8",
+                        "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/daytime1",
+                        "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/daytime27",
                         "stream": true
                     }
                 ],

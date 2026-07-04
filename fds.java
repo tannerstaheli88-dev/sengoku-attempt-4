@@ -1,0 +1,126 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import com.mojang.blaze3d.systems.RenderSystem;
+import java.util.List;
+import java.util.Set;
+import javax.annotation.Nullable;
+
+public class fds
+extends gwq {
+    private static final wz a = wz.c("mco.selectServer.popup");
+    private static final wz b = wz.c("mco.selectServer.close");
+    private static final akr c = akr.b("popup/background");
+    private static final akr B = akr.b("icon/trial_available");
+    private static final fjz C = new fjz(akr.b("widget/cross_button"), akr.b("widget/cross_button_highlighted"));
+    private static final int D = 236;
+    private static final int E = 34;
+    private static final int F = 6;
+    private static final int G = 195;
+    private static final int H = 152;
+    private static final int I = 4;
+    private static final int J = 10;
+    private static final int K = 320;
+    private static final int L = 172;
+    private static final int M = 100;
+    private static final int N = 99;
+    private static final int O = 100;
+    private static List<akr> P = List.of();
+    private final fod Q;
+    private final boolean R;
+    @Nullable
+    private fim S;
+    private int T;
+    private int U;
+
+    public fds(fod $$0, boolean $$1) {
+        super(a);
+        this.Q = $$0;
+        this.R = $$1;
+    }
+
+    public static void a(aue $$02) {
+        Set<akr> $$1 = $$02.b("textures/gui/images", $$0 -> $$0.a().endsWith(".png")).keySet();
+        P = $$1.stream().filter($$0 -> $$0.b().equals("realms")).toList();
+    }
+
+    @Override
+    protected void aT_() {
+        this.Q.a(this.l, this.m, this.n);
+        if (this.R) {
+            this.S = this.c(fim.a(wz.c("mco.selectServer.trial"), fna.b((fod)this, axj.q)).a(this.E() - 10 - 99, this.F() - 10 - 4 - 40, 99, 20).a());
+        }
+        this.c(fim.a(wz.c("mco.selectServer.buy"), fna.b((fod)this, axj.r)).a(this.E() - 10 - 99, this.F() - 10 - 20, 99, 20).a());
+        fiy $$02 = this.c(new fiy(this.C() + 4, this.D() + 4, 14, 14, C, $$0 -> this.d(), b));
+        $$02.a(fjx.a(b));
+        int $$1 = 142 - (this.R ? 40 : 20);
+        fiw $$2 = new fiw(this.E() - 10 - 100, this.D() + 10, 100, $$1, a, this.o);
+        if ($$2.j()) {
+            $$2.k(100 - $$2.f());
+        }
+        this.c($$2);
+    }
+
+    @Override
+    public void e() {
+        super.e();
+        if (++this.U > 100) {
+            this.U = 0;
+            this.T = (this.T + 1) % P.size();
+        }
+    }
+
+    @Override
+    public void a(fhz $$0, int $$1, int $$2, float $$3) {
+        super.a($$0, $$1, $$2, $$3);
+        if (this.S != null) {
+            fds.a($$0, this.S);
+        }
+    }
+
+    public static void a(fhz $$0, fim $$1) {
+        int $$2 = 8;
+        $$0.c().a();
+        $$0.c().a(0.0f, 0.0f, 110.0f);
+        $$0.a(B, $$1.D() + $$1.y() - 8 - 4, $$1.E() + $$1.w() / 2 - 4, 8, 8);
+        $$0.c().b();
+    }
+
+    @Override
+    public void b(fhz $$0, int $$1, int $$2, float $$3) {
+        this.Q.a($$0, -1, -1, $$3);
+        $$0.e();
+        RenderSystem.clear(256, fgo.a);
+        this.A();
+        this.b($$0);
+        $$0.a(c, this.C(), this.D(), 320, 172);
+        if (!P.isEmpty()) {
+            $$0.a(P.get(this.T), this.C() + 10, this.D() + 10, 0, 0.0f, 0.0f, 195, 152, 195, 152);
+        }
+    }
+
+    private int C() {
+        return (this.m - 320) / 2;
+    }
+
+    private int D() {
+        return (this.n - 172) / 2;
+    }
+
+    private int E() {
+        return this.C() + 320;
+    }
+
+    private int F() {
+        return this.D() + 172;
+    }
+
+    @Override
+    public void d() {
+        this.l.a(this.Q);
+    }
+}
+

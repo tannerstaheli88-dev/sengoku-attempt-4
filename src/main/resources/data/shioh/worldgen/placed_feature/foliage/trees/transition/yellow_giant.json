@@ -9,14 +9,14 @@
     },
     {
       "type": "minecraft:count",
-      "count": 150
+      "count": 50
+    },
+    {
+      "type": "minecraft:count",
+      "count": 10
     },
     {
       "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:heightmap",
-      "heightmap": "WORLD_SURFACE"
     },
     {
       "type": "minecraft:height_range",
@@ -26,8 +26,9 @@
           "absolute": 120
         },
         "min_inclusive": {
-          "absolute": 50
-        }
+          "absolute": 63
+        },
+        "plateau": 0
       }
     },
     {

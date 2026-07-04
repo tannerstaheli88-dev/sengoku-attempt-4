@@ -1,0 +1,521 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import java.util.Objects;
+import java.util.function.BiFunction;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import javax.annotation.Nullable;
+
+public class fiv
+extends fik
+implements fjp {
+    private static final fjz d = new fjz(akr.b("widget/text_field"), akr.b("widget/text_field_highlighted"));
+    public static final int a = -1;
+    public static final int b = 1;
+    private static final int e = 1;
+    private static final int f = -3092272;
+    private static final String m = "_";
+    public static final int c = 0xE0E0E0;
+    private static final int n = 300;
+    private final fhx o;
+    private String p = "";
+    private int q = 32;
+    private boolean r = true;
+    private boolean s = true;
+    private boolean u = true;
+    private int v;
+    private int w;
+    private int x;
+    private int y = 0xE0E0E0;
+    private int z = 0x707070;
+    @Nullable
+    private String A;
+    @Nullable
+    private Consumer<String> B;
+    private Predicate<String> C = Objects::nonNull;
+    private BiFunction<String, Integer, aya> D = ($$0, $$1) -> aya.forward($$0, xw.a);
+    @Nullable
+    private wz E;
+    private long F = ad.c();
+
+    public fiv(fhx $$0, int $$1, int $$2, wz $$3) {
+        this($$0, 0, 0, $$1, $$2, $$3);
+    }
+
+    public fiv(fhx $$0, int $$1, int $$2, int $$3, int $$4, wz $$5) {
+        this($$0, $$1, $$2, $$3, $$4, null, $$5);
+    }
+
+    public fiv(fhx $$02, int $$12, int $$2, int $$3, int $$4, @Nullable fiv $$5, wz $$6) {
+        super($$12, $$2, $$3, $$4, $$6);
+        this.o = $$02;
+        if ($$5 != null) {
+            this.a($$5.a());
+        }
+    }
+
+    public void b(Consumer<String> $$0) {
+        this.B = $$0;
+    }
+
+    public void a(BiFunction<String, Integer, aya> $$0) {
+        this.D = $$0;
+    }
+
+    @Override
+    protected xn aQ_() {
+        wz $$0 = this.z();
+        return wz.a("gui.narrate.editBox", $$0, this.p);
+    }
+
+    public void a(String $$0) {
+        if (!this.C.test($$0)) {
+            return;
+        }
+        this.p = $$0.length() > this.q ? $$0.substring(0, this.q) : $$0;
+        this.c(false);
+        this.i(this.w);
+        this.d($$0);
+    }
+
+    public String a() {
+        return this.p;
+    }
+
+    public String b() {
+        int $$0 = Math.min(this.w, this.x);
+        int $$1 = Math.max(this.w, this.x);
+        return this.p.substring($$0, $$1);
+    }
+
+    public void a(Predicate<String> $$0) {
+        this.C = $$0;
+    }
+
+    public void b(String $$0) {
+        String $$6;
+        int $$1 = Math.min(this.w, this.x);
+        int $$2 = Math.max(this.w, this.x);
+        int $$3 = this.q - this.p.length() - ($$1 - $$2);
+        if ($$3 <= 0) {
+            return;
+        }
+        String $$4 = azl.g($$0);
+        int $$5 = $$4.length();
+        if ($$3 < $$5) {
+            if (Character.isHighSurrogate($$4.charAt($$3 - 1))) {
+                --$$3;
+            }
+            $$4 = $$4.substring(0, $$3);
+            $$5 = $$3;
+        }
+        if (!this.C.test($$6 = new StringBuilder(this.p).replace($$1, $$2, $$4).toString())) {
+            return;
+        }
+        this.p = $$6;
+        this.e($$1 + $$5);
+        this.i(this.w);
+        this.d(this.p);
+    }
+
+    private void d(String $$0) {
+        if (this.B != null) {
+            this.B.accept($$0);
+        }
+    }
+
+    private void q(int $$0) {
+        if (fod.r()) {
+            this.a($$0);
+        } else {
+            this.b($$0);
+        }
+    }
+
+    public void a(int $$0) {
+        if (this.p.isEmpty()) {
+            return;
+        }
+        if (this.x != this.w) {
+            this.b("");
+            return;
+        }
+        this.c(this.d($$0));
+    }
+
+    public void b(int $$0) {
+        this.c(this.r($$0));
+    }
+
+    public void c(int $$0) {
+        int $$2;
+        if (this.p.isEmpty()) {
+            return;
+        }
+        if (this.x != this.w) {
+            this.b("");
+            return;
+        }
+        int $$1 = Math.min($$0, this.w);
+        if ($$1 == ($$2 = Math.max($$0, this.w))) {
+            return;
+        }
+        String $$3 = new StringBuilder(this.p).delete($$1, $$2).toString();
+        if (!this.C.test($$3)) {
+            return;
+        }
+        this.p = $$3;
+        this.b($$1, false);
+    }
+
+    public int d(int $$0) {
+        return this.a($$0, this.e());
+    }
+
+    private int a(int $$0, int $$1) {
+        return this.a($$0, $$1, true);
+    }
+
+    private int a(int $$0, int $$1, boolean $$2) {
+        int $$3 = $$1;
+        boolean $$4 = $$0 < 0;
+        int $$5 = Math.abs($$0);
+        for (int $$6 = 0; $$6 < $$5; ++$$6) {
+            if ($$4) {
+                while ($$2 && $$3 > 0 && this.p.charAt($$3 - 1) == ' ') {
+                    --$$3;
+                }
+                while ($$3 > 0 && this.p.charAt($$3 - 1) != ' ') {
+                    --$$3;
+                }
+                continue;
+            }
+            int $$7 = this.p.length();
+            if (($$3 = this.p.indexOf(32, $$3)) == -1) {
+                $$3 = $$7;
+                continue;
+            }
+            while ($$2 && $$3 < $$7 && this.p.charAt($$3) == ' ') {
+                ++$$3;
+            }
+        }
+        return $$3;
+    }
+
+    public void a(int $$0, boolean $$1) {
+        this.b(this.r($$0), $$1);
+    }
+
+    private int r(int $$0) {
+        return ad.a(this.p, this.w, $$0);
+    }
+
+    public void b(int $$0, boolean $$1) {
+        this.e($$0);
+        if (!$$1) {
+            this.i(this.w);
+        }
+        this.d(this.p);
+    }
+
+    public void e(int $$0) {
+        this.w = ayo.a($$0, 0, this.p.length());
+        this.s(this.w);
+    }
+
+    public void b(boolean $$0) {
+        this.b(0, $$0);
+    }
+
+    public void c(boolean $$0) {
+        this.b(this.p.length(), $$0);
+    }
+
+    @Override
+    public boolean a(int $$0, int $$1, int $$2) {
+        if (!this.C() || !this.aO_()) {
+            return false;
+        }
+        switch ($$0) {
+            case 263: {
+                if (fod.r()) {
+                    this.b(this.d(-1), fod.s());
+                } else {
+                    this.a(-1, fod.s());
+                }
+                return true;
+            }
+            case 262: {
+                if (fod.r()) {
+                    this.b(this.d(1), fod.s());
+                } else {
+                    this.a(1, fod.s());
+                }
+                return true;
+            }
+            case 259: {
+                if (this.u) {
+                    this.q(-1);
+                }
+                return true;
+            }
+            case 261: {
+                if (this.u) {
+                    this.q(1);
+                }
+                return true;
+            }
+            case 268: {
+                this.b(fod.s());
+                return true;
+            }
+            case 269: {
+                this.c(fod.s());
+                return true;
+            }
+        }
+        if (fod.f($$0)) {
+            this.c(false);
+            this.i(0);
+            return true;
+        }
+        if (fod.e($$0)) {
+            fgo.Q().o.a(this.b());
+            return true;
+        }
+        if (fod.d($$0)) {
+            if (this.k()) {
+                this.b(fgo.Q().o.a());
+            }
+            return true;
+        }
+        if (fod.c($$0)) {
+            fgo.Q().o.a(this.b());
+            if (this.k()) {
+                this.b("");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public boolean c() {
+        return this.C() && this.aO_() && this.k();
+    }
+
+    @Override
+    public boolean a(char $$0, int $$1) {
+        if (!this.c()) {
+            return false;
+        }
+        if (azl.a($$0)) {
+            if (this.u) {
+                this.b(Character.toString($$0));
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void a(double $$0, double $$1) {
+        int $$2 = ayo.a($$0) - this.D();
+        if (this.r) {
+            $$2 -= 4;
+        }
+        String $$3 = this.o.a(this.p.substring(this.v), this.h());
+        this.b(this.o.a($$3, $$2).length() + this.v, fod.s());
+    }
+
+    @Override
+    public void a(gvf $$0) {
+    }
+
+    @Override
+    public void b(fhz $$0, int $$1, int $$2, float $$3) {
+        if (!this.i()) {
+            return;
+        }
+        if (this.f()) {
+            akr $$4 = d.a(this.C(), this.aO_());
+            $$0.a($$4, this.D(), this.E(), this.y(), this.w());
+        }
+        int $$5 = this.u ? this.y : this.z;
+        int $$6 = this.w - this.v;
+        String $$7 = this.o.a(this.p.substring(this.v), this.h());
+        boolean $$8 = $$6 >= 0 && $$6 <= $$7.length();
+        boolean $$9 = this.aO_() && (ad.c() - this.F) / 300L % 2L == 0L && $$8;
+        int $$10 = this.r ? this.D() + 4 : this.D();
+        int $$11 = this.r ? this.E() + (this.h - 8) / 2 : this.E();
+        int $$12 = $$10;
+        int $$13 = ayo.a(this.x - this.v, 0, $$7.length());
+        if (!$$7.isEmpty()) {
+            String $$14 = $$8 ? $$7.substring(0, $$6) : $$7;
+            $$12 = $$0.b(this.o, this.D.apply($$14, this.v), $$12, $$11, $$5);
+        }
+        boolean $$15 = this.w < this.p.length() || this.p.length() >= this.j();
+        int $$16 = $$12;
+        if (!$$8) {
+            $$16 = $$6 > 0 ? $$10 + this.g : $$10;
+        } else if ($$15) {
+            --$$16;
+            --$$12;
+        }
+        if (!$$7.isEmpty() && $$8 && $$6 < $$7.length()) {
+            $$0.b(this.o, this.D.apply($$7.substring($$6), this.w), $$12, $$11, $$5);
+        }
+        if (this.E != null && $$7.isEmpty() && !this.aO_()) {
+            $$0.b(this.o, this.E, $$12, $$11, $$5);
+        }
+        if (!$$15 && this.A != null) {
+            $$0.b(this.o, this.A, $$16 - 1, $$11, -8355712);
+        }
+        if ($$9) {
+            if ($$15) {
+                $$0.a(gfh.F(), $$16, $$11 - 1, $$16 + 1, $$11 + 1 + this.o.b, -3092272);
+            } else {
+                $$0.b(this.o, m, $$16, $$11, $$5);
+            }
+        }
+        if ($$13 != $$6) {
+            int $$17 = $$10 + this.o.b($$7.substring(0, $$13));
+            this.a($$0, $$16, $$11 - 1, $$17 - 1, $$11 + 1 + this.o.b);
+        }
+    }
+
+    private void a(fhz $$0, int $$1, int $$2, int $$3, int $$4) {
+        if ($$1 < $$3) {
+            int $$5 = $$1;
+            $$1 = $$3;
+            $$3 = $$5;
+        }
+        if ($$2 < $$4) {
+            int $$6 = $$2;
+            $$2 = $$4;
+            $$4 = $$6;
+        }
+        if ($$3 > this.D() + this.g) {
+            $$3 = this.D() + this.g;
+        }
+        if ($$1 > this.D() + this.g) {
+            $$1 = this.D() + this.g;
+        }
+        $$0.a(gfh.G(), $$1, $$2, $$3, $$4, -16776961);
+    }
+
+    public void f(int $$0) {
+        this.q = $$0;
+        if (this.p.length() > $$0) {
+            this.p = this.p.substring(0, $$0);
+            this.d(this.p);
+        }
+    }
+
+    private int j() {
+        return this.q;
+    }
+
+    public int e() {
+        return this.w;
+    }
+
+    public boolean f() {
+        return this.r;
+    }
+
+    public void d(boolean $$0) {
+        this.r = $$0;
+    }
+
+    public void g(int $$0) {
+        this.y = $$0;
+    }
+
+    public void h(int $$0) {
+        this.z = $$0;
+    }
+
+    @Override
+    public void a(boolean $$0) {
+        if (!this.s && !$$0) {
+            return;
+        }
+        super.a($$0);
+        if ($$0) {
+            this.F = ad.c();
+        }
+    }
+
+    private boolean k() {
+        return this.u;
+    }
+
+    public void e(boolean $$0) {
+        this.u = $$0;
+    }
+
+    public int h() {
+        return this.f() ? this.g - 8 : this.g;
+    }
+
+    public void i(int $$0) {
+        this.x = ayo.a($$0, 0, this.p.length());
+        this.s(this.x);
+    }
+
+    private void s(int $$0) {
+        if (this.o == null) {
+            return;
+        }
+        this.v = Math.min(this.v, this.p.length());
+        int $$1 = this.h();
+        String $$2 = this.o.a(this.p.substring(this.v), $$1);
+        int $$3 = $$2.length() + this.v;
+        if ($$0 == this.v) {
+            this.v -= this.o.a(this.p, $$1, true).length();
+        }
+        if ($$0 > $$3) {
+            this.v += $$0 - $$3;
+        } else if ($$0 <= this.v) {
+            this.v -= this.v - $$0;
+        }
+        this.v = ayo.a(this.v, 0, this.p.length());
+    }
+
+    public void f(boolean $$0) {
+        this.s = $$0;
+    }
+
+    public boolean i() {
+        return this.k;
+    }
+
+    public void g(boolean $$0) {
+        this.k = $$0;
+    }
+
+    public void c(@Nullable String $$0) {
+        this.A = $$0;
+    }
+
+    public int p(int $$0) {
+        if ($$0 > this.p.length()) {
+            return this.D();
+        }
+        return this.D() + this.o.b(this.p.substring(0, $$0));
+    }
+
+    @Override
+    public void a(fmi $$0) {
+        $$0.a(fmh.a, (wz)this.aQ_());
+    }
+
+    public void c(wz $$0) {
+        this.E = $$0;
+    }
+}
+

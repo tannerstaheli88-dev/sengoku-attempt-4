@@ -1,0 +1,94 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.serialization.MapCodec
+ */
+import com.mojang.serialization.MapCodec;
+import java.util.function.BiFunction;
+
+public class dll
+extends dgh
+implements dgb {
+    public static final MapCodec<dll> a = dll.b(dll::new);
+    public static final int b = 1;
+    public static final int c = 4;
+    public static final dtw d = dts.R;
+    public static final duc e = dts.S;
+    private static final BiFunction<ji, Integer, exv> f = ad.a((T $$0, U $$1) -> {
+        exv[] $$2 = new exv[]{dfy.a(8.0, 0.0, 8.0, 16.0, 3.0, 16.0), dfy.a(8.0, 0.0, 0.0, 16.0, 3.0, 8.0), dfy.a(0.0, 0.0, 0.0, 8.0, 3.0, 8.0), dfy.a(0.0, 0.0, 8.0, 8.0, 3.0, 16.0)};
+        exv $$3 = exs.a();
+        for (int $$4 = 0; $$4 < $$1; ++$$4) {
+            int $$5 = Math.floorMod($$4 - $$0.e(), 4);
+            $$3 = exs.a($$3, $$2[$$5]);
+        }
+        return $$3.b();
+    });
+
+    public MapCodec<dll> a() {
+        return a;
+    }
+
+    protected dll(dtb.d $$0) {
+        super($$0);
+        this.k((dtc)((dtc)((dtc)this.E.b()).a(d, ji.c)).a(e, 1));
+    }
+
+    @Override
+    public dtc a(dtc $$0, dmm $$1) {
+        return (dtc)$$0.a(d, $$1.a($$0.c(d)));
+    }
+
+    @Override
+    public dtc a(dtc $$0, dkv $$1) {
+        return $$0.a($$1.a($$0.c(d)));
+    }
+
+    @Override
+    public boolean a(dtc $$0, cyd $$1) {
+        if (!$$1.h() && $$1.n().a(this.r()) && $$0.c(e) < 4) {
+            return true;
+        }
+        return super.a($$0, $$1);
+    }
+
+    @Override
+    public exv a(dtc $$0, dcc $$1, jd $$2, exh $$3) {
+        return f.apply($$0.c(d), $$0.c(e));
+    }
+
+    @Override
+    public dtc a(cyd $$0) {
+        dtc $$1 = $$0.q().a_($$0.a());
+        if ($$1.a(this)) {
+            return (dtc)$$1.a(e, Math.min(4, $$1.c(e) + 1));
+        }
+        return (dtc)this.o().a(d, $$0.g().g());
+    }
+
+    @Override
+    protected void a(dtd.a<dfy, dtc> $$0) {
+        $$0.a(d, e);
+    }
+
+    @Override
+    public boolean b(dcz $$0, jd $$1, dtc $$2) {
+        return true;
+    }
+
+    @Override
+    public boolean a(dcw $$0, ayw $$1, jd $$2, dtc $$3) {
+        return true;
+    }
+
+    @Override
+    public void a(aqu $$0, ayw $$1, jd $$2, dtc $$3) {
+        int $$4 = $$3.c(e);
+        if ($$4 < 4) {
+            $$0.a($$2, (dtc)$$3.a(e, $$4 + 1), 2);
+        } else {
+            dll.a((dcw)$$0, $$2, new cuq(this));
+        }
+    }
+}
+

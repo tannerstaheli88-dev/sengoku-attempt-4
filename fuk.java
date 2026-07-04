@@ -1,0 +1,43 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class fuk
+extends fvx<ciw> {
+    public fuk(fyk $$0) {
+        super($$0);
+    }
+
+    public static fyq a(fyo $$0) {
+        fys $$1 = fvx.a($$0, 0.0f);
+        fyt $$2 = $$1.a();
+        $$2.a("head", fyp.c().a(0, 0).a(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, $$0), fym.a(0.0f, 1.0f, 0.0f));
+        $$2.a("hat", fyp.c().a(32, 0).a(-4.0f, -8.0f, -4.0f, 8.0f, 8.0f, 8.0f, $$0.a(0.5f)), fym.a(0.0f, 1.0f, 0.0f));
+        $$2.a("right_leg", fyp.c().a(0, 16).a(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, $$0.a(-0.1f)), fym.a(-1.9f, 11.0f, 0.0f));
+        $$2.a("left_leg", fyp.c().a(0, 16).a().a(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f, $$0.a(-0.1f)), fym.a(1.9f, 11.0f, 0.0f));
+        return fyq.a($$1, 64, 32);
+    }
+
+    @Override
+    public void a(ciw $$0, float $$1, float $$2, float $$3, float $$4, float $$5) {
+        this.k.e = (float)Math.PI / 180 * $$0.A().b();
+        this.k.f = (float)Math.PI / 180 * $$0.A().c();
+        this.k.g = (float)Math.PI / 180 * $$0.A().d();
+        this.m.e = (float)Math.PI / 180 * $$0.B().b();
+        this.m.f = (float)Math.PI / 180 * $$0.B().c();
+        this.m.g = (float)Math.PI / 180 * $$0.B().d();
+        this.o.e = (float)Math.PI / 180 * $$0.C().b();
+        this.o.f = (float)Math.PI / 180 * $$0.C().c();
+        this.o.g = (float)Math.PI / 180 * $$0.C().d();
+        this.n.e = (float)Math.PI / 180 * $$0.D().b();
+        this.n.f = (float)Math.PI / 180 * $$0.D().c();
+        this.n.g = (float)Math.PI / 180 * $$0.D().d();
+        this.q.e = (float)Math.PI / 180 * $$0.E().b();
+        this.q.f = (float)Math.PI / 180 * $$0.E().c();
+        this.q.g = (float)Math.PI / 180 * $$0.E().d();
+        this.p.e = (float)Math.PI / 180 * $$0.F().b();
+        this.p.f = (float)Math.PI / 180 * $$0.F().c();
+        this.p.g = (float)Math.PI / 180 * $$0.F().d();
+        this.l.a(this.k);
+    }
+}
+

@@ -15,6 +15,9 @@
   "icon": "logo.png",
   "environment": "*",
   "entrypoints": {
+    "preLaunch": [
+    "com.shioh.sengoku.util.FarChunkLogSuppressor::install"
+    ],
     "main": [
       "com.shioh.sengoku.sengokuFabric"
     ],

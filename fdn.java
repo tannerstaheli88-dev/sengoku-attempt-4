@@ -1,0 +1,44 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class fdn {
+    private final ffb a;
+    private boolean b;
+    private String c;
+
+    public fdn(ffb $$0) {
+        this.a = $$0;
+        ffb.a $$1 = $$0.a();
+        this.b = $$1.b;
+        this.c = $$1.a;
+    }
+
+    public boolean a() {
+        return this.b;
+    }
+
+    public String b() {
+        return this.c;
+    }
+
+    public void a(fcn $$0) {
+        ffb.a $$1 = this.b($$0);
+        this.b = $$1.b;
+        this.c = $$1.a;
+    }
+
+    private ffb.a b(fcn $$0) {
+        boolean $$3;
+        ffb.a $$1 = new ffb.a();
+        $$1.a = $$0.a;
+        ffb.a $$2 = this.a.a();
+        boolean bl2 = $$3 = $$1.a == null || $$1.a.equals($$2.a);
+        if ($$3) {
+            return $$2;
+        }
+        $$1.b = true;
+        this.a.a($$1);
+        return $$1;
+    }
+}
+

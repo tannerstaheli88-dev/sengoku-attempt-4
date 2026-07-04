@@ -1,0 +1,92 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public abstract class cad
+extends cam {
+    protected btp d;
+    protected jd e = jd.c;
+    protected boolean f;
+    private boolean a;
+    private float b;
+    private float c;
+
+    public cad(btp $$0) {
+        this.d = $$0;
+        if (!cek.a($$0)) {
+            throw new IllegalArgumentException("Unsupported mob type for DoorInteractGoal");
+        }
+    }
+
+    protected boolean h() {
+        if (!this.f) {
+            return false;
+        }
+        dtc $$0 = this.d.dO().a_(this.e);
+        if (!($$0.b() instanceof die)) {
+            this.f = false;
+            return false;
+        }
+        return $$0.c(die.c);
+    }
+
+    protected void a(boolean $$0) {
+        dtc $$1;
+        if (this.f && ($$1 = this.d.dO().a_(this.e)).b() instanceof die) {
+            ((die)$$1.b()).a(this.d, this.d.dO(), $$1, this.e, $$0);
+        }
+    }
+
+    @Override
+    public boolean b() {
+        if (!cek.a(this.d)) {
+            return false;
+        }
+        if (!this.d.Q) {
+            return false;
+        }
+        ccz $$0 = (ccz)this.d.N();
+        eps $$1 = $$0.j();
+        if ($$1 == null || $$1.c() || !$$0.f()) {
+            return false;
+        }
+        for (int $$2 = 0; $$2 < Math.min($$1.f() + 2, $$1.e()); ++$$2) {
+            epq $$3 = $$1.a($$2);
+            this.e = new jd($$3.a, $$3.b + 1, $$3.c);
+            if (this.d.i(this.e.u(), this.d.dv(), this.e.w()) > 2.25) continue;
+            this.f = die.a(this.d.dO(), this.e);
+            if (!this.f) continue;
+            return true;
+        }
+        this.e = this.d.do().d();
+        this.f = die.a(this.d.dO(), this.e);
+        return this.f;
+    }
+
+    @Override
+    public boolean c() {
+        return !this.a;
+    }
+
+    @Override
+    public void d() {
+        this.a = false;
+        this.b = (float)((double)this.e.u() + 0.5 - this.d.dt());
+        this.c = (float)((double)this.e.w() + 0.5 - this.d.dz());
+    }
+
+    @Override
+    public boolean V_() {
+        return true;
+    }
+
+    @Override
+    public void a() {
+        float $$1;
+        float $$0 = (float)((double)this.e.u() + 0.5 - this.d.dt());
+        float $$2 = this.b * $$0 + this.c * ($$1 = (float)((double)this.e.w() + 0.5 - this.d.dz()));
+        if ($$2 < 0.0f) {
+            this.a = true;
+        }
+    }
+}
+

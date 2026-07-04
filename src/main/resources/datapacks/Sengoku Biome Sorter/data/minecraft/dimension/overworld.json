@@ -5920,7 +5920,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.3],
                         "depth": 0,
@@ -5942,7 +5942,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.3],
                         "depth": 1,
@@ -6030,7 +6030,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -6052,7 +6052,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -6074,7 +6074,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 0.3],
                         "depth": 0,
@@ -6096,7 +6096,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 0.3],
                         "depth": 1,
@@ -6184,7 +6184,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -6206,7 +6206,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -6228,7 +6228,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 0,
@@ -6250,7 +6250,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 1,
@@ -6294,7 +6294,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 0,
@@ -6316,7 +6316,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 1,
@@ -6360,7 +6360,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -6382,7 +6382,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -6393,7 +6393,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 0,
@@ -6404,7 +6404,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 1,
@@ -7053,7 +7053,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.3],
                         "depth": 0,
@@ -7086,7 +7086,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.3],
                         "depth": 1,
@@ -7185,7 +7185,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -7284,7 +7284,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 0.3],
                         "depth": 1,
@@ -7383,7 +7383,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -7416,7 +7416,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -7493,7 +7493,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 0,
@@ -7526,7 +7526,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 1,
@@ -7603,7 +7603,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -7636,7 +7636,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -7658,7 +7658,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -8010,7 +8010,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -8153,7 +8153,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -8208,7 +8208,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -8263,7 +8263,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 0,
@@ -8318,7 +8318,7 @@
                         "weirdness": [-1, -0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 1],
                         "depth": 1,
@@ -17954,7 +17954,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, -0.11],
                         "depth": 0,
@@ -17976,7 +17976,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, -0.11],
                         "depth": 1,
@@ -18042,7 +18042,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -18064,7 +18064,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -18108,7 +18108,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -18130,7 +18130,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -18218,7 +18218,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 0.3],
                         "depth": 0,
@@ -18240,7 +18240,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [0.03, 0.3],
                         "depth": 1,
@@ -18328,7 +18328,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 1],
                         "depth": 0,
@@ -18350,7 +18350,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 1],
                         "depth": 1,
@@ -18372,7 +18372,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -18394,7 +18394,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -18438,7 +18438,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 1],
                         "depth": 0,
@@ -18460,7 +18460,7 @@
                         "weirdness": [-0.9333, -0.7666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 1],
                         "depth": 1,
@@ -56807,7 +56807,7 @@
                         "weirdness": [-0.4, -0.2666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 0,
@@ -56840,7 +56840,7 @@
                         "weirdness": [-0.4, -0.2666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 1],
                         "depth": 1,
@@ -79313,7 +79313,7 @@
                         "weirdness": [0.05, 0.2666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 0,
@@ -79346,7 +79346,7 @@
                         "weirdness": [0.05, 0.2666]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -90192,7 +90192,7 @@
                         "weirdness": [0.2666, 0.4]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, -0.11],
                         "depth": 1,
@@ -93701,7 +93701,7 @@
                         "weirdness": [0.2666, 0.4]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.11, 0.03],
                         "depth": 1,
@@ -123577,7 +123577,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -123610,7 +123610,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -124611,7 +124611,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -124644,7 +124644,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -126657,7 +126657,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 0,
@@ -126690,7 +126690,7 @@
                         "weirdness": [0.7666, 0.9333]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, 0.03],
                         "depth": 1,
@@ -140605,7 +140605,7 @@
                         "weirdness": [0.9333, 1]
                     }
                 }, {
-                    "biome": "minecraft:forest",
+                    "biome": "minecraft:taiga",
                     "parameters": {
                         "continentalness": [-0.19, -0.11],
                         "depth": 0,

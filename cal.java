@@ -1,0 +1,81 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  javax.annotation.Nullable
+ */
+import java.util.List;
+import javax.annotation.Nullable;
+
+public class cal
+extends cam {
+    public static final int a = 8;
+    public static final int b = 4;
+    public static final int c = 3;
+    private final cfe d;
+    @Nullable
+    private cfe e;
+    private final double f;
+    private int g;
+
+    public cal(cfe $$0, double $$1) {
+        this.d = $$0;
+        this.f = $$1;
+    }
+
+    @Override
+    public boolean b() {
+        if (this.d.g() >= 0) {
+            return false;
+        }
+        List<?> $$0 = this.d.dO().a(this.d.getClass(), this.d.cK().c(8.0, 4.0, 8.0));
+        cfe $$1 = null;
+        double $$2 = Double.MAX_VALUE;
+        for (cfe $$3 : $$0) {
+            double $$4;
+            if ($$3.g() < 0 || ($$4 = this.d.g((bsr)$$3)) > $$2) continue;
+            $$2 = $$4;
+            $$1 = $$3;
+        }
+        if ($$1 == null) {
+            return false;
+        }
+        if ($$2 < 9.0) {
+            return false;
+        }
+        this.e = $$1;
+        return true;
+    }
+
+    @Override
+    public boolean c() {
+        if (this.d.g() >= 0) {
+            return false;
+        }
+        if (!this.e.bE()) {
+            return false;
+        }
+        double $$0 = this.d.g((bsr)this.e);
+        return !($$0 < 9.0) && !($$0 > 256.0);
+    }
+
+    @Override
+    public void d() {
+        this.g = 0;
+    }
+
+    @Override
+    public void e() {
+        this.e = null;
+    }
+
+    @Override
+    public void a() {
+        if (--this.g > 0) {
+            return;
+        }
+        this.g = this.a(10);
+        this.d.N().a((bsr)this.e, this.f);
+    }
+}
+

@@ -1,0 +1,22 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class cav
+extends cau {
+    private final cmf h;
+
+    public cav(cmf $$0) {
+        super($$0, cmx.class, 8.0f);
+        this.h = $$0;
+    }
+
+    @Override
+    public boolean b() {
+        if (this.h.gl()) {
+            this.c = this.h.gk();
+            return true;
+        }
+        return false;
+    }
+}
+

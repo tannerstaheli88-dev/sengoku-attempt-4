@@ -25,6 +25,17 @@ public class CastleMusicSync {
     private static final int EXIT_PADDING = 32;
     private static int tickCounter = 0;
 
+    /**
+     * Single source of truth for "is this player inside a castle_music
+     * structure" — other systems (e.g. PatrolMusicSync) should call this
+     * instead of running their own independent structure geometry check, or
+     * the two systems can disagree at piece boundaries and stomp on each
+     * other's music.
+     */
+    public static boolean isInsideCastle(UUID playerId) {
+        return CASTLE_STATE.getOrDefault(playerId, false);
+    }
+
     private static boolean isInsideInflatedStart(StructureManager structureManager, Structure structure, net.minecraft.core.BlockPos pos, int padding) {
         SectionPos center = SectionPos.of(pos);
         int chunkRadius = (padding >> 4) + 2;
@@ -43,21 +54,17 @@ public class CastleMusicSync {
 
     public static void serverTick(ServerLevel level) {
         if ((tickCounter = (tickCounter + 1) % 20) != 0) return;
-
         try {
             Registry<Structure> structureRegistry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
             StructureManager structureManager = level.structureManager();
-
             for (ServerPlayer player : level.players()) {
                 boolean isDay = (level.getDayTime() % 24000L) < 12000L;
                 boolean currentlyInCastle = CASTLE_STATE.getOrDefault(player.getUUID(), false);
                 boolean insideCastle = false;
-
                 if (isDay) {
                     try {
                         for (Holder<Structure> holder : structureRegistry.getTagOrEmpty(CASTLE_TAG)) {
                             Structure structure = holder.value();
-
                             if (currentlyInCastle) {
                                 if (isInsideInflatedStart(structureManager, structure, player.blockPosition(), EXIT_PADDING)) {
                                     insideCastle = true;
@@ -73,9 +80,7 @@ public class CastleMusicSync {
                         }
                     } catch (Throwable ignored) {}
                 }
-
                 CASTLE_STATE.put(player.getUUID(), insideCastle);
-
                 Boolean last = LAST_SENT.get(player.getUUID());
                 if (last == null || last.booleanValue() != insideCastle) {
                     LAST_SENT.put(player.getUUID(), insideCastle);

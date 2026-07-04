@@ -1,0 +1,23 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class cvj
+extends cso {
+    public cvj(dfy $$0, cul.a $$1) {
+        super($$0, $$1);
+    }
+
+    @Override
+    public bqr a(cyf $$0) {
+        return bqr.e;
+    }
+
+    @Override
+    public bqs<cuq> a(dcw $$0, cmx $$1, bqq $$2) {
+        ewy $$3 = cvj.a($$0, $$1, dcf.b.b);
+        ewy $$4 = $$3.a($$3.a().d());
+        bqr $$5 = super.a(new cyf($$1, $$2, $$4));
+        return new bqs<cuq>($$5, $$1.b($$2));
+    }
+}
+

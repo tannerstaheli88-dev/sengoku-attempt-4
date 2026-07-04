@@ -1,0 +1,52 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+public class dzk
+implements dcj {
+    private int a;
+
+    @Override
+    public int a(aqu $$0, boolean $$1, boolean $$2) {
+        if (!$$1) {
+            return 0;
+        }
+        if (!$$0.ab().b(dcs.C)) {
+            return 0;
+        }
+        ayw $$3 = $$0.z;
+        --this.a;
+        if (this.a > 0) {
+            return 0;
+        }
+        this.a += (60 + $$3.a(60)) * 20;
+        if ($$0.B_() < 5 && $$0.D_().g()) {
+            return 0;
+        }
+        int $$4 = 0;
+        for (aqv $$5 : $$0.x()) {
+            epe $$13;
+            dtc $$12;
+            jd $$11;
+            bqp $$7;
+            if ($$5.R_()) continue;
+            jd $$6 = $$5.do();
+            if ($$0.D_().g() && ($$6.v() < $$0.z_() || !$$0.h($$6)) || !($$7 = $$0.d_($$6)).a($$3.i() * 3.0f)) continue;
+            avv $$8 = $$5.I();
+            int $$9 = ayo.a($$8.a(avz.i.b(avz.n)), 1, Integer.MAX_VALUE);
+            int $$10 = 24000;
+            if ($$3.a($$9) < 72000 || !ddh.a($$0, $$11 = $$6.b(20 + $$3.a(15)).g(-10 + $$3.a(21)).e(-10 + $$3.a(21)), $$12 = $$0.a_($$11), $$13 = $$0.b_($$11), bsx.ay)) continue;
+            buh $$14 = null;
+            int $$15 = 1 + $$3.a($$7.a().a() + 1);
+            for (int $$16 = 0; $$16 < $$15; ++$$16) {
+                ckf $$17 = bsx.ay.a($$0);
+                if ($$17 == null) continue;
+                $$17.a($$11, 0.0f, 0.0f);
+                $$14 = $$17.a((ddl)$$0, $$7, btr.a, $$14);
+                $$0.a_($$17);
+                ++$$4;
+            }
+        }
+        return $$4;
+    }
+}
+

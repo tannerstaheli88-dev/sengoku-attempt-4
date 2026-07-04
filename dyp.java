@@ -1,0 +1,110 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.mojang.datafixers.kinds.Applicative
+ *  com.mojang.serialization.MapCodec
+ *  com.mojang.serialization.codecs.RecordCodecBuilder
+ */
+import com.mojang.datafixers.kinds.Applicative;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
+
+public class dyp
+extends duz {
+    public static final MapCodec<dyp> c = RecordCodecBuilder.mapCodec($$0 -> $$0.group(akp.d(ded.b)).apply((Applicative)$$0, $$0.stable(dyp::new)));
+    private static final int h = 2;
+    private static final List<dtc> i = StreamSupport.stream(lt.e.spliterator(), false).flatMap($$0 -> $$0.l().a().stream()).collect(Collectors.toList());
+    private static final int j = ayo.f(ayo.c((float)i.size()));
+    private static final int k = ayo.f((float)i.size() / (float)j);
+    protected static final dtc d = dga.a.o();
+    protected static final dtc e = dga.hW.o();
+    public static final int f = 70;
+    public static final int g = 60;
+
+    public dyp(jm.c<ddw> $$0) {
+        super(new deh($$0));
+    }
+
+    @Override
+    protected MapCodec<? extends duz> b() {
+        return c;
+    }
+
+    @Override
+    public void a(arb $$0, ddq $$1, dzm $$2, duy $$3) {
+    }
+
+    @Override
+    public void a(dds $$0, duy $$1, ddq $$2) {
+        jd.a $$3 = new jd.a();
+        dcd $$4 = $$1.f();
+        int $$5 = $$4.e;
+        int $$6 = $$4.f;
+        for (int $$7 = 0; $$7 < 16; ++$$7) {
+            for (int $$8 = 0; $$8 < 16; ++$$8) {
+                int $$9 = kf.a($$5, $$7);
+                int $$10 = kf.a($$6, $$8);
+                $$0.a((jd)$$3.d($$9, 60, $$10), e, 2);
+                dtc $$11 = dyp.a($$9, $$10);
+                $$0.a((jd)$$3.d($$9, 70, $$10), $$11, 2);
+            }
+        }
+    }
+
+    @Override
+    public CompletableFuture<duy> a(eaa $$0, dzm $$1, ddq $$2, duy $$3) {
+        return CompletableFuture.completedFuture($$3);
+    }
+
+    @Override
+    public int a(int $$0, int $$1, dyy.a $$2, dcy $$3, dzm $$4) {
+        return 0;
+    }
+
+    @Override
+    public ddi a(int $$0, int $$1, dcy $$2, dzm $$3) {
+        return new ddi(0, new dtc[0]);
+    }
+
+    @Override
+    public void a(List<String> $$0, dzm $$1, jd $$2) {
+    }
+
+    public static dtc a(int $$0, int $$1) {
+        int $$3;
+        dtc $$2 = d;
+        if ($$0 > 0 && $$1 > 0 && $$0 % 2 != 0 && $$1 % 2 != 0 && ($$0 /= 2) <= j && ($$1 /= 2) <= k && ($$3 = ayo.a($$0 * j + $$1)) < i.size()) {
+            $$2 = i.get($$3);
+        }
+        return $$2;
+    }
+
+    @Override
+    public void a(arb $$0, long $$1, dzm $$2, ddy $$3, ddq $$4, duy $$5, dyu.a $$6) {
+    }
+
+    @Override
+    public void a(arb $$0) {
+    }
+
+    @Override
+    public int g() {
+        return 0;
+    }
+
+    @Override
+    public int e() {
+        return 384;
+    }
+
+    @Override
+    public int f() {
+        return 63;
+    }
+}
+

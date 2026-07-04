@@ -1,0 +1,84 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.collect.ImmutableMap
+ */
+import com.google.common.collect.ImmutableMap;
+import java.util.Map;
+
+public class elq {
+    public static final int a = 90;
+    static final akr b = akr.b("igloo/top");
+    private static final akr c = akr.b("igloo/middle");
+    private static final akr d = akr.b("igloo/bottom");
+    static final Map<akr, jd> e = ImmutableMap.of((Object)b, (Object)new jd(3, 5, 5), (Object)c, (Object)new jd(1, 3, 1), (Object)d, (Object)new jd(3, 6, 7));
+    static final Map<akr, jd> f = ImmutableMap.of((Object)b, (Object)jd.c, (Object)c, (Object)new jd(2, -3, 4), (Object)d, (Object)new jd(0, -3, -2));
+
+    public static void a(enu $$0, jd $$1, dmm $$2, ejw $$3, ayw $$4) {
+        if ($$4.j() < 0.5) {
+            int $$5 = $$4.a(8) + 4;
+            $$3.a(new a($$0, d, $$1, $$2, $$5 * 3));
+            for (int $$6 = 0; $$6 < $$5 - 1; ++$$6) {
+                $$3.a(new a($$0, c, $$1, $$2, $$6 * 3));
+            }
+        }
+        $$3.a(new a($$0, b, $$1, $$2, 0));
+    }
+
+    public static class a
+    extends ekb {
+        public a(enu $$0, akr $$1, jd $$2, dmm $$3, int $$4) {
+            super(eki.I, 0, $$0, $$1, $$1.toString(), elq$a.a($$3, $$1), elq$a.a($$1, $$2, $$4));
+        }
+
+        public a(enu $$0, ub $$12) {
+            super(eki.I, $$12, $$0, $$1 -> elq$a.a(dmm.valueOf($$12.l("Rot")), $$1));
+        }
+
+        private static enp a(dmm $$0, akr $$1) {
+            return new enp().a($$0).a(dkv.a).a(e.get($$1)).a(emu.b).a(end.a);
+        }
+
+        private static jd a(akr $$0, jd $$1, int $$2) {
+            return $$1.a(f.get($$0)).c($$2);
+        }
+
+        @Override
+        protected void a(ekh $$0, ub $$1) {
+            super.a($$0, $$1);
+            $$1.a("Rot", this.c.d().name());
+        }
+
+        @Override
+        protected void a(String $$0, jd $$1, ddl $$2, ayw $$3, ejj $$4) {
+            if (!"chest".equals($$0)) {
+                return;
+            }
+            $$2.a($$1, dga.a.o(), 3);
+            dqh $$5 = $$2.c_($$1.e());
+            if ($$5 instanceof dqo) {
+                ((dqo)$$5).a(ern.C, $$3.g());
+            }
+        }
+
+        @Override
+        public void a(dds $$0, ddq $$1, duz $$2, ayw $$3, ejj $$4, dcd $$5, jd $$6) {
+            jd $$13;
+            dtc $$14;
+            akr $$7 = akr.a(this.a);
+            enp $$8 = elq$a.a(this.c.d(), $$7);
+            jd $$9 = f.get($$7);
+            jd $$10 = this.d.a(ent.a($$8, new jd(3 - $$9.u(), 0, -$$9.w())));
+            int $$11 = $$0.a(dyy.a.a, $$10.u(), $$10.w());
+            jd $$12 = this.d;
+            this.d = this.d.b(0, $$11 - 90 - 1, 0);
+            super.a($$0, $$1, $$2, $$3, $$4, $$5, $$6);
+            if ($$7.equals(b) && !($$14 = $$0.a_(($$13 = this.d.a(ent.a($$8, new jd(3, 0, 5)))).e())).i() && !$$14.a(dga.cO)) {
+                $$0.a($$13, dga.dP.o(), 3);
+            }
+            this.d = $$12;
+        }
+    }
+}
+

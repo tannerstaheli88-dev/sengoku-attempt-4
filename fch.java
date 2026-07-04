@@ -1,0 +1,39 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.collect.Sets
+ *  com.google.gson.JsonElement
+ *  com.google.gson.JsonObject
+ *  com.google.gson.JsonParser
+ */
+import com.google.common.collect.Sets;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.util.Set;
+
+public class fch
+extends fdc {
+    public Set<String> a = Sets.newHashSet();
+
+    public static fch a(String $$0) {
+        fch $$1 = new fch();
+        JsonParser $$2 = new JsonParser();
+        try {
+            JsonElement $$3 = $$2.parse($$0);
+            JsonObject $$4 = $$3.getAsJsonObject();
+            JsonElement $$5 = $$4.get("ops");
+            if ($$5.isJsonArray()) {
+                for (JsonElement $$6 : $$5.getAsJsonArray()) {
+                    $$1.a.add($$6.getAsString());
+                }
+            }
+        }
+        catch (Exception exception) {
+            // empty catch block
+        }
+        return $$1;
+    }
+}
+

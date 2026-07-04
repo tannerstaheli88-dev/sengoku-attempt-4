@@ -1,0 +1,324 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  com.google.common.collect.Lists
+ *  com.google.common.collect.Maps
+ *  com.google.common.collect.Sets
+ *  javax.annotation.Nullable
+ */
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import com.google.common.collect.Sets;
+import java.lang.invoke.MethodHandle;
+import java.lang.runtime.ObjectMethods;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Collectors;
+import javax.annotation.Nullable;
+
+public class gig
+implements gim.a {
+    private static final boolean a = true;
+    private static final boolean b = true;
+    private static final boolean c = true;
+    private static final boolean d = true;
+    private static final boolean e = true;
+    private static final boolean f = false;
+    private static final boolean g = true;
+    private static final boolean h = true;
+    private static final boolean i = true;
+    private static final boolean j = true;
+    private static final boolean k = true;
+    private static final boolean l = true;
+    private static final boolean m = true;
+    private static final boolean n = true;
+    private static final int o = 30;
+    private static final int p = 30;
+    private static final int q = 8;
+    private static final int r = 20;
+    private static final float s = 0.02f;
+    private static final int t = -1;
+    private static final int u = -256;
+    private static final int v = -23296;
+    private static final int w = -16711936;
+    private static final int x = -3355444;
+    private static final int y = -98404;
+    private static final int z = -65536;
+    private final fgo A;
+    private final Map<jd, a> B = new HashMap<jd, a>();
+    private final Map<UUID, aaf.a> C = new HashMap<UUID, aaf.a>();
+    @Nullable
+    private UUID D;
+
+    public gig(fgo $$0) {
+        this.A = $$0;
+    }
+
+    @Override
+    public void a() {
+        this.B.clear();
+        this.C.clear();
+        this.D = null;
+    }
+
+    public void a(aaq.a $$0, long $$1) {
+        this.B.put($$0.a(), new a($$0, $$1));
+    }
+
+    public void a(aaf.a $$0) {
+        this.C.put($$0.b(), $$0);
+    }
+
+    public void a(int $$0) {
+        this.C.values().removeIf($$1 -> $$1.c() == $$0);
+    }
+
+    @Override
+    public void a(fbi $$0, gez $$1, double $$2, double $$3, double $$4) {
+        this.c();
+        this.b();
+        this.a($$0, $$1);
+        if (!this.A.s.R_()) {
+            this.g();
+        }
+    }
+
+    private void b() {
+        this.C.entrySet().removeIf($$0 -> this.A.r.a(((aaf.a)$$0.getValue()).c()) == null);
+    }
+
+    private void c() {
+        long $$0 = this.A.r.Z() - 20L;
+        this.B.entrySet().removeIf($$1 -> ((a)$$1.getValue()).b() < $$0);
+    }
+
+    private void a(fbi $$0, gez $$1) {
+        jd $$22 = this.e().c();
+        this.C.values().forEach($$2 -> {
+            if (this.c((aaf.a)$$2)) {
+                this.b($$0, $$1, (aaf.a)$$2);
+            }
+        });
+        this.b($$0, $$1);
+        for (jd $$32 : this.B.keySet()) {
+            if (!$$22.a($$32, 30.0)) continue;
+            gig.a($$0, $$1, $$32);
+        }
+        Map<jd, Set<UUID>> $$42 = this.d();
+        this.B.values().forEach($$4 -> {
+            if ($$22.a($$4.a.a(), 30.0)) {
+                Set $$5 = (Set)$$42.get($$4.a.a());
+                this.a($$0, $$1, $$4.a, $$5 == null ? Sets.newHashSet() : $$5);
+            }
+        });
+        this.f().forEach(($$3, $$4) -> {
+            if ($$22.a((kh)$$3, 30.0)) {
+                this.a($$0, $$1, (jd)$$3, (List<String>)$$4);
+            }
+        });
+    }
+
+    private Map<jd, Set<UUID>> d() {
+        HashMap $$0 = Maps.newHashMap();
+        this.C.values().forEach($$1 -> $$1.j().forEach($$2 -> $$0.computeIfAbsent($$2, $$0 -> Sets.newHashSet()).add($$1.b())));
+        return $$0;
+    }
+
+    private void b(fbi $$0, gez $$12) {
+        HashMap $$22 = Maps.newHashMap();
+        this.C.values().forEach($$1 -> {
+            if ($$1.g() != null) {
+                $$22.computeIfAbsent($$1.g(), $$0 -> new HashSet()).add($$1.b());
+            }
+        });
+        $$22.forEach(($$2, $$3) -> {
+            Set $$4 = $$3.stream().map(age::a).collect(Collectors.toSet());
+            int $$5 = 1;
+            gig.a($$0, $$12, $$4.toString(), $$2, $$5++, -256);
+            gig.a($$0, $$12, "Flower", $$2, $$5++, -1);
+            float $$6 = 0.05f;
+            gim.a($$0, $$12, $$2, 0.05f, 0.8f, 0.8f, 0.0f, 0.3f);
+        });
+    }
+
+    private static String a(Collection<UUID> $$0) {
+        if ($$0.isEmpty()) {
+            return "-";
+        }
+        if ($$0.size() > 3) {
+            return $$0.size() + " bees";
+        }
+        return $$0.stream().map(age::a).collect(Collectors.toSet()).toString();
+    }
+
+    private static void a(fbi $$0, gez $$1, jd $$2) {
+        float $$3 = 0.05f;
+        gim.a($$0, $$1, $$2, 0.05f, 0.2f, 0.2f, 1.0f, 0.3f);
+    }
+
+    private void a(fbi $$0, gez $$1, jd $$2, List<String> $$3) {
+        float $$4 = 0.05f;
+        gim.a($$0, $$1, $$2, 0.05f, 0.2f, 0.2f, 1.0f, 0.3f);
+        gig.a($$0, $$1, String.valueOf($$3), $$2, 0, -256);
+        gig.a($$0, $$1, "Ghost Hive", $$2, 1, -65536);
+    }
+
+    private void a(fbi $$0, gez $$1, aaq.a $$2, Collection<UUID> $$3) {
+        int $$4 = 0;
+        if (!$$3.isEmpty()) {
+            gig.a($$0, $$1, "Blacklisted by " + gig.a($$3), $$2, $$4++, -65536);
+        }
+        gig.a($$0, $$1, "Out: " + gig.a(this.a($$2.a())), $$2, $$4++, -3355444);
+        if ($$2.c() == 0) {
+            gig.a($$0, $$1, "In: -", $$2, $$4++, -256);
+        } else if ($$2.c() == 1) {
+            gig.a($$0, $$1, "In: 1 bee", $$2, $$4++, -256);
+        } else {
+            gig.a($$0, $$1, "In: " + $$2.c() + " bees", $$2, $$4++, -256);
+        }
+        gig.a($$0, $$1, "Honey: " + $$2.d(), $$2, $$4++, -23296);
+        gig.a($$0, $$1, $$2.b() + ($$2.e() ? " (sedated)" : ""), $$2, $$4++, -1);
+    }
+
+    private void a(fbi $$0, gez $$1, aaf.a $$2) {
+        if ($$2.e() != null) {
+            giu.a($$0, $$1, $$2.e(), 0.5f, false, false, this.e().b().a(), this.e().b().b(), this.e().b().c());
+        }
+    }
+
+    private void b(fbi $$0, gez $$1, aaf.a $$2) {
+        boolean $$3 = this.b($$2);
+        int $$4 = 0;
+        gig.a($$0, $$1, $$2.d(), $$4++, $$2.toString(), -1, 0.03f);
+        if ($$2.f() == null) {
+            gig.a($$0, $$1, $$2.d(), $$4++, "No hive", -98404, 0.02f);
+        } else {
+            gig.a($$0, $$1, $$2.d(), $$4++, "Hive: " + this.a($$2, $$2.f()), -256, 0.02f);
+        }
+        if ($$2.g() == null) {
+            gig.a($$0, $$1, $$2.d(), $$4++, "No flower", -98404, 0.02f);
+        } else {
+            gig.a($$0, $$1, $$2.d(), $$4++, "Flower: " + this.a($$2, $$2.g()), -256, 0.02f);
+        }
+        for (String $$5 : $$2.i()) {
+            gig.a($$0, $$1, $$2.d(), $$4++, $$5, -16711936, 0.02f);
+        }
+        if ($$3) {
+            this.a($$0, $$1, $$2);
+        }
+        if ($$2.h() > 0) {
+            int $$6 = $$2.h() < 600 ? -3355444 : -23296;
+            gig.a($$0, $$1, $$2.d(), $$4++, "Travelling: " + $$2.h() + " ticks", $$6, 0.02f);
+        }
+    }
+
+    private static void a(fbi $$0, gez $$1, String $$2, aaq.a $$3, int $$4, int $$5) {
+        gig.a($$0, $$1, $$2, $$3.a(), $$4, $$5);
+    }
+
+    private static void a(fbi $$0, gez $$1, String $$2, jd $$3, int $$4, int $$5) {
+        double $$6 = 1.3;
+        double $$7 = 0.2;
+        double $$8 = (double)$$3.u() + 0.5;
+        double $$9 = (double)$$3.v() + 1.3 + (double)$$4 * 0.2;
+        double $$10 = (double)$$3.w() + 0.5;
+        gim.a($$0, $$1, $$2, $$8, $$9, $$10, $$5, 0.02f, true, 0.0f, true);
+    }
+
+    private static void a(fbi $$0, gez $$1, jw $$2, int $$3, String $$4, int $$5, float $$6) {
+        double $$7 = 2.4;
+        double $$8 = 0.25;
+        jd $$9 = jd.a($$2);
+        double $$10 = (double)$$9.u() + 0.5;
+        double $$11 = $$2.b() + 2.4 + (double)$$3 * 0.25;
+        double $$12 = (double)$$9.w() + 0.5;
+        float $$13 = 0.5f;
+        gim.a($$0, $$1, $$4, $$10, $$11, $$12, $$5, $$6, false, 0.5f, true);
+    }
+
+    private ffy e() {
+        return this.A.j.l();
+    }
+
+    private Set<String> a(aaq.a $$0) {
+        return this.a($$0.a()).stream().map(age::a).collect(Collectors.toSet());
+    }
+
+    private String a(aaf.a $$0, jd $$1) {
+        double $$2 = Math.sqrt($$1.b($$0.d()));
+        double $$3 = (double)Math.round($$2 * 10.0) / 10.0;
+        return $$1.x() + " (dist " + $$3 + ")";
+    }
+
+    private boolean b(aaf.a $$0) {
+        return Objects.equals(this.D, $$0.b());
+    }
+
+    private boolean c(aaf.a $$0) {
+        geb $$1 = this.A.s;
+        jd $$2 = jd.a($$1.dt(), $$0.d().b(), $$1.dz());
+        jd $$3 = jd.a($$0.d());
+        return $$2.a($$3, 30.0);
+    }
+
+    private Collection<UUID> a(jd $$0) {
+        return this.C.values().stream().filter($$1 -> $$1.a($$0)).map(aaf.a::b).collect(Collectors.toSet());
+    }
+
+    private Map<jd, List<String>> f() {
+        HashMap $$02 = Maps.newHashMap();
+        for (aaf.a $$1 : this.C.values()) {
+            if ($$1.f() == null || this.B.containsKey($$1.f())) continue;
+            $$02.computeIfAbsent($$1.f(), $$0 -> Lists.newArrayList()).add($$1.a());
+        }
+        return $$02;
+    }
+
+    private void g() {
+        gim.a(this.A.an(), 8).ifPresent($$0 -> {
+            this.D = $$0.cz();
+        });
+    }
+
+    static final class a
+    extends Record {
+        final aaq.a a;
+        private final long b;
+
+        a(aaq.a $$0, long $$1) {
+            this.a = $$0;
+            this.b = $$1;
+        }
+
+        @Override
+        public final String toString() {
+            return ObjectMethods.bootstrap("toString", new MethodHandle[]{a.class, "info;lastSeen", "a", "b"}, this);
+        }
+
+        @Override
+        public final int hashCode() {
+            return (int)ObjectMethods.bootstrap("hashCode", new MethodHandle[]{a.class, "info;lastSeen", "a", "b"}, this);
+        }
+
+        @Override
+        public final boolean equals(Object $$0) {
+            return (boolean)ObjectMethods.bootstrap("equals", new MethodHandle[]{a.class, "info;lastSeen", "a", "b"}, this, $$0);
+        }
+
+        public aaq.a a() {
+            return this.a;
+        }
+
+        public long b() {
+            return this.b;
+        }
+    }
+}
+

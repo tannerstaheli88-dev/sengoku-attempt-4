@@ -1,0 +1,2 @@
+Summary for C:\Users\Tanner Staheli\.gradle\caches\VanillaGradle\v2\jars\net\minecraft\client\1.21.1\client-1.21.1.jar
+Decompiled with CFR 0.152
