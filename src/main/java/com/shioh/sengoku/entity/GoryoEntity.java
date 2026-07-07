@@ -145,27 +145,33 @@ public class GoryoEntity extends AbstractIllager {
 
     @Override
     public void playAmbientSound() {
-        // Make ambient sound very rare; play ~1/1200 of the usual checks
+        // Make ambient sound very rare; play ~1/800 of the usual checks
         try {
-            if (this.random.nextInt(1200) == 0) {
+            if (this.random.nextInt(800) == 0) {
                 super.playAmbientSound();
             }
         } catch (Throwable ignored) {}
     }
 
-    @Override
-    public void setAggressive(boolean aggressive) {
-        boolean wasAggressive = this.isAggressive();
-        super.setAggressive(aggressive);
-        if (!this.level().isClientSide && aggressive && !wasAggressive) {
-            if (this.aggroAmbientCooldown <= 0) {
-                try {
-                    this.playSound(SoundRegistry.GORYO_AMBIENT_AGGRO, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
-                } catch (Throwable ignored) {}
-                this.aggroAmbientCooldown = 100;
-            }
+// static, shared across all Goryo instances in a level
+private static final java.util.Map<Level, Long> lastAggroBarkTick = new java.util.WeakHashMap<>();
+private static final long AGGRO_BARK_GLOBAL_COOLDOWN = 200; // 10s, tune to taste
+
+@Override
+public void setAggressive(boolean aggressive) {
+    boolean wasAggressive = this.isAggressive();
+    super.setAggressive(aggressive);
+    if (!this.level().isClientSide && aggressive && !wasAggressive) {
+        long now = this.level().getGameTime();
+        Long last = lastAggroBarkTick.get(this.level());
+        if (last == null || now - last >= AGGRO_BARK_GLOBAL_COOLDOWN) {
+            try {
+                this.playSound(SoundRegistry.GORYO_AMBIENT_AGGRO, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+            } catch (Throwable ignored) {}
+            lastAggroBarkTick.put(this.level(), now);
         }
     }
+}
     
     @Override
     public IllagerArmPose getArmPose() {

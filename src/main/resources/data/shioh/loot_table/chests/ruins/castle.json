@@ -102,17 +102,17 @@
           "functions": [
             {
               "function": "minecraft:exploration_map",
-              "destination": "village_taiga",
-              "decoration": "minecraft:village_taiga",
-              "zoom": 1,
-              "search_radius": 50,
-              "skip_existing_chunks": true
+              "destination": "minecraft:on_woodland_explorer_maps",
+              "decoration": "minecraft:mansion",
+              "zoom": 5,
+              "search_radius": 70,
+              "skip_existing_chunks": false
             }
           ],
           "conditions": [
             {
               "condition": "minecraft:random_chance",
-              "chance": 0.15
+              "chance": 0.35
             }
           ]
         }

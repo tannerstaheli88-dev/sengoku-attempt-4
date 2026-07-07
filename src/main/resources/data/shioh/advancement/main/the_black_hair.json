@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:cobweb"
+      "id": "sengoku:black_pine_shoji_frame"
     },
     "title": {
       "translate": "sengoku.advancements.the_black_hair.title"
@@ -14,9 +14,9 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "minecraft:adventure/sleep_in_bed",
+  "parent": "shioh:main/fallen_clan",
   "criteria": {
-    "shioh:abandoned_manor": {
+    "shioh:buried_palace": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -25,7 +25,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "shioh:abandoned_manor" 
+                "structures": "shioh:buried_palace" 
               }
             }
           }

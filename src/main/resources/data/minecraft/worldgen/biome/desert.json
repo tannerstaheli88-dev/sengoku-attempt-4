@@ -98,7 +98,7 @@
     },
     "spawn_costs": {
         "sengoku:crow": {
-            "energy_budget": 8.0,
+            "energy_budget": 16.0,
             "charge": 1.0
         }
     },

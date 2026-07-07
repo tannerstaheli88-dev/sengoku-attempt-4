@@ -140,6 +140,12 @@
             }, {
                 "name": "sengoku:goryo/attack3",
                 "stream": false
+            }, {
+                "name": "sengoku:goryo/attack4",
+                "stream": false
+            }, {
+                "name": "sengoku:goryo/attack5",
+                "stream": false
             }
         ],
         "subtitle": "subtitles.entity.goryo.attack"
@@ -314,9 +320,14 @@
                     }, {
                         "name": "sengoku:goryo/idle6",
                         "stream": false
-                    },
-					{
+                    }, {
                         "name": "sengoku:goryo/idle7",
+                        "stream": false
+                    }, {
+                        "name": "sengoku:goryo/idle8",
+                        "stream": false
+                    }, {
+                        "name": "sengoku:goryo/idle9",
                         "stream": false
                     }
 
@@ -338,6 +349,12 @@
                         "stream": false
                     }, {
                         "name": "sengoku:goryo/aggro5",
+                        "stream": false
+                    }, {
+                        "name": "sengoku:goryo/aggro6",
+                        "stream": false
+                    }, {
+                        "name": "sengoku:goryo/aggro7",
                         "stream": false
                     }
                 ],

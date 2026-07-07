@@ -25,6 +25,7 @@
     "ExplosionSmokeParticlesMixin",
     "PlayerRendererArmorHideMixin"
     ,"PlayerRendererArmorLayerMixin"
+    ,"VindicatorAlwaysShowWeaponMixin"
   ],
   "injectors": { 
     "defaultRequire": 1

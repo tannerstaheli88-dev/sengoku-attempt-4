@@ -14,7 +14,7 @@
     "announce_to_chat": true,
     "hidden": false
   },
-  "parent": "minecraft:adventure/sleep_in_bed",
+  "parent": "shioh:main/forbidden_sands",
   "criteria": {
     "minecraft:ancient_city": {
       "trigger": "minecraft:location",

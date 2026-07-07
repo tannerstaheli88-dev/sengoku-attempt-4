@@ -112,6 +112,7 @@
     ,"MoonPhaseSpawnMixin"
     ,"LivingEntitySuffocationMixin"
     ,"VindicatorAlwaysArmedMixin"
+    ,"RaidSpawnHeightMixin"
   ],
     "core": [
       "FireBlockNetherMixin"

@@ -101,6 +101,7 @@ public class WarlordEntity extends Vindicator {
         return Vindicator.createAttributes()
             .add(Attributes.MAX_HEALTH, 100.0D)
             .add(Attributes.ATTACK_DAMAGE, 12.0D)
+            .add(Attributes.ARMOR, 4.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.65D)
             .add(Attributes.SCALE, 1.0D);
     }

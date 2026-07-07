@@ -31,6 +31,10 @@ public class CastleMusicSync {
      * instead of running their own independent structure geometry check, or
      * the two systems can disagree at piece boundaries and stomp on each
      * other's music.
+     *
+     * NOTE: this reflects the player's actual geometric location and is
+     * always accurate, day or night — it is independent of whether the
+     * ambient castle theme itself is currently allowed to play.
      */
     public static boolean isInsideCastle(UUID playerId) {
         return CASTLE_STATE.getOrDefault(playerId, false);
@@ -61,30 +65,36 @@ public class CastleMusicSync {
                 boolean isDay = (level.getDayTime() % 24000L) < 12000L;
                 boolean currentlyInCastle = CASTLE_STATE.getOrDefault(player.getUUID(), false);
                 boolean insideCastle = false;
-                if (isDay) {
-                    try {
-                        for (Holder<Structure> holder : structureRegistry.getTagOrEmpty(CASTLE_TAG)) {
-                            Structure structure = holder.value();
-                            if (currentlyInCastle) {
-                                if (isInsideInflatedStart(structureManager, structure, player.blockPosition(), EXIT_PADDING)) {
-                                    insideCastle = true;
-                                    break;
-                                }
-                            } else {
-                                StructureStart start = structureManager.getStructureAt(player.blockPosition(), structure);
-                                if (start != null && start.isValid() && start.getBoundingBox().isInside(player.blockPosition())) {
-                                    insideCastle = true;
-                                    break;
-                                }
+
+                // Geometry check always runs, day or night — this is the
+                // ground truth other systems (PatrolMusicSync, etc.) rely on
+                // via isInsideCastle().
+                try {
+                    for (Holder<Structure> holder : structureRegistry.getTagOrEmpty(CASTLE_TAG)) {
+                        Structure structure = holder.value();
+                        if (currentlyInCastle) {
+                            if (isInsideInflatedStart(structureManager, structure, player.blockPosition(), EXIT_PADDING)) {
+                                insideCastle = true;
+                                break;
+                            }
+                        } else {
+                            StructureStart start = structureManager.getStructureAt(player.blockPosition(), structure);
+                            if (start != null && start.isValid() && start.getBoundingBox().isInside(player.blockPosition())) {
+                                insideCastle = true;
+                                break;
                             }
                         }
-                    } catch (Throwable ignored) {}
-                }
+                    }
+                } catch (Throwable ignored) {}
+
                 CASTLE_STATE.put(player.getUUID(), insideCastle);
+
+                // Ambient castle theme itself stays day-only.
+                boolean shouldPlayAmbient = insideCastle && isDay;
                 Boolean last = LAST_SENT.get(player.getUUID());
-                if (last == null || last.booleanValue() != insideCastle) {
-                    LAST_SENT.put(player.getUUID(), insideCastle);
-                    ServerPlayNetworking.send(player, new CastleMusicPayload(insideCastle));
+                if (last == null || last.booleanValue() != shouldPlayAmbient) {
+                    LAST_SENT.put(player.getUUID(), shouldPlayAmbient);
+                    ServerPlayNetworking.send(player, new CastleMusicPayload(shouldPlayAmbient));
                 }
             }
         } catch (Throwable t) {

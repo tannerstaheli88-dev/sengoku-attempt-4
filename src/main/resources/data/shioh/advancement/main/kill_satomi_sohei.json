@@ -12,7 +12,7 @@
     "frame": "task",
     "hidden": true
   },
-  "parent": "shioh:yokai/root",
+  "parent": "shioh:main/fallen_clan",
   "criteria": {
     "zombie_horse_killed": {
       "trigger": "minecraft:player_killed_entity",

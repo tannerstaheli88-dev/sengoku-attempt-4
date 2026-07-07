@@ -13,6 +13,9 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.JukeboxBlock;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Field;
@@ -39,6 +42,7 @@ public class MusicController {
 
     private static int checkCooldown = 0;
     private static int fadeCooldown = 0;
+    private static final int JUKEBOX_DETECT_RADIUS = 24; // blocks, cube search
     private static final int CHECK_INTERVAL = 20; // check once per second
     private static final int FADE_OUT_TICKS = 40; // 2 seconds fade out
     private static final int FADE_IN_DELAY = 10; // 0.5 second pause before fade in
@@ -887,7 +891,23 @@ public class MusicController {
             return false;
         }
     }
-
+    private static boolean isJukeboxPlayingNearby(Level level, BlockPos center) {
+    try {
+        BlockPos min = center.offset(-JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS);
+        BlockPos max = center.offset(JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS);
+        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+            try {
+                BlockState state = level.getBlockState(p);
+                if (state.is(Blocks.JUKEBOX)
+                        && state.hasProperty(JukeboxBlock.HAS_RECORD)
+                        && state.getValue(JukeboxBlock.HAS_RECORD)) {
+                    return true;
+                }
+            } catch (Throwable ignored) {}
+        }
+    } catch (Throwable ignored) {}
+    return false;
+    }
     private static boolean isDragonBossBarVisible() {
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.gui == null || client.gui.getBossOverlay() == null) {
@@ -1022,6 +1042,12 @@ public class MusicController {
         if (combatBasicServerActiveFlag) {
             return Category.COMBAT_BASIC;
         }
+        // Priority 3.95: Suppress ambient/village/castle music if a jukebox is playing nearby.
+        // Does NOT override boss/raid/combat music above this line.
+        if (isJukeboxPlayingNearby(level, pos)) {
+            return Category.NONE;
+        }
+
 
         // Priority 4: Ambient Yomi when in Nether and no combat flags
         if (level.dimension() == net.minecraft.world.level.Level.NETHER) {

@@ -84,32 +84,44 @@ public class AdvancedMeleeAttackGoal extends Goal {
     // Increased cooldown to reduce overlap with ambient/aggro ambient sounds
     private static final int ATTACK_VOICE_COOLDOWN_MIN = 20;
     private static final int ATTACK_VOICE_COOLDOWN_MAX = 100;
+    // Ronin baseline (low tier) — kept exactly as originally tuned
     private static final int SAMURAI_COOLDOWN_MIN = 5;
     private static final int SAMURAI_COOLDOWN_MAX = 10;
+    // Elevated samurai (Goryo, Takeda, Satomi, Kobayakawa) — more aggressive than Ronin
+    private static final int CLAN_SAMURAI_COOLDOWN_MIN = 3;
+    private static final int CLAN_SAMURAI_COOLDOWN_MAX = 6;
     private static final int SHINOBI_LORD_COOLDOWN_MIN = 5;
     private static final int SHINOBI_LORD_COOLDOWN_MAX = 10;
     private static final int WARLORD_PHASE_TWO_COOLDOWN_MIN = 2;
     private static final int WARLORD_PHASE_TWO_COOLDOWN_MAX = 5;
     private static final int SAMURAI_QUICK_WINDUP_MIN = 2;
     private static final int SAMURAI_QUICK_WINDUP_MAX = 4;
+    private static final int CLAN_SAMURAI_QUICK_WINDUP_MIN = 1;
+    private static final int CLAN_SAMURAI_QUICK_WINDUP_MAX = 3;
     private static final int SHINOBI_LORD_QUICK_WINDUP_MIN = 1;
     private static final int SHINOBI_LORD_QUICK_WINDUP_MAX = 3;
     private static final int WARLORD_PHASE_TWO_QUICK_WINDUP_MIN = 1;
     private static final int WARLORD_PHASE_TWO_QUICK_WINDUP_MAX = 3;
     private static final int SAMURAI_WINDUP_MIN = 2;
     private static final int SAMURAI_WINDUP_MAX = 9;
+    private static final int CLAN_SAMURAI_WINDUP_MIN = 1;
+    private static final int CLAN_SAMURAI_WINDUP_MAX = 6;
     private static final int SHINOBI_LORD_WINDUP_MIN = 1;
     private static final int SHINOBI_LORD_WINDUP_MAX = 7;
     private static final int WARLORD_PHASE_TWO_WINDUP_MIN = 2;
     private static final int WARLORD_PHASE_TWO_WINDUP_MAX = 6;
     private static final int SAMURAI_CHAIN_WINDUP_MIN = 10;
     private static final int SAMURAI_CHAIN_WINDUP_MAX = 16;
+    private static final int CLAN_SAMURAI_CHAIN_WINDUP_MIN = 7;
+    private static final int CLAN_SAMURAI_CHAIN_WINDUP_MAX = 11;
     private static final int SHINOBI_LORD_CHAIN_WINDUP_MIN = 8;
     private static final int SHINOBI_LORD_CHAIN_WINDUP_MAX = 12;
     private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MIN = 5;
     private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MAX = 10;
     private static final int SAMURAI_CHAIN_FOLLOWUPS_MIN = 1;
     private static final int SAMURAI_CHAIN_FOLLOWUPS_MAX = 2;
+    private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MIN = 2;
+    private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MAX = 3;
     private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MIN = 2;
     private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MAX = 2;
     private static final int WARLORD_CHAIN_FOLLOWUPS_MIN = 2;
@@ -560,14 +572,24 @@ public class AdvancedMeleeAttackGoal extends Goal {
         return mob instanceof UmiNyoboEntity;
     }
 
+    /**
+     * Elevated samurai tier: Goryo and the three clan samurai (Takeda, Satomi, Kobayakawa).
+     * More aggressive than the Ronin baseline (shorter cooldowns/windups, bigger combos,
+     * higher quick-attack chance) but still below UmiNyobo, ShinobiLord, and Warlord.
+     */
     private boolean isAggressiveSamurai() {
-        return mob instanceof RoninEntity
-            || mob instanceof GoryoEntity
-            || mob instanceof UmiNyoboEntity
+        return mob instanceof GoryoEntity
             || mob instanceof TakedaSamuraiEntity
             || mob instanceof SatomiSamuraiEntity
-            || mob instanceof KobayakawaSamuraiEntity
-            || isShinobiLord();
+            || mob instanceof KobayakawaSamuraiEntity;
+    }
+
+    /**
+     * Ronin tier: the low-tier baseline. Kept on its own original SAMURAI_* tuning,
+     * intentionally left less aggressive than Goryo / the clan samurai.
+     */
+    private boolean isRoninTier() {
+        return mob instanceof RoninEntity;
     }
 
     private int initialGuardTicks() {
@@ -581,6 +603,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(2, 5);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(1, 5);
+        }
+        if (isRoninTier()) {
             return randomRange(3, 8);
         }
         return randomRange(5, 12);
@@ -597,6 +622,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(2, 6);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(2, 6);
+        }
+        if (isRoninTier()) {
             return randomRange(4, 10);
         }
         return randomRange(6, 14);
@@ -613,6 +641,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(4, 8);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(3, 8);
+        }
+        if (isRoninTier()) {
             return randomRange(5, 12);
         }
         return randomRange(8, 20);
@@ -629,6 +660,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return SHINOBI_LORD_COOLDOWN_MIN;
         }
         if (isAggressiveSamurai()) {
+            return CLAN_SAMURAI_COOLDOWN_MIN;
+        }
+        if (isRoninTier()) {
             return SAMURAI_COOLDOWN_MIN;
         }
         return COOLDOWN_MIN;
@@ -645,6 +679,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return SHINOBI_LORD_COOLDOWN_MAX;
         }
         if (isAggressiveSamurai()) {
+            return CLAN_SAMURAI_COOLDOWN_MAX;
+        }
+        if (isRoninTier()) {
             return SAMURAI_COOLDOWN_MAX;
         }
         return COOLDOWN_MAX;
@@ -661,6 +698,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(SHINOBI_LORD_QUICK_WINDUP_MIN, SHINOBI_LORD_QUICK_WINDUP_MAX);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(CLAN_SAMURAI_QUICK_WINDUP_MIN, CLAN_SAMURAI_QUICK_WINDUP_MAX);
+        }
+        if (isRoninTier()) {
             return randomRange(SAMURAI_QUICK_WINDUP_MIN, SAMURAI_QUICK_WINDUP_MAX);
         }
         return randomRange(3, 5);
@@ -677,6 +717,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(SHINOBI_LORD_WINDUP_MIN, SHINOBI_LORD_WINDUP_MAX);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(CLAN_SAMURAI_WINDUP_MIN, CLAN_SAMURAI_WINDUP_MAX);
+        }
+        if (isRoninTier()) {
             return randomRange(SAMURAI_WINDUP_MIN, SAMURAI_WINDUP_MAX);
         }
         return randomRange(WINDUP_MIN, WINDUP_MAX);
@@ -693,6 +736,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(SHINOBI_LORD_CHAIN_WINDUP_MIN, SHINOBI_LORD_CHAIN_WINDUP_MAX);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(CLAN_SAMURAI_CHAIN_WINDUP_MIN, CLAN_SAMURAI_CHAIN_WINDUP_MAX);
+        }
+        if (isRoninTier()) {
             return randomRange(SAMURAI_CHAIN_WINDUP_MIN, SAMURAI_CHAIN_WINDUP_MAX);
         }
         return randomRange(GENERIC_CHAIN_WINDUP_MIN, GENERIC_CHAIN_WINDUP_MAX);
@@ -709,6 +755,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(10, 20);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(10, 18);
+        }
+        if (isRoninTier()) {
             return randomRange(18, 32);
         }
         return randomRange(30, 55);
@@ -725,6 +774,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return randomRange(12, 20);
         }
         if (isAggressiveSamurai()) {
+            return randomRange(9, 16);
+        }
+        if (isRoninTier()) {
             return randomRange(14, 24);
         }
         return randomRange(20, 35);
@@ -741,6 +793,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return 0.20F;
         }
         if (isAggressiveSamurai()) {
+            return 0.28F;
+        }
+        if (isRoninTier()) {
             return 0.17F;
         }
         return QUICK_ATTACK_CHANCE;
@@ -762,6 +817,11 @@ public class AdvancedMeleeAttackGoal extends Goal {
         }
 
         if (isAggressiveSamurai()) {
+            this.comboFollowupLimit = randomRange(CLAN_SAMURAI_CHAIN_FOLLOWUPS_MIN, CLAN_SAMURAI_CHAIN_FOLLOWUPS_MAX);
+            return;
+        }
+
+        if (isRoninTier()) {
             this.comboFollowupLimit = randomRange(SAMURAI_CHAIN_FOLLOWUPS_MIN, SAMURAI_CHAIN_FOLLOWUPS_MAX);
             return;
         }

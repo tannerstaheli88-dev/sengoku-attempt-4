@@ -29,6 +29,8 @@ import net.minecraft.world.DifficultyInstance;
 import org.jetbrains.annotations.Nullable;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 
 /**
  * Hitotsume Nyudo - towering one-eyed monk yokai, high health and reach.
@@ -196,14 +198,35 @@ public void aiStep() {
     /**
      * Surface-only spawning (only spawn in daylight like husks)
      */
-    public static boolean checkHitotsumeNyudoSpawnRules(EntityType<HitotsumeNyudoEntity> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
-        if (level.getDifficulty() == Difficulty.PEACEFUL) return false;
+public static boolean checkHitotsumeNyudoSpawnRules(EntityType<HitotsumeNyudoEntity> type, LevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random) {
+    if (level.getDifficulty() == Difficulty.PEACEFUL) return false;
+
+    try {
+        // Reject if overall brightness (sky or block) is too high
+        int totalLight = level.getMaxLocalRawBrightness(pos);
+        if (totalLight > 7) return false;
+
+        // Reject if any artificial light source (torch, lantern, lava, etc.) reaches this pos
+        int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
+        if (blockLight > 0) return false;
+    } catch (Exception ignored) {
+    }
+// Reject if near a village (bell POI is the most reliable single-point indicator)
+    if (level instanceof ServerLevelAccessor serverLevel) {
         try {
-            int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
-            if (blockLight > 7) return false;
+            PoiManager poiManager = serverLevel.getLevel().getPoiManager();
+            boolean nearVillage = poiManager.getInRange(
+                    poiType -> poiType.is(PoiTypes.MEETING),
+                    pos,
+                    64,
+                    PoiManager.Occupancy.ANY
+            ).findAny().isPresent();
+            if (nearVillage) return false;
         } catch (Exception ignored) {
         }
-        return checkMobSpawnRules(type, level, spawnType, pos, random);
     }
+
+    return checkMobSpawnRules(type, level, spawnType, pos, random);
+}
 
 }

@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:chainmail_helmet"
+      "id": "sengoku:shinobi_spawn_egg"
     },
     "title": {
       "translate": "sengoku.advancements.hunting_rats.title"

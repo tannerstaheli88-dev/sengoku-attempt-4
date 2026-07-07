@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "id": "minecraft:sand"
+      "id": "minecraft:soul_sand"
     },
     "title": {
       "translate": "sengoku.advancements.forbidden_sands.title"
