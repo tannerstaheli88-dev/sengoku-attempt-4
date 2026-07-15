@@ -1,6 +1,6 @@
 {
   "type": "lithostitched:set_structure_spawn_condition",
-  "priority": 2,
+  "priority": 1,
   "structures": "#minecraft:castles",
   "spawn_condition": {
     "type": "lithostitched:grid",

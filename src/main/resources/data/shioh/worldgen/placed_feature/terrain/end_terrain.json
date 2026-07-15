@@ -1,34 +1,26 @@
 {
   "feature": {
-    "type": "minecraft:disk",
+    "type": "minecraft:ore",
     "config": {
-      "state_provider": {
-        "fallback": {
-          "type": "minecraft:simple_state_provider",
+      "targets": [
+        {
+          "target": {
+            "predicate_type": "minecraft:block_match",
+            "block": "end_stone"
+          },
           "state": {
-            "Name": "minecraft:grass_block"
+            "Name": "end_stone_bricks"
           }
-        },
-        "rules": []
-      },
-      "target": {
-        "type": "minecraft:matching_blocks",
-        "blocks": [
-          "minecraft:end_stone"
-        ]
-      },
-      "radius": {
-        "type": "minecraft:uniform",
-          "min_inclusive": 7,
-          "max_inclusive": 7
-      },
-      "half_height": 4
+        }
+      ],
+      "size": 15,
+      "discard_chance_on_air_exposure": 0
     }
   },
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 190
+      "count": 19
     },
     {
       "type": "minecraft:height_range",

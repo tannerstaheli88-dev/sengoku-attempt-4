@@ -1,5 +1,120 @@
 [
     {
+        "section": "Sengoku Jidai Mod",
+        "disciplines": [
+            {
+                "discipline": "",
+                "titles": [
+                    {
+                        "title": "Creator",
+                        "names": [
+                            "Tanner Staheli"
+                        ]
+                    },
+                    {
+                        "title": "Music composed by",
+                        "names": [
+                            "Ilan Eshkeri (Ghost of Tsushima OST) ",
+                            "Shigeru Umebayashi (Ghost of Tsushima OST)",
+							"Toma Otowa (Ghost of Yotei OST)",
+                            "Tairyu Shakuhachi",
+                            "Cornelius Boots",
+							"Davidlap (Sweden Koto cover)",
+							"Cody Matthew Johnson (Trek to Yomi OST)",
+							"Yoko Honda (Trek to Yomi OST)",
+							"Yuka Kitamura (Sekiro OST)",
+							"Krao"
+                        ]
+                    },
+                    {
+                        "title": "Art",
+                        "names": [
+                            "Tanner Staheli"
+                        ]
+                    },
+                    {
+                        "title": "Sound Design",
+                        "names": [
+							"Sekiro Parry + Shinobi Execution Sound effect",
+							"Japanese Voice Lines for Twitch, Garen, Old Swain, Zed, Hecarim, and Illaoi from League of Legends",
+							"Oni voice lines from Dead By Daylight",
+							"Age of Empires 2 Japanese Civ villager voice lines",
+							"Matchlock Pistol Sound Effect by @Humanbeings" 
+                        ]
+                    },
+                    {
+                        "title": "References/Inspiration/Things I Stole From",
+                        "names": [
+                            "Fresh Animations (Animations)",
+							"Terralith (World Gen)",
+							"Tectonic (World Gen)",
+							"William Wythers Overhauled Overworld (World Gen)",
+							"Freedom_minecraft. (Builds)",
+							"Player Mob Models (Resource Pack)",
+							"Freedom_minecraft.(Resource Pack)",
+							"Cotiere Craft/Broville Resource Pack",
+							"Japan Themed RP - purrish (Resource Pack)",
+							"Giant Boss (datapack by pipebomb3)",
+							"yokai.com"
+							
+                        ]
+                    },
+                    {
+                        "title": "Programs/Mods Used",
+                        "names": [
+                            "Blockbench",
+                            "MCA Selector",
+                            "https://misode.github.io",
+							"Audacity",
+							"Photoshop",
+							"Visual Studio Code",
+                            "Optifine",
+							"Polytone",
+							"EMF+ETF",
+							"Sodium Core Shaders",
+							"Huge Structure Blocks",
+							"Continuity",
+							"Cit Resewn",
+							"World Edit"
+                        ]
+                    },
+                    {
+                        "title": "Kofi Supporters",
+                        "names": [
+                            "Nikolina the Magus",
+							"ElocinDev",
+							"Edward Ryan",
+							"Stoic_Darwin"
+                        ]
+                    },
+                    {
+                        "title": "Translators",
+                        "names": [
+                            "マンダム佐助",
+							"samurai a mimir",
+							"Mr Fnafer",
+							"Calmlyplayingdumb",
+							"This list needs expansion, not trying to forget anyone"
+                        ]
+                    },
+                    {
+                        "title": "Special Thanks",
+                        "names": [
+                            "Original Members of the Sengoku Jidai SMP discord server",
+							"samurai a mimir",
+							"DalekEric",
+							"schrelaxo",
+							"Mine2rule",
+							"J.B.",
+							"All the Youtubers who made videos on this mod.",
+							"my pet snake oliver"
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "section": "Mojang Studios",
         "disciplines": [
             {
@@ -81,89 +196,6 @@
                         "title": "Executive Business Administrator",
                         "names": [
                             "Theresa Chin"
-                        ]
-                    }
-                ]
-            },
-            {
-                "discipline": "Sengoku Jidai Mod",
-                "titles": [
-                    {
-                        "title": "Creator",
-                        "names": [
-                            "Tanner Staheli"
-                        ]
-                    },
-                    {
-                        "title": "Music composed by",
-                        "names": [
-                            "Ilan Eshkeri (Ghost of Tsushima OST) ",
-                            "Shigeru Umebayashi (Ghost of Tsushima OST)",
-							"Toma Otowa (Ghost of Yotei OST)",
-                            "Tairyu Shakuhachi",
-                            "Cornelius Boots",
-							"Davidlap (Sweden Koto cover)",
-							"Cody Matthew Johnson (Trek to Yomi OST)",
-							"Yoko Honda (Trek to Yomi OST)",
-							"Yuka Kitamura (Sekiro OST)",
-							"Krao"
-                        ]
-                    },
-                    {
-                        "title": "Texture art",
-                        "names": [
-                            "Tanner Staheli",
-							"Freedom_minecraft.",
-							"Cotiere Craft/Broville Resource Pack",
-							"purrish"
-                        ]
-                    },
-                    {
-                        "title": "Sound Design",
-                        "names": [
-							"Sekiro Parry + Shinobi Execution Sound effect",
-							"Japanese Voice Lines for Twitch, Garen, Old Swain, Zed, Hecarim, and Illaoi from League of Legends",
-							"Age of Empires 2 Japanese Civ villager voice lines",
-							"Matchlock Pistol Sound Effect by @Humanbeings" 
-                        ]
-                    },
-                    {
-                        "title": "References/Inspiration",
-                        "names": [
-                            "Fresh Animations (Animations)",
-							"Terralith (World Gen)",
-							"William Wythers Overhauled Overworld (World Gen)",
-							"Freedom_minecraft. (Builds)",
-							"Player Mob Models (Resource Pack)",
-							"Japan Themed RP - purrish (Resource Pack)",
-							"Tectonic (World Gen)",
-							"Giant Boss (datapack by pipebomb3)",
-							"yokai.com"
-							
-                        ]
-                    },
-                    {
-                        "title": "Programs Used",
-                        "names": [
-                            "Blockbench",
-                            "MCA Selector",
-                            "https://misode.github.io",
-							"Audacity",
-							"Photoshop",
-							"Visual Studio Code"
-                        ]
-                    },
-                    {
-                        "title": "Special Thanks",
-                        "names": [
-                            "Optifine",
-							"Polytone",
-							"EMF+ETF",
-							"Sodium Core Shaders",
-							"Huge Structure Blocks",
-							"Continuity",
-							"Cit Resewn",
-							"World Edit"
                         ]
                     }
                 ]

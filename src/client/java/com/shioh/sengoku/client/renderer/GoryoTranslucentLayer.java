@@ -2,11 +2,9 @@ package com.shioh.sengoku.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.shioh.sengoku.client.model.GoryoModel;
 import com.shioh.sengoku.entity.GoryoEntity;
-import net.minecraft.client.model.EntityModel;
-import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -19,31 +17,31 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
  * Translucent outer layer for Goryo entity, similar to slime's outer layer.
  * Provides a ghostly, ethereal appearance.
  */
-public class GoryoTranslucentLayer extends RenderLayer<GoryoEntity, IllagerModel<GoryoEntity>> {
-    
+public class GoryoTranslucentLayer extends RenderLayer<GoryoEntity, GoryoModel> {
+
     private static final ResourceLocation GORYO_OUTER_TEXTURE = ResourceLocation.fromNamespaceAndPath("sengoku", "textures/entity/goryo_outer.png");
     private static final ResourceLocation GORYO_OUTER_ELITE_TEXTURE = ResourceLocation.fromNamespaceAndPath("sengoku", "textures/entity/goryo_outer_elite.png");
-    private final IllagerModel<GoryoEntity> model;
-    
-    public GoryoTranslucentLayer(RenderLayerParent<GoryoEntity, IllagerModel<GoryoEntity>> parent, EntityModelSet modelSet) {
+    private final GoryoModel model;
+
+    public GoryoTranslucentLayer(RenderLayerParent<GoryoEntity, GoryoModel> parent, EntityModelSet modelSet) {
         super(parent);
-        this.model = new IllagerModel<>(modelSet.bakeLayer(ModelLayers.VINDICATOR));
+        this.model = new GoryoModel(modelSet.bakeLayer(GoryoModel.LAYER_LOCATION));
     }
-    
+
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, GoryoEntity entity, 
-                      float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, 
+    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, GoryoEntity entity,
+                      float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                       float netHeadYaw, float headPitch) {
-        
+
         if (entity.isInvisible()) {
             return;
         }
-        
+
         // Sync model animations with parent
         this.getParentModel().copyPropertiesTo(this.model);
         this.model.prepareMobModel(entity, limbSwing, limbSwingAmount, partialTicks);
         this.model.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        
+
         // Render translucent outer layer: treat as elite when MAX_HEALTH is high or entity has elite tag
         boolean isElite = entity.getAttributeValue(Attributes.MAX_HEALTH) >= 47.9D || entity.getTags().contains("sengoku_elite");
         ResourceLocation outerTexture = isElite ? GORYO_OUTER_ELITE_TEXTURE : GORYO_OUTER_TEXTURE;

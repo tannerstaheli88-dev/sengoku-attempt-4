@@ -3,8 +3,7 @@ package com.shioh.sengoku.init;
 import com.shioh.sengoku.block.FishingNet;
 import com.shioh.sengoku.mixin.PoiTypesAccessor;
 import com.shioh.sengoku.mixin.PoiTypeAccessor;
-import com.shioh.sengoku.sengokuFabric; // <-- add this import
-
+import com.shioh.sengoku.sengokuFabric;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
@@ -19,7 +18,6 @@ import java.util.Map;
 import java.util.Set;
 
 public class POIReplacer {
-
     public static void replaceFishermanPOI(FishingNet fishingNetBlock) {
         try {
             Holder<PoiType> fishermanHolder =
@@ -39,13 +37,14 @@ public class POIReplacer {
                 }
             }
 
-            // Add fishing nets to TYPE_BY_STATE
+            // Add ONLY the lower half of fishing nets to TYPE_BY_STATE
             int addedToMap = 0;
             for (BlockState state : fishingNetBlock.getStateDefinition().getPossibleStates()) {
+                if (state.getValue(FishingNet.UPPER)) continue; // skip the top half
                 poiMap.put(state, fishermanHolder);
                 addedToMap++;
             }
-            sengokuFabric.LOGGER.info("POIReplacer: removed {} barrel states from TYPE_BY_STATE and added {} fishing net states.",
+            sengokuFabric.LOGGER.info("POIReplacer: removed {} barrel states from TYPE_BY_STATE and added {} fishing net (lower-half only) states.",
                     removedFromMap, addedToMap);
 
             // Fix matchingStates
@@ -53,6 +52,7 @@ public class POIReplacer {
             Set<BlockState> desired = new HashSet<>(matchingStates);
             desired.removeIf(s -> s.getBlock() instanceof BarrelBlock);
             for (BlockState state : fishingNetBlock.getStateDefinition().getPossibleStates()) {
+                if (state.getValue(FishingNet.UPPER)) continue; // skip the top half
                 desired.add(state);
             }
 
@@ -70,7 +70,6 @@ public class POIReplacer {
                     sengokuFabric.LOGGER.error("POIReplacer: failed to replace matchingStates via reflection.", reflectEx);
                 }
             }
-
         } catch (Exception ex) {
             sengokuFabric.LOGGER.error("POIReplacer: fatal error while replacing fisherman POI.", ex);
         }

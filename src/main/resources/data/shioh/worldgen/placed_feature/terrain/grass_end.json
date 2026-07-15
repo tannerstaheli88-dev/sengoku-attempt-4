@@ -4,7 +4,7 @@
     "config": {
       "tries": 56,
       "xz_spread": 16,
-      "y_spread": 3,
+      "y_spread": 1,
       "feature": {
         "feature": {
           "type": "minecraft:random_selector",

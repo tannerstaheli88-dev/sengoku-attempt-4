@@ -44,9 +44,10 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 /**
  * Goryo entity - a vengeful ghost samurai that haunts the Nether.
  */
-public class GoryoEntity extends AbstractIllager {
+public class GoryoEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
     private static final EntityDataAccessor<Boolean> DATA_WINDING_UP = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_WINDUP_TICKS = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double SENGOKU_ELITE_MAX_HEALTH = 50.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
     private boolean sengoku$eliteWeaponInitialized = false;
@@ -62,6 +63,17 @@ public class GoryoEntity extends AbstractIllager {
         super.defineSynchedData(builder);
         builder.define(DATA_WINDING_UP, false);
         builder.define(DATA_WINDUP_TICKS, 0);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
 
     // Windup animation / state helpers (used by AI to synchronize client-side animation playback)
@@ -175,11 +187,9 @@ public void setAggressive(boolean aggressive) {
     
     @Override
     public IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return IllagerArmPose.ATTACKING;
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return IllagerArmPose.BOW_AND_ARROW;

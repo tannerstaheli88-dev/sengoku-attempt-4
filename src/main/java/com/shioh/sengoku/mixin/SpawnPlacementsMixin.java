@@ -75,6 +75,22 @@ public class SpawnPlacementsMixin {
         }
     }
 
+    @Inject(method = "checkSpawnRules", at = @At("HEAD"), cancellable = true)
+    private static <T extends Entity> void sengoku$raidSuppressionCheck(EntityType<T> entityType, ServerLevelAccessor level, MobSpawnType spawnType, BlockPos pos, RandomSource random, CallbackInfoReturnable<Boolean> cir) {
+        try {
+            if (spawnType != MobSpawnType.NATURAL) return;
+            if (!level.getLevel().dimensionType().natural()) return;
+            if (entityType.getCategory() != MobCategory.MONSTER) return;
+
+            if (!com.shioh.sengoku.util.RaidSpawnSuppressionUtil.allowedDuringRaid(level, pos, entityType)) {
+                sengokuFabric.LOGGER.debug("[sengoku] Blocking natural spawn of {} at {} due to active raid nearby", entityType, pos);
+                cir.setReturnValue(false);
+            }
+        } catch (Throwable t) {
+            sengokuFabric.LOGGER.debug("[sengoku] raidSuppressionCheck error for {} at {}: {}", entityType, pos, t.toString());
+        }
+    }
+
     @Inject(method = "isSpawnPositionOk", at = @At("HEAD"), cancellable = true)
     private static void sengoku$isSpawnPositionOk(EntityType<?> entityType, LevelReader level, BlockPos pos, CallbackInfoReturnable<Boolean> cir) {
         try {

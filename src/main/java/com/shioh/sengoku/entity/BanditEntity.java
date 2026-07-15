@@ -84,10 +84,10 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
     
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes()
-            .add(Attributes.MOVEMENT_SPEED, 0.35)
+            .add(Attributes.MOVEMENT_SPEED, 0.3)
             .add(Attributes.FOLLOW_RANGE, 32.0)
             .add(Attributes.MAX_HEALTH, 12.0)  // Reduced from 16
-            .add(Attributes.ATTACK_DAMAGE, 1.0)  // Reduced from 3.0
+            .add(Attributes.ATTACK_DAMAGE, 2.0)  // Reduced from 3.0
             .add(Attributes.ARMOR, 2.0);
     }
     

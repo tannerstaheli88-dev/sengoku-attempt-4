@@ -5,7 +5,7 @@
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2,
-      "sound": "minecraft:ambient.cave",
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
       "tick_delay": 6000
     },
     "fog_color": 14998993,
@@ -51,9 +51,13 @@
   ],
   "has_precipitation": false,
   "spawn_costs": {
+    "sengoku:kamiike_hime": {
+      "charge": 0.7,
+      "energy_budget": 0.152
+    },
     "sengoku:ningyo": {
       "charge": 0.7,
-      "energy_budget": 0.7
+      "energy_budget": 0.15
     },
     "minecraft:enderman": {
       "charge": 2,

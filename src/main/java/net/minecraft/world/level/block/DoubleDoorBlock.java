@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -108,6 +109,10 @@ public class DoubleDoorBlock extends Block {
         }
         return this.getShape(state, level, pos, context);
     }
+    @Override
+    protected boolean canBeReplaced(BlockState state, Fluid fluid) {
+        return false;
+    }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
@@ -189,7 +194,7 @@ public class DoubleDoorBlock extends Block {
         BlockPos otherLower = this.computeOtherLower(pos, state);
         BlockPos otherUpper = otherLower.above();
         // Only place the other column if both lower and upper positions are replaceable/empty
-        if (level.isEmptyBlock(otherLower) && level.isEmptyBlock(otherUpper)) {
+        if (level.getBlockState(otherLower).canBeReplaced() && level.getBlockState(otherUpper).canBeReplaced()) {
             // Create the other column state: same facing/powered/open but opposite SIDE.
             // Use the SAME hinge side so both panels move toward the hinge together (don't split apart).
             DoorHingeSide sameHinge = state.getValue(HINGE);

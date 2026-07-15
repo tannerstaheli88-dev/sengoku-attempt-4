@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -126,11 +127,11 @@ public class TripleDoorBlock extends Block {
         BlockState rightLowerState = this.defaultBlockState().setValue(FACING, facing).setValue(HALF, DoubleBlockHalf.LOWER).setValue(PART, Part.RIGHT).setValue(POWERED, state.getValue(POWERED));
         BlockState rightUpperState = rightLowerState.setValue(HALF, DoubleBlockHalf.UPPER);
 
-        if (level.isEmptyBlock(leftLower) && level.isEmptyBlock(leftUpper)) {
+if (level.getBlockState(leftLower).canBeReplaced() && level.getBlockState(leftUpper).canBeReplaced()) {
             level.setBlock(leftLower, leftLowerState, 3);
             level.setBlock(leftUpper, leftUpperState, 3);
         }
-        if (level.isEmptyBlock(rightLower) && level.isEmptyBlock(rightUpper)) {
+        if (level.getBlockState(rightLower).canBeReplaced() && level.getBlockState(rightUpper).canBeReplaced()) {
             level.setBlock(rightLower, rightLowerState, 3);
             level.setBlock(rightUpper, rightUpperState, 3);
         }
@@ -253,7 +254,10 @@ public class TripleDoorBlock extends Block {
             default -> EAST_AABB;
         };
     }
-
+@Override
+    protected boolean canBeReplaced(BlockState state, Fluid fluid) {
+        return false;
+    }
     private void playSound(@Nullable Entity source, Level level, BlockPos pos, boolean isOpening) {
         level.playSound(source, pos, isOpening ? this.type.doorOpen() : this.type.doorClose(), SoundSource.BLOCKS, 1.0F, level.getRandom().nextFloat() * 0.1F + 0.9F);
     }

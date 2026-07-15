@@ -204,8 +204,10 @@ public class sengokuFabric implements ModInitializer {
         try { com.shioh.sengoku.spawn.GakiSpawner.register(); } catch (Throwable ignored) {}
         // Register Omukade patrol spawner (mostly underground, occasional surface patrols)
         try { com.shioh.sengoku.spawn.OmukadePatrolSpawner.register(); } catch (Throwable ignored) {}
+        try { com.shioh.sengoku.spawn.GashadokuroSpawner.register(); } catch (Throwable ignored) {}
         try { com.shioh.sengoku.spawn.IkuchiSpawner.register(); } catch (Throwable ignored) {}
         try { com.shioh.sengoku.spawn.UmiBozuSpawner.register(); } catch (Throwable ignored) {}
+        try { com.shioh.sengoku.spawn.UmiNyoboSpawner.register(); } catch (Throwable ignored) {}
         try { com.shioh.sengoku.spawn.UmiInuSpawner.register(); } catch (Throwable ignored) {}
         // Akugyo spawner removed — no registration (file deleted)
         // Giant daytime despawn + Yuki Onna clear-weather despawn (respects PersistenceRequired)

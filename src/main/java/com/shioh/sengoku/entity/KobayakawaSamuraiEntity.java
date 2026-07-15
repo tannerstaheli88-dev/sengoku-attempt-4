@@ -38,8 +38,11 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Kobayakawa Samurai - Exact copy of Vindicator but attacks other clans and carries iron sword or yari.
  */
-public class KobayakawaSamuraiEntity extends Vindicator {
-    
+public class KobayakawaSamuraiEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_BLOCKING =
+        net.minecraft.network.syncher.SynchedEntityData.defineId(KobayakawaSamuraiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
     private static final float SENGOKU_ELITE_SPAWN_CHANCE = 0.08F;
     private static final double SENGOKU_ELITE_MAX_HEALTH = 48.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
@@ -47,6 +50,22 @@ public class KobayakawaSamuraiEntity extends Vindicator {
 
     public KobayakawaSamuraiEntity(EntityType<? extends Vindicator> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
     
     @Override
@@ -136,20 +155,6 @@ public class KobayakawaSamuraiEntity extends Vindicator {
     }
 
     @Override
-    public boolean isAlliedTo(Entity other) {
-        if (other == null) return false;
-        // Treat iron golems as allies so they won't attack clan mobs
-        if (other instanceof IronGolem) return true;
-        if (other instanceof KobayakawaSamuraiEntity || other instanceof KobayakawaAshigaruEntity || other instanceof KobayakawaSoheiEntity) {
-            return true;
-        }
-        if (other instanceof AbstractIllager) {
-            return false;
-        }
-        return super.isAlliedTo(other);
-    }
-
-    @Override
     protected void registerGoals() {
         // DON'T call super - override vanilla targeting completely
         this.goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(this));
@@ -227,12 +232,24 @@ public class KobayakawaSamuraiEntity extends Vindicator {
     }
     
     @Override
+    public boolean isAlliedTo(Entity other) {
+        if (other == null) return false;
+        // Treat iron golems as allies so they won't attack clan mobs
+        if (other instanceof IronGolem) return true;
+        if (other instanceof KobayakawaSamuraiEntity || other instanceof KobayakawaAshigaruEntity || other instanceof KobayakawaSoheiEntity) {
+            return true;
+        }
+        if (other instanceof AbstractIllager) {
+            return false;
+        }
+        return super.isAlliedTo(other);
+    }
+
+    @Override
     public IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return IllagerArmPose.ATTACKING;
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return IllagerArmPose.BOW_AND_ARROW;

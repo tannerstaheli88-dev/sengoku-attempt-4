@@ -308,7 +308,7 @@ public static final EntityType<IkuchiEntity> IKUCHI = Registry.register(
     BuiltInRegistries.ENTITY_TYPE,
     ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi"),
     EntityType.Builder.<IkuchiEntity>of(IkuchiEntity::new, MobCategory.WATER_CREATURE)
-        .sized(1.2F, 1.2F)
+        .sized(3.0F, 3.0F)
         .clientTrackingRange(10)
         .updateInterval(3)
         .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi").toString())
@@ -318,7 +318,7 @@ public static final EntityType<IkuchiPartEntity> IKUCHI_PART = Registry.register
     BuiltInRegistries.ENTITY_TYPE,
     ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi_part"),
     EntityType.Builder.<IkuchiPartEntity>of(IkuchiPartEntity::new, MobCategory.WATER_CREATURE)
-        .sized(1.0F, 1.0F)
+        .sized(2.4F, 2.0F)
         .clientTrackingRange(10)
         .updateInterval(3)
         .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi_part").toString())
@@ -328,7 +328,7 @@ public static final EntityType<IkuchiEndEntity> IKUCHI_END = Registry.register(
     BuiltInRegistries.ENTITY_TYPE,
     ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi_end"),
     EntityType.Builder.<IkuchiEndEntity>of(IkuchiEndEntity::new, MobCategory.WATER_CREATURE)
-        .sized(0.8F, 0.8F)
+        .sized(2.4F, 1.8F)
         .clientTrackingRange(10)
         .updateInterval(3)
         .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "ikuchi_end").toString())

@@ -27,6 +27,9 @@ import com.shioh.sengoku.client.model.DragonArmsModel;
 import com.shioh.sengoku.client.model.DragonHeadModel;
 import com.shioh.sengoku.client.model.DragonPartThinModel;
 import com.shioh.sengoku.client.model.DragonTailModel;
+import com.shioh.sengoku.client.model.WarlordModel;
+import com.shioh.sengoku.client.model.RoninModel;
+import com.shioh.sengoku.client.model.GoryoModel;
 import com.shioh.sengoku.client.renderer.BanditRenderer;
 import com.shioh.sengoku.client.renderer.MacaqueRenderer;
 import com.shioh.sengoku.client.renderer.RoninRenderer;
@@ -321,6 +324,9 @@ public class sengokuClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(DragonNeckModel.LAYER_LOCATION, DragonNeckModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(DragonArmsModel.LAYER_LOCATION, DragonArmsModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(DragonTailModel.LAYER_LOCATION, DragonTailModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(WarlordModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(RoninModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(GoryoModel.LAYER_LOCATION, GoryoModel::createBodyLayer);
         // Simple editable models for Kojin, Ningyo, and Akugyo
         EntityModelLayerRegistry.registerModelLayer(com.shioh.sengoku.client.model.UmiBozuModel.LAYER_LOCATION, com.shioh.sengoku.client.model.UmiBozuModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(com.shioh.sengoku.client.model.KojinModel.LAYER_LOCATION, com.shioh.sengoku.client.model.KojinModel::createBodyLayer);
@@ -408,6 +414,21 @@ public class sengokuClient implements ClientModInitializer {
                     sengokuFabric.asId("for_sodium_users"),
                     FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
                     Component.literal("For Sodium Users"),
+                    ResourcePackActivationType.NORMAL);
+                ResourceManagerHelper.registerBuiltinResourcePack(
+                    sengokuFabric.asId("sengoku_optimizer"),
+                    FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
+                    Component.literal("Optimized Leaves"),
+                    ResourcePackActivationType.NORMAL);
+                ResourceManagerHelper.registerBuiltinResourcePack(
+                    sengokuFabric.asId("sengoku_glowing_ore"),
+                    FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
+                    Component.literal("Glowing Ore"),
+                    ResourcePackActivationType.NORMAL);
+                ResourceManagerHelper.registerBuiltinResourcePack(
+                    sengokuFabric.asId("sengoku_msg_alert_sound"),
+                    FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
+                    Component.literal("MSG Alert Sound (For Fun)"),
                     ResourcePackActivationType.NORMAL);
                 ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
             new IdentifiableResourceReloadListener() {

@@ -242,10 +242,13 @@ public class AkugyoEntity extends Monster {
 	private int guardSearchCooldown = 0;
 	// When true the Akugyo is returning to its guard center and should not pursue targets
 	private boolean returningToCenter = false;
-
+	private static final int HEAL_INTERVAL_TICKS = 40; // every 2 seconds
+	private static final float HEAL_AMOUNT = 1.0F;
+	private int healTimer = 0;
 	// Fire breath attack fields
 	private static final int FIRE_BREATH_DURATION = 20;
 	private static final int FIRE_BREATH_COOLDOWN_TICKS = 100;
+	private static final double FIRE_BREATH_Y_OFFSET = 0.6D;
 	private int fireBreathTicks = 0;
 	private int fireBreathCooldown = 0;
 
@@ -258,50 +261,49 @@ public class AkugyoEntity extends Monster {
 	 * Performs a fire breath attack as they do in the folk lore
 	 */
 	private void performFireBreathAttack(LivingEntity target) {
-		this.getLookControl().setLookAt(target, 45.0F, 30.0F);
+    this.getLookControl().setLookAt(target, 45.0F, 30.0F);
 
-		Vec3 origin = this.position().add(0.0D, this.getEyeHeight(), 0.0D);
-		Vec3 targetPos = target.getEyePosition(1.0F);
-		Vec3 direction = targetPos.subtract(origin);
+    Vec3 origin = this.position().add(0.0D, this.getEyeHeight(), 0.0D);
+    Vec3 targetPos = target.getEyePosition(1.0F);
+    Vec3 direction = targetPos.subtract(origin);
 
-		if (direction.lengthSqr() < 1.0E-4D) {
-			return;
-		}
+    if (direction.lengthSqr() < 1.0E-4D) {
+        return;
+    }
 
-		direction = direction.normalize();
+    direction = direction.normalize();
 
-		Vec3 breathEnd = origin.add(direction.scale(5.0D));
+    Vec3 breathEnd = origin.add(direction.scale(5.0D));
 
-		if (this.level() instanceof ServerLevel serverLevel) {
-			for (int i = 1; i <= 10; i++) {
-				Vec3 particlePos = origin.add(direction.scale(0.5D * i));
-				serverLevel.sendParticles(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z, 5,
-					direction.x * 0.05D, direction.y * 0.02D, direction.z * 0.05D, 0.0D);
-				serverLevel.sendParticles(ParticleTypes.SMOKE, particlePos.x, particlePos.y, particlePos.z, 2,
-					direction.x * 0.03D, direction.y * 0.01D, direction.z * 0.03D, 0.0D);
-			}
-		} else {
-			for (int i = 1; i <= 10; i++) {
-				Vec3 particlePos = origin.add(direction.scale(0.5D * i));
-				this.level().addParticle(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z,
-					direction.x * 0.02D, direction.y * 0.01D, direction.z * 0.02D);
-				this.level().addParticle(ParticleTypes.SMOKE, particlePos.x, particlePos.y, particlePos.z,
-					direction.x * 0.01D, direction.y * 0.005D, direction.z * 0.01D);
-			}
-		}
+    if (this.level() instanceof ServerLevel serverLevel) {
+        for (int i = 1; i <= 10; i++) {
+            Vec3 particlePos = origin.add(direction.scale(0.5D * i)).subtract(0.0D, FIRE_BREATH_Y_OFFSET, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z, 5,
+                direction.x * 0.05D, direction.y * 0.02D, direction.z * 0.05D, 0.0D);
+            serverLevel.sendParticles(ParticleTypes.SMOKE, particlePos.x, particlePos.y, particlePos.z, 2,
+                direction.x * 0.03D, direction.y * 0.01D, direction.z * 0.03D, 0.0D);
+        }
+    } else {
+        for (int i = 1; i <= 10; i++) {
+            Vec3 particlePos = origin.add(direction.scale(0.5D * i)).subtract(0.0D, FIRE_BREATH_Y_OFFSET, 0.0D);
+            this.level().addParticle(ParticleTypes.FLAME, particlePos.x, particlePos.y, particlePos.z,
+                direction.x * 0.02D, direction.y * 0.01D, direction.z * 0.02D);
+            this.level().addParticle(ParticleTypes.SMOKE, particlePos.x, particlePos.y, particlePos.z,
+                direction.x * 0.01D, direction.y * 0.005D, direction.z * 0.01D);
+        }
+    }
 
-		if (!this.level().isClientSide && this.fireBreathTicks % 4 == 0) {
-			AABB breathZone = new AABB(origin, breathEnd).inflate(0.6D);
-			if (target.getBoundingBox().inflate(0.3D).intersects(breathZone)) {
-				target.hurt(this.damageSources().mobAttack(this), 4.5F);
-				boolean blockedByPlayer = (target instanceof Player p && p.isBlocking());
-				// If the target is a player and is blocking (shield), do not set on fire
-				if (!blockedByPlayer) {
-					target.setRemainingFireTicks(160); // 8 seconds of fire (160 ticks)
-				}
-			}
-		}
-	}
+    if (!this.level().isClientSide && this.fireBreathTicks % 4 == 0) {
+        AABB breathZone = new AABB(origin, breathEnd).inflate(0.6D);
+        if (target.getBoundingBox().inflate(0.3D).intersects(breathZone)) {
+            target.hurt(this.damageSources().mobAttack(this), 4.5F);
+            boolean blockedByPlayer = (target instanceof Player p && p.isBlocking());
+            if (!blockedByPlayer) {
+                target.setRemainingFireTicks(160);
+            }
+        }
+    }
+}
 
 	@Override
 	protected PathNavigation createNavigation(Level level) {
@@ -429,7 +431,21 @@ public class AkugyoEntity extends Monster {
 				}
 			}
 		}
-
+// Passive regeneration: only while guarding a stronghold, idle, and not mid-return.
+// Not applied in The End since territorial/guard behavior is disabled there.
+if (!this.level().isClientSide
+        && this.level().dimension() != Level.END
+        && this.hasRestriction()
+        && this.getTarget() == null
+        && !this.returningToCenter
+        && this.getHealth() < this.getMaxHealth()) {
+    if (this.healTimer-- <= 0) {
+        this.healTimer = HEAL_INTERVAL_TICKS;
+        this.heal(HEAL_AMOUNT);
+    }
+} else {
+    this.healTimer = 0; // reset so healing doesn't "bank up" while out of the guard state
+}
 		// Stabilize rotation while swimming: align yaw to motion to avoid oscillation/spins
 		if (this.isInWater()) {
 			Vec3 vel = this.getDeltaMovement();
@@ -743,6 +759,7 @@ private int circleTimer = 0;
 private float circleSide = 1.0F;
 private boolean ramming = false;
 private int ramTimer = 0;
+private Vec3 ramDirection = null;
 private static final int CIRCLE_DURATION = 80;
 private static final int RAM_DURATION = 40;
 
@@ -805,35 +822,42 @@ if (this.akugyo.isInWater()) {
     double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
     Vec3 vel = this.akugyo.getDeltaMovement();
 
-    if (this.ramming) {
-        this.ramTimer++;
-        if (dist > 1.0E-6) {
-            double nx = dx / dist;
-            double ny = dy / dist;
-            double nz = dz / dist;
-            double targetSpeed = this.akugyo.level().dimension() == Level.END ? 1.55 : 1.05;
-            double ax = (nx * targetSpeed - vel.x) * 0.10;
-            double ay = (ny * targetSpeed - vel.y) * 0.10;
-            double az = (nz * targetSpeed - vel.z) * 0.10;
-            this.akugyo.setDeltaMovement(vel.add(ax, ay, az));
-        }
-        if (this.ramTimer >= RAM_DURATION || dist < 2.0) {
-            this.ramming = false;
-            this.ramTimer = 0;
-            this.circleTimer = 0;
-            this.circleSide = -this.circleSide;
-        }
-    } else {
+if (this.ramming) {
+    this.ramTimer++;
+    if (this.ramDirection != null) {
+        double targetSpeed = this.akugyo.level().dimension() == Level.END ? 1.85 : 1.35; // faster, committed charge
+        double ax = (this.ramDirection.x * targetSpeed - vel.x) * 0.14;
+        double ay = (this.ramDirection.y * targetSpeed - vel.y) * 0.14;
+        double az = (this.ramDirection.z * targetSpeed - vel.z) * 0.14;
+        this.akugyo.setDeltaMovement(vel.add(ax, ay, az));
+    }
+    // End the ram purely on time, NOT on proximity — let it overshoot and blow past the target.
+    if (this.ramTimer >= RAM_DURATION) {
+        this.ramming = false;
+        this.ramTimer = 0;
+        this.ramDirection = null;
+        this.circleTimer = 0;
+        this.circleSide = -this.circleSide; // wide turn: resume circling from the opposite side
+    }
+} else {
         this.circleTimer++;
-        if (this.circleTimer >= CIRCLE_DURATION) {
-            if (this.akugyo.random.nextFloat() < 0.6F) {
-                this.ramming = true;
-                this.ramTimer = 0;
-            } else {
-                this.circleSide = -this.circleSide;
-                this.circleTimer = 0;
-            }
-        }
+if (this.circleTimer >= CIRCLE_DURATION) {
+    if (this.akugyo.random.nextFloat() < 0.6F) {
+        this.ramming = true;
+        this.ramTimer = 0;
+        // Commit to a straight heading toward the target's CURRENT position, then hold it.
+        double rdx = t.getX() - this.akugyo.getX();
+        double rdy = t.getY() - this.akugyo.getY();
+        double rdz = t.getZ() - this.akugyo.getZ();
+        double rlen = Math.sqrt(rdx*rdx + rdy*rdy + rdz*rdz);
+        this.ramDirection = rlen > 1.0E-6
+            ? new Vec3(rdx / rlen, rdy / rlen, rdz / rlen)
+            : new Vec3(0, 0, 1);
+    } else {
+        this.circleSide = -this.circleSide;
+        this.circleTimer = 0;
+    }
+}
         double orbitRadius = Math.min(dist * 1.2, 22.0);
         double perpX = -dz * circleSide;
         double perpZ = dx * circleSide;
@@ -914,7 +938,7 @@ if (this.akugyo.isInWater()) {
 							try { this.akugyo.swing(net.minecraft.world.InteractionHand.MAIN_HAND); } catch (Throwable ignored) {}
 							float dmg = (float)this.akugyo.getAttributeValue(Attributes.ATTACK_DAMAGE);						// Apply bonus damage when in the End dimension
 						if (this.akugyo.level().dimension() == Level.END) {
-							dmg *= 1.5f; // 50% bonus damage in the End
+							dmg *= 1.2f; // 50% bonus damage in the End
 						}							boolean hit = false;
 							try {
 								hit = t.hurt(this.akugyo.damageSources().mobAttack(this.akugyo), dmg);

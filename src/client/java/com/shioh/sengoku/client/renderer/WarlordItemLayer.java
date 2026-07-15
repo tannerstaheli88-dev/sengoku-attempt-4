@@ -1,8 +1,8 @@
 package com.shioh.sengoku.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.shioh.sengoku.client.model.WarlordModel;
 import com.shioh.sengoku.entity.WarlordEntity;
-import net.minecraft.client.model.IllagerModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -12,9 +12,8 @@ import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
  * Custom item-in-hand layer for the Warlord.
  * Hides the held item while the Warlord is dormant to simulate a sheathed weapon.
  */
-public class WarlordItemLayer extends ItemInHandLayer<WarlordEntity, IllagerModel<WarlordEntity>> {
-
-    public WarlordItemLayer(RenderLayerParent<WarlordEntity, IllagerModel<WarlordEntity>> parent, ItemInHandRenderer itemRenderer) {
+public class WarlordItemLayer extends ItemInHandLayer<WarlordEntity, WarlordModel> {
+    public WarlordItemLayer(RenderLayerParent<WarlordEntity, WarlordModel> parent, ItemInHandRenderer itemRenderer) {
         super(parent, itemRenderer);
     }
 

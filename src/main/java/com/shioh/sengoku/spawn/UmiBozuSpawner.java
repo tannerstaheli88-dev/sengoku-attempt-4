@@ -5,6 +5,7 @@ import com.shioh.sengoku.registry.ModEntities;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class UmiBozuSpawner {
 
@@ -28,12 +31,15 @@ public final class UmiBozuSpawner {
         ResourceLocation.fromNamespaceAndPath("sengoku", "umibozu_spawnable")
     );
 
-    private static final int INTERVAL_TICKS = 5600; // ~3 minutes
+    private static final int INTERVAL_TICKS = 5600; // ~3 minutes, how often we check
+    private static final int COOLDOWN_TICKS = 72000; // minimum time between successful spawns (60 min)
     private static final int MIN_RADIUS = 1;
     private static final int MAX_RADIUS = 8;
     private static final int MAX_NEARBY_UMIBOZU = 1;
     private static final int SINGLE_INSTANCE_CHECK_RADIUS = 400;
     private static final int MIN_WATER_DEPTH = 16; // needs deep ocean
+
+    private static final Map<ResourceKey<Level>, Long> lastSpawnTime = new ConcurrentHashMap<>();
 
     private UmiBozuSpawner() {}
 
@@ -55,6 +61,14 @@ public final class UmiBozuSpawner {
 
         // Night only
         if (level.isDay()) return;
+
+        if (isOnCooldown(level)) {
+            com.shioh.sengoku.sengokuFabric.LOGGER.info(
+                "Umi Bozu spawn blocked: cooldown active ({} ticks remaining)",
+                COOLDOWN_TICKS - (level.getGameTime() - lastSpawnTime.getOrDefault(level.dimension(), 0L))
+            );
+            return;
+        }
 
         List<ServerPlayer> players = level.getPlayers(p -> !p.isSpectator());
         if (players.isEmpty()) return;
@@ -86,7 +100,18 @@ public final class UmiBozuSpawner {
         }
 
         boolean spawned = spawnUmiBozu(level, spawnPos);
+
+        if (spawned) {
+            lastSpawnTime.put(level.dimension(), level.getGameTime());
+        }
+
         com.shioh.sengoku.sengokuFabric.LOGGER.info("Umi Bozu spawn attempt at {}: {}", spawnPos, spawned ? "SUCCESS" : "FAILED");
+    }
+
+    private static boolean isOnCooldown(ServerLevel level) {
+        Long last = lastSpawnTime.get(level.dimension());
+        if (last == null) return false;
+        return (level.getGameTime() - last) < COOLDOWN_TICKS;
     }
 
     private static boolean hasActiveUmiBozuNearAnyPlayer(ServerLevel level, List<ServerPlayer> players) {

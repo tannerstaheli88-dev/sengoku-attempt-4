@@ -42,7 +42,7 @@ public class UmiInuSpawner {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             server.getAllLevels().forEach(level -> {
                 try {
-                    if (level.dimension() != Level.OVERWORLD) return;
+                    if (level.dimension() != Level.OVERWORLD && level.dimension() != Level.END) return;
                     ServerLevel slevel = (ServerLevel) level;
                     if (slevel.getGameTime() % INTERVAL_TICKS != 0) return;
                     trySpawn(slevel);

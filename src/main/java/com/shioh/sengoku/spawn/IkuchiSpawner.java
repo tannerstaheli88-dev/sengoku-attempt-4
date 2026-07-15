@@ -5,6 +5,7 @@ import com.shioh.sengoku.registry.ModEntities;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,11 +21,9 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Periodic spawner for Ikuchi.
- * Only spawns in deep ocean water, away from shallow shores.
- */
 public final class IkuchiSpawner {
 
     private static final TagKey<Biome> IKUCHI_SPAWNABLE = TagKey.create(
@@ -32,12 +31,16 @@ public final class IkuchiSpawner {
         ResourceLocation.fromNamespaceAndPath("sengoku", "ikuchi_spawnable")
     );
 
-    private static final int INTERVAL_TICKS = 2400; // test frequency
+    private static final int INTERVAL_TICKS = 2400; // how often we check for a spawn opportunity
+    private static final int COOLDOWN_TICKS = 24000; // minimum time between successful spawns (40 min)
     private static final int MIN_RADIUS = 32;
     private static final int MAX_RADIUS = 96;
     private static final int MAX_NEARBY_IKUCHI = 1;
     private static final int SINGLE_INSTANCE_CHECK_RADIUS = 300;
     private static final int MIN_WATER_DEPTH = 8;
+
+    // Tracks the last successful spawn time per dimension so cooldown survives an Ikuchi being killed/despawned.
+    private static final Map<ResourceKey<Level>, Long> lastSpawnTime = new ConcurrentHashMap<>();
 
     private IkuchiSpawner() {}
 
@@ -62,6 +65,14 @@ public final class IkuchiSpawner {
     private static void trySpawn(ServerLevel level) {
         if (!level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
             com.shioh.sengoku.sengokuFabric.LOGGER.info("Ikuchi spawn blocked: mob spawning disabled");
+            return;
+        }
+
+        if (isOnCooldown(level)) {
+            com.shioh.sengoku.sengokuFabric.LOGGER.info(
+                "Ikuchi spawn blocked: cooldown active ({} ticks remaining)",
+                COOLDOWN_TICKS - (level.getGameTime() - lastSpawnTime.getOrDefault(level.dimension(), 0L))
+            );
             return;
         }
 
@@ -113,11 +124,21 @@ public final class IkuchiSpawner {
 
         boolean spawned = spawnIkuchi(level, spawnPos);
 
+        if (spawned) {
+            lastSpawnTime.put(level.dimension(), level.getGameTime());
+        }
+
         com.shioh.sengoku.sengokuFabric.LOGGER.info(
             "Ikuchi spawn attempt at {}: {}",
             spawnPos,
             spawned ? "SUCCESS" : "FAILED"
         );
+    }
+
+    private static boolean isOnCooldown(ServerLevel level) {
+        Long last = lastSpawnTime.get(level.dimension());
+        if (last == null) return false;
+        return (level.getGameTime() - last) < COOLDOWN_TICKS;
     }
 
     private static boolean hasActiveIkuchiNearAnyPlayer(ServerLevel level, List<ServerPlayer> players) {

@@ -36,7 +36,7 @@ import java.util.EnumSet;
  * Warlord - a custom boss type based on the Vindicator.
  * Uses the same model and attributes as vanilla Vindicator by default.
  */
-public class WarlordEntity extends Vindicator {
+public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
     public static final float PHASE_TWO_HEALTH_FRACTION = 0.5F;
     private static final double PHASE_TWO_KNOCKBACK_RADIUS = 3.0D;
     private static final double PHASE_TWO_KNOCKBACK_STRENGTH = 3.15D;
@@ -47,11 +47,18 @@ public class WarlordEntity extends Vindicator {
     private boolean phaseTwoBurstTriggered = false;
     private static final EntityDataAccessor<Boolean> DATA_ACTIVE = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_MUSIC_ACTIVE = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double ACTIVATION_RANGE = 5.0D; // blocks to trigger combat
     // When in combat, give up when the player gets this far away (20-30 blocks requested)
     private static final double DEACTIVATION_RANGE = 30.0D; // distance to give up combat
     private static final double DEFENSE_RANGE = 3.0D; // instantly kill hostile mobs within this range (only in idle)
     // (music state is synced to clients by the server-side scanner `WarlordMusicSync`)
+    
+
+// Passive regen while idle/out of combat
+    private static final int HEAL_INTERVAL_TICKS = 30; // every 1.5 seconds
+    private static final float HEAL_AMOUNT = 2.0F;
+    private int healTimer = 0;
 
     public WarlordEntity(EntityType<? extends WarlordEntity> type, Level level) {
         super(type, level);
@@ -75,6 +82,17 @@ public class WarlordEntity extends Vindicator {
         super.defineSynchedData(builder);
         builder.define(DATA_ACTIVE, false);
         builder.define(DATA_MUSIC_ACTIVE, false);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
 
     @Override
@@ -246,16 +264,7 @@ public class WarlordEntity extends Vindicator {
             return false;
         }
 
-        try {
-            java.lang.reflect.Method method = this.getClass().getMethod("sengoku$isWeaponBlocking");
-            method.setAccessible(true);
-            Object result = method.invoke(this);
-            if (result instanceof Boolean) {
-                return ((Boolean) result).booleanValue();
-            }
-        } catch (Throwable ignored) {}
-
-        return false;
+        return this.sengoku$isBlockingPose();
     }
 
     @Override
@@ -334,6 +343,15 @@ public class WarlordEntity extends Vindicator {
                         } catch (Throwable ignored) {}
                     }
                 } catch (Throwable ignored) {}
+                // Passive regeneration while out of combat and not dormant-idle-killed
+    if (this.isAlive() && this.getHealth() < this.getMaxHealth()) {
+        if (this.healTimer-- <= 0) {
+            this.healTimer = HEAL_INTERVAL_TICKS;
+            this.heal(HEAL_AMOUNT);
+        }
+    } else {
+        this.healTimer = 0;
+    }
             }
         }
     }
@@ -365,11 +383,9 @@ public class WarlordEntity extends Vindicator {
 
     @Override
     public IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return IllagerArmPose.ATTACKING;
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return IllagerArmPose.BOW_AND_ARROW;

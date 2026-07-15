@@ -15,18 +15,35 @@
             "weight": 70
           },
           {
-            "data": 2,
+            "data": 2, 
             "weight": 20
           }
         ]
       }
     },
     {
+      "type": "minecraft:count",
+      "count": 50
+    },
+    {
+      "type": "minecraft:count",
+      "count": 10
+    },
+    {
       "type": "minecraft:in_square"
     },
     {
-      "type": "minecraft:heightmap",
-      "heightmap": "OCEAN_FLOOR_WG"
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "max_inclusive": {
+          "absolute": 55
+        },
+        "min_inclusive": {
+          "absolute": 0
+        },
+        "plateau": 0
+      }
     },
     {
       "type": "minecraft:block_predicate_filter",

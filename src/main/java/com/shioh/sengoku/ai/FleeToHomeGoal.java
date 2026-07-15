@@ -34,13 +34,13 @@ import java.util.List;
 public class FleeToHomeGoal extends Goal {
 
     private static final int    RECHECK_INTERVAL    = 20;    // ticks between path re-evaluations
-    private static final float  THREAT_DETECT_RANGE = 16.0F;
+    private static final float  THREAT_DETECT_RANGE = 26.0F;
     private static final float  THREAT_DANGER_ZONE  = 6.0F;  // blocks — path closer than this is "through" the mob
     private static final float  WAYPOINT_ARC_DIST   = 10.0F; // how far the arc swings sideways
-    private static final float  GOLEM_SEARCH_RANGE  = 32.0F; // wider than threat range — see a golem across the village
+    private static final float  GOLEM_SEARCH_RANGE  = 52.0F; // wider than threat range — see a golem across the village
     private static final double GOLEM_SHELTER_DIST  = 3.0;   // how far behind the golem the villager shelters
     private static final double GOLEM_REACHED_DIST  = 2.5;   // stop when this close to the shelter point
-    private static final double FLEE_SPEED          = 0.8D;
+    private static final double FLEE_SPEED          = 0.9D;
     private static final double HOME_REACHED_DIST   = 2.5D;
 
     private final Villager villager;

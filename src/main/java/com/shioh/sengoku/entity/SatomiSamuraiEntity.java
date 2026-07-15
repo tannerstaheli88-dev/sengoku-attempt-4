@@ -38,8 +38,11 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Satomi Samurai - Exact copy of Vindicator but attacks other clans and carries iron sword or yari.
  */
-public class SatomiSamuraiEntity extends Vindicator {
-    
+public class SatomiSamuraiEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_BLOCKING =
+        net.minecraft.network.syncher.SynchedEntityData.defineId(SatomiSamuraiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
     private static final float SENGOKU_ELITE_SPAWN_CHANCE = 0.08F;
     private static final double SENGOKU_ELITE_MAX_HEALTH = 48.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
@@ -228,11 +231,9 @@ public class SatomiSamuraiEntity extends Vindicator {
     
     @Override
     public IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return IllagerArmPose.ATTACKING; // one-handed block pose
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return IllagerArmPose.BOW_AND_ARROW;
@@ -302,7 +303,21 @@ public class SatomiSamuraiEntity extends Vindicator {
         }
         return result;
     }
-    
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
+    }
     @Override
     public boolean canAttack(net.minecraft.world.entity.LivingEntity target) {
         // Override the vanilla illager faction check completely

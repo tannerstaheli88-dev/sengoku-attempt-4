@@ -7,13 +7,13 @@
     },
     "salt": 19123341,
     "separation": 2,
-    "spacing": 10,
+    "spacing": 5,
     "spread_type": "triangular"
   },
   "structures": [
     {
       "structure": "minecraft:sea_lantern",
-      "weight": 25
+      "weight": 55
     },
     {
       "structure": "shioh:dragon_statue",

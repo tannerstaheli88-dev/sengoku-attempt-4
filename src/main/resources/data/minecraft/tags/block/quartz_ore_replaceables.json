@@ -3,8 +3,9 @@
     "minecraft:netherrack",
     "minecraft:cobbled_deepslate",
     "minecraft:deepslate",
-	"minecraft:stone",
-	"minecraft:granite",
+    "minecraft:end_stone",
+	  "minecraft:stone",
+	  "minecraft:granite",
     "minecraft:dirt"
   ]
 }

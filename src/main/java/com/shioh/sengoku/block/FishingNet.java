@@ -6,6 +6,8 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,7 +22,6 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 public class FishingNet extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty UPPER = BooleanProperty.create("upper");
-
     private static final VoxelShape SHAPE_NORTH_SOUTH = Block.box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D);
     private static final VoxelShape SHAPE_EAST_WEST = Block.box(0.0D, 0.0D, 7.0D, 16.0D, 16.0D, 9.0D);
 
@@ -47,6 +48,16 @@ public class FishingNet extends Block {
         Direction facing = ctx.getHorizontalDirection().getClockWise(); // flat face points at player
         BlockPos pos = ctx.getClickedPos();
         return this.defaultBlockState().setValue(FACING, facing).setValue(UPPER, false);
+    }
+
+    @Override
+    public BlockState rotate(BlockState state, Rotation rotation) {
+        return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+    }
+
+    @Override
+    public BlockState mirror(BlockState state, Mirror mirror) {
+        return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override

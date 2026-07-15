@@ -1,6 +1,7 @@
 {
   "replace": true,
   "values": [
-    "minecraft:village_snowy"
+    "minecraft:village_snowy",
+	"minecraft:end_city"
   ]
 }

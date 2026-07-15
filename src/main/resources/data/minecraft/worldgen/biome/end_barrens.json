@@ -5,7 +5,7 @@
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
-      "sound": "minecraft:ambient.cave",
+      "sound": "minecraft:ambient.underwater.loop.additions.ultra_rare",
       "tick_delay": 6000
     },
     "particle": {
@@ -20,54 +20,70 @@
     "water_fog_color": 1332810
   },
   "features": [
-    [
-      "shioh:terrain/beach_cliffs",
-      "shioh:terrain/disk_sand"
+    [ 
+      "minecraft:end_island_decorated"
     ],
-	[
+  	[
 	  "shioh:terrain/coral/cup_coral_patches",
 	  "shioh:terrain/coral/fire_coral_patches",
-	  "shioh:terrain/coral/bubble_coral_patches"
-	],
-    [
-      "minecraft:amethyst_geode"
-    ],
-    [
-      "minecraft:monster_room",
-      "minecraft:monster_room_deep",
-	  "shioh:terrain/sand"
-    ],
+	  "shioh:terrain/coral/bubble_coral_patches",
+	  "shioh:terrain/coral/horn_coral_patches",
+	  "shioh:terrain/coral/tube_coral_patches"
+	  ],
+    [],
+    [],
+    [],
     [],
     [],
     [
-      "minecraft:disk_sand",
-      "minecraft:disk_clay"
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_iron_small",
+      "minecraft:ore_gold",
+      "minecraft:ore_gold_lower",
+      "minecraft:ore_redstone",
+      "minecraft:ore_redstone_lower",
+      "minecraft:ore_diamond",
+      "minecraft:ore_diamond_large",
+      "minecraft:ore_diamond_buried",
+      "minecraft:ore_lapis",
+      "minecraft:ore_lapis_buried",
+	  "shioh:terrain/ore_shikkui_big",
+      "minecraft:ore_copper_large"
     ],
     [
-      "minecraft:ore_infested"
+      "shioh:terrain/spring_water_end"
     ],
-    [],
     [
-      "minecraft:glow_lichen",
-      "minecraft:trees_water",
-      "minecraft:flower_default",
-      "minecraft:patch_grass_badlands",
-      "minecraft:brown_mushroom_normal",
-      "minecraft:red_mushroom_normal",
+      "shioh:foliage/trees/secondary/trees_coral",
+      "shioh:misc/coralboulders",
+      "shioh:foliage/grass/patch_pampas_grass_short",
+      "minecraft:patch_waterlily",
+      "shioh:terrain/ryugu_vegetation",
+      "shioh:terrain/coral/patch_ceiling",
+      "shioh:terrain/coral/hanging_coral",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
-      "minecraft:warm_ocean_vegetation",
-	  "minecraft:patch_waterlily",
-      "minecraft:seagrass_warm",
+      "shioh:terrain/coral/warm_ocean_vegetation",
+	  "minecraft:seagrass_warm",
+      "shioh:foliage/grass/seagrass_end",
       "minecraft:sea_pickle",
-	  "minecraft:seagrass_normal",
+      "minecraft:seagrass_normal",
       "minecraft:seagrass_simple",
       "minecraft:kelp_cold"
     ],
-    [
-      "minecraft:freeze_top_layer"
-    ]
-	],
+    []
+  ],
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:ningyo": {

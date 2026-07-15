@@ -272,8 +272,8 @@ public class VillagerTradeLoader {
             
             // Level 3 - Journeyman
             map.put(3, new VillagerTrades.ItemListing[] {
-                new EmeraldsForItemsTrade(Items.BEEF, 1, 10, 16, 20),
-                new EmeraldsForItemsTrade(Items.MUTTON, 1, 7, 16, 20)
+                new EmeraldsForItemsTrade(Items.BEEF, 4, 1, 16, 2),
+                new EmeraldsForItemsTrade(Items.MUTTON, 7, 1, 16, 2)
             });
             
             // Level 4 - Expert

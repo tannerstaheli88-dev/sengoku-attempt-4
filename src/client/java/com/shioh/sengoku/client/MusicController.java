@@ -13,6 +13,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.client.gui.screens.WinScreen;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.JukeboxBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -23,6 +24,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Map;
 import java.util.UUID;
 import java.util.Locale;
+import java.util.Locale.Category;
 
 /**
  * Client-side music controller for Sengoku mod.
@@ -42,7 +44,11 @@ public class MusicController {
 
     private static int checkCooldown = 0;
     private static int fadeCooldown = 0;
-    private static final int JUKEBOX_DETECT_RADIUS = 24; // blocks, cube search
+private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
+    private static final int JUKEBOX_SILENCE_TICKS = 7 * 60 * 20; // 7 minutes
+    private static BlockPos trackedJukeboxPos = null;
+    private static int jukeboxSilenceTicksRemaining = 0;
+    private static int jukeboxScanCooldown = 0;
     private static final int CHECK_INTERVAL = 20; // check once per second
     private static final int FADE_OUT_TICKS = 40; // 2 seconds fade out
     private static final int FADE_IN_DELAY = 10; // 0.5 second pause before fade in
@@ -77,6 +83,7 @@ public class MusicController {
     private static Category targetCategory = Category.NONE;
     private static int replayTicksRemaining = 0; // countdown until next track plays in same category
     private static boolean isFading = false;
+    private static boolean creditsLogShown = false;
     private static boolean isFadingIn = false;
     private static FadingMusicInstance currentMusicInstance = null;
     private static FadingMusicInstance victoryMusicInstance = null;
@@ -618,11 +625,51 @@ public class MusicController {
         } catch (Throwable ignored) {}
     }
 
-    public static void clientTick() {
-        Minecraft client = Minecraft.getInstance();
-        if (client == null || client.isPaused()) return;
-        LocalPlayer player = client.player;
+public static void clientTick() {
+    Minecraft client = Minecraft.getInstance();
+    if (client == null) return;
+
+    if (client.screen != null) {
+        boolean looksLikeCredits = client.screen instanceof WinScreen;
+        if (looksLikeCredits) {
+            if (!creditsLogShown) {
+                try { sengokuFabric.LOGGER.info("[Music] Credits-like screen detected (pre-pause): {}", client.screen.getClass().getName()); } catch (Throwable ignored) {}
+                creditsLogShown = true;
+            }
+            stopCurrentMusic(client);
+            try { if (victoryMusicInstance != null) client.getSoundManager().stop(victoryMusicInstance); } catch (Throwable ignored) {}
+            victoryMusicInstance = null;
+            victorySongPlaying = false;
+            victoryPending = false;
+            isFading = false;
+            isFadingIn = false;
+            currentCategory = Category.NONE;
+            targetCategory = Category.NONE;
+            checkCooldown = 0;
+            return;
+        } else {
+            creditsLogShown = false; // some other screen is open, reset for next time
+        }
+    } else {
+        creditsLogShown = false; // no screen open, reset
+    }
+
+    if (client.isPaused()) return;
+
+LocalPlayer player = client.player;
         if (player == null) return;
+
+        // Jukebox 7-minute silence tracking: timer runs regardless of player range.
+        if (jukeboxSilenceTicksRemaining > 0) {
+            jukeboxSilenceTicksRemaining--;
+            if (jukeboxSilenceTicksRemaining == 0) {
+                trackedJukeboxPos = null;
+            }
+        }
+        if (--jukeboxScanCooldown <= 0) {
+            jukeboxScanCooldown = CHECK_INTERVAL;
+            try { updateJukeboxSilenceState(player.level(), player.blockPosition()); } catch (Throwable ignored) {}
+        }
         // If Ender Dragon boss is active (boss bar) or alive in The End, suppress Ryugu music immediately and skip music logic.
         try {
             // no-op: rely on detectCategory() entity check to suppress Ryugu when dragon present
@@ -891,22 +938,49 @@ public class MusicController {
             return false;
         }
     }
-    private static boolean isJukeboxPlayingNearby(Level level, BlockPos center) {
-    try {
-        BlockPos min = center.offset(-JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS);
-        BlockPos max = center.offset(JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS);
-        for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-            try {
-                BlockState state = level.getBlockState(p);
-                if (state.is(Blocks.JUKEBOX)
-                        && state.hasProperty(JukeboxBlock.HAS_RECORD)
-                        && state.getValue(JukeboxBlock.HAS_RECORD)) {
-                    return true;
+private static boolean isWithinJukeboxRadius(BlockPos pos, BlockPos jukeboxPos) {
+        return Math.abs(pos.getX() - jukeboxPos.getX()) <= JUKEBOX_DETECT_RADIUS
+                && Math.abs(pos.getY() - jukeboxPos.getY()) <= JUKEBOX_DETECT_RADIUS
+                && Math.abs(pos.getZ() - jukeboxPos.getZ()) <= JUKEBOX_DETECT_RADIUS;
+    }
+
+    // Scans for a playing jukebox once per second. Starts a 7-minute silence timer on
+    // detection (independent of player range afterward), and clears it early only if the
+    // disc is confirmed removed while the player is close enough to check.
+    private static void updateJukeboxSilenceState(Level level, BlockPos playerPos) {
+        try {
+            if (trackedJukeboxPos != null && jukeboxSilenceTicksRemaining > 0) {
+                if (isWithinJukeboxRadius(playerPos, trackedJukeboxPos)) {
+                    try {
+                        BlockState state = level.getBlockState(trackedJukeboxPos);
+                        boolean stillHasRecord = state.is(Blocks.JUKEBOX)
+                                && state.hasProperty(JukeboxBlock.HAS_RECORD)
+                                && state.getValue(JukeboxBlock.HAS_RECORD);
+                        if (!stillHasRecord) {
+                            jukeboxSilenceTicksRemaining = 0;
+                            trackedJukeboxPos = null;
+                        }
+                    } catch (Throwable ignored) {}
                 }
-            } catch (Throwable ignored) {}
-        }
-    } catch (Throwable ignored) {}
-    return false;
+                return; // timer already running; don't look for a new one
+            }
+
+            // No active timer: scan nearby for a jukebox with a record inserted
+            BlockPos min = playerPos.offset(-JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS);
+            BlockPos max = playerPos.offset(JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS);
+            for (BlockPos p : BlockPos.betweenClosed(min, max)) {
+                try {
+                    BlockState state = level.getBlockState(p);
+                    if (state.is(Blocks.JUKEBOX)
+                            && state.hasProperty(JukeboxBlock.HAS_RECORD)
+                            && state.getValue(JukeboxBlock.HAS_RECORD)) {
+                        trackedJukeboxPos = p.immutable();
+                        jukeboxSilenceTicksRemaining = JUKEBOX_SILENCE_TICKS;
+                        break;
+                    }
+                } catch (Throwable ignored) {}
+            }
+        } catch (Throwable ignored) {}
     }
     private static boolean isDragonBossBarVisible() {
         Minecraft client = Minecraft.getInstance();
@@ -944,27 +1018,6 @@ public class MusicController {
         Level level = player.level();
         // If the client is showing an end-credits / win / credits-like screen while in the End,
         // treat this as no-music (NONE) so the credits play silently.
-        try {
-            Minecraft client = Minecraft.getInstance();
-            if (client != null && client.screen != null) {
-                String clsName = client.screen.getClass().getName().toLowerCase(Locale.ROOT);
-                boolean looksLikeCredits = clsName.contains("credit") || clsName.contains("credits") || clsName.contains("win");
-                if (looksLikeCredits) {
-                    try { sengokuFabric.LOGGER.info("[Music] Credits-like screen detected: {}", client.screen.getClass().getName()); } catch (Throwable ignored) {}
-                    if (level != null) {
-                        try {
-                            if (level.dimension() == net.minecraft.world.level.Level.END || level.dimension().location().getPath().equals("the_end")) {
-                                return Category.NONE;
-                            }
-                        } catch (Throwable ignored) {
-                            return Category.NONE;
-                        }
-                    } else {
-                        return Category.NONE;
-                    }
-                }
-            }
-        } catch (Throwable ignored) {}
         BlockPos pos = player.blockPosition();
         int playerY = pos.getY();
         long dayTime = level.getDayTime() % 24000L;
@@ -1042,9 +1095,11 @@ public class MusicController {
         if (combatBasicServerActiveFlag) {
             return Category.COMBAT_BASIC;
         }
-        // Priority 3.95: Suppress ambient/village/castle music if a jukebox is playing nearby.
-        // Does NOT override boss/raid/combat music above this line.
-        if (isJukeboxPlayingNearby(level, pos)) {
+        // Priority 3.95: Suppress ambient/village/castle music while a jukebox's 7-minute
+        // silence timer is active AND the player is currently within range of it.
+        // The timer itself keeps running even when the player is out of range.
+        if (jukeboxSilenceTicksRemaining > 0 && trackedJukeboxPos != null
+                && isWithinJukeboxRadius(pos, trackedJukeboxPos)) {
             return Category.NONE;
         }
 

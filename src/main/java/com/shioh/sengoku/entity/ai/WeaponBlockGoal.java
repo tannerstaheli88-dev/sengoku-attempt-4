@@ -137,28 +137,28 @@ public class WeaponBlockGoal extends Goal {
         return this.mob.distanceToSqr(this.target) <= BLOCK_RANGE * BLOCK_RANGE;
     }
     
-    @Override
+@Override
     public void start() {
         if (this.mob.isPassenger()) return;
         this.target = this.mob.getTarget();
         this.blockDuration = 0;
         this.mob.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
         try {
-            if (isBlockableWeapon(this.mob.getMainHandItem())) {
-                setIllagerWeaponBlocking(this.mob, true);
+            if (isBlockableWeapon(this.mob.getMainHandItem()) && this.mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                blockable.sengoku$setBlockingPose(true);
             }
         } catch (Throwable ignored) {}
     }
     
-    @Override
+@Override
     public void stop() {
         this.mob.stopUsingItem();
         this.target = null;
         this.blockCooldown = BLOCK_COOLDOWN;
         this.blockDuration = 0;
         try {
-            if (isBlockableWeapon(this.mob.getMainHandItem())) {
-                setIllagerWeaponBlocking(this.mob, false);
+            if (this.mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                blockable.sengoku$setBlockingPose(false);
             }
         } catch (Throwable ignored) {}
     }
@@ -265,7 +265,9 @@ public class WeaponBlockGoal extends Goal {
                 long expiry = mob.level().getGameTime() + (long) ticks;
                 DISABLED_BLOCKING_EXPIRY.put(mob, expiry);
                 try { mob.stopUsingItem(); } catch (Throwable ignored) {}
-                try { setIllagerWeaponBlocking(mob, false); } catch (Throwable ignored) {}
+                try { if (mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                blockable.sengoku$setBlockingPose(false);
+            } } catch (Throwable ignored) {}
             }
         } catch (Throwable ignored) {}
     }
@@ -536,7 +538,9 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
             mob.setTarget(null);
             mob.getNavigation().stop();
             mob.stopUsingItem();
-            setIllagerWeaponBlocking(mob, false);
+            if (mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                blockable.sengoku$setBlockingPose(false);
+            }
         } catch (Throwable ignored) {}
 
         if (mob.level() instanceof ServerLevel serverLevel) {
@@ -634,7 +638,9 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
 
     private static void enforceBrokenPoiseState(Mob mob) {
         try { mob.stopUsingItem(); } catch (Throwable ignored) {}
-        try { setIllagerWeaponBlocking(mob, false); } catch (Throwable ignored) {}
+        try { if (mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                blockable.sengoku$setBlockingPose(false);
+            } } catch (Throwable ignored) {}
         try { mob.setAggressive(false); } catch (Throwable ignored) {}
         try { mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 4, false, false, true)); } catch (Throwable ignored) {}
     }

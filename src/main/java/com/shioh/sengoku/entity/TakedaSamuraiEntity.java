@@ -17,8 +17,8 @@ import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.monster.AbstractIllager;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionHand;
@@ -38,8 +38,11 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Takeda Samurai - Exact copy of Vindicator but attacks other clans and carries iron sword or yari.
  */
-public class TakedaSamuraiEntity extends Vindicator {
-    
+public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_BLOCKING =
+        net.minecraft.network.syncher.SynchedEntityData.defineId(TakedaSamuraiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
     private static final float SENGOKU_ELITE_SPAWN_CHANCE = 0.08F;
     private static final double SENGOKU_ELITE_MAX_HEALTH = 48.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
@@ -47,6 +50,22 @@ public class TakedaSamuraiEntity extends Vindicator {
 
     public TakedaSamuraiEntity(EntityType<? extends Vindicator> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
     
     @Override
@@ -230,11 +249,9 @@ public class TakedaSamuraiEntity extends Vindicator {
 
     @Override
     public IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return IllagerArmPose.ATTACKING;
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return IllagerArmPose.BOW_AND_ARROW;

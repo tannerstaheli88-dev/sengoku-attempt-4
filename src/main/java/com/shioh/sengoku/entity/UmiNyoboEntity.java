@@ -55,9 +55,10 @@ import net.minecraft.network.syncher.SynchedEntityData;
 /**
  * Umi Nyobo entity - a coastal yokai swordswoman with samurai-like combat.
  */
-public class UmiNyoboEntity extends AbstractIllager implements RangedAttackMob {
+public class UmiNyoboEntity extends AbstractIllager implements RangedAttackMob, com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
     private static final EntityDataAccessor<Boolean> DATA_WINDING_UP = SynchedEntityData.defineId(UmiNyoboEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_WINDUP_TICKS = SynchedEntityData.defineId(UmiNyoboEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(UmiNyoboEntity.class, EntityDataSerializers.BOOLEAN);
 
     public UmiNyoboEntity(EntityType<? extends UmiNyoboEntity> type, Level level) {
         super(type, level);
@@ -69,6 +70,17 @@ public class UmiNyoboEntity extends AbstractIllager implements RangedAttackMob {
         super.defineSynchedData(builder);
         builder.define(DATA_WINDING_UP, false);
         builder.define(DATA_WINDUP_TICKS, 0);
+        builder.define(DATA_BLOCKING, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
 
     public void setWindingUp(boolean flag) {
@@ -198,11 +210,9 @@ public class UmiNyoboEntity extends AbstractIllager implements RangedAttackMob {
 
     @Override
     public AbstractIllager.IllagerArmPose getArmPose() {
-        try {
-            if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
-                return AbstractIllager.IllagerArmPose.ATTACKING;
-            }
-        } catch (Throwable ignored) {}
+        if (this.sengoku$isBlockingPose()) {
+            return AbstractIllager.IllagerArmPose.ATTACKING;
+        }
 
         if (this.isUsingItem() && this.hasRangedWeapon()) {
             return AbstractIllager.IllagerArmPose.BOW_AND_ARROW;
