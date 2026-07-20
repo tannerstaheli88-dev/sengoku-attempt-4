@@ -3,6 +3,16 @@
   "values": [
     "minecraft:wheat",
     "sengoku:rice",
-	"sengoku:ramie_fiber"
+    "sengoku:ramie_fiber",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:beetroot",
+    "minecraft:melon_slice",
+    "minecraft:pumpkin",
+    "minecraft:nether_wart",
+    "minecraft:cocoa_beans",
+    "minecraft:torchflower_seeds",
+    "minecraft:pitcher_pod",
+    "minecraft:dried_kelp"
   ]
 }

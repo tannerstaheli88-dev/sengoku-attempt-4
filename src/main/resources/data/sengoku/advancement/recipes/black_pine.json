@@ -28,7 +28,8 @@
       "sengoku:black_pine_paly_shoji_frame",
       "sengoku:black_pine_shoji_frame",
       "sengoku:black_pine_tatami_block",
-      "sengoku:black_pine_tatami_mat"
+      "sengoku:black_pine_tatami_mat",
+	  "shioh:spruce_slab_to_plank"
     ]
   }
 }

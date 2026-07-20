@@ -66,14 +66,14 @@
   "spawn_costs": {
     "minecraft:enderman": {
       "charge": 0.7,
-      "energy_budget": 0.3
+      "energy_budget": 0.6
     },
     "sengoku:ningyo": {
-      "charge": 0.7,
+      "charge": 1,
       "energy_budget": 0.9
     },
     "sengoku:kamiike_hime": {
-      "charge": 0.7,
+      "charge": 1,
       "energy_budget": 0.9
     },
     "sengoku:umi_nyobo": {
@@ -85,8 +85,8 @@
       "energy_budget": 0.15
     },
     "minecraft:vex": {
-      "charge": 0.4,
-      "energy_budget": 0.5
+      "charge": 1,
+      "energy_budget": 0.9
     } 
   },
   "carvers": {},
@@ -126,7 +126,7 @@
       "minecraft:ore_diamond_buried",
       "minecraft:ore_lapis",
       "minecraft:ore_lapis_buried",
-	    "shioh:terrain/ore_shikkui_big",
+	  "shioh:terrain/ore_shikkui_big",
       "minecraft:ore_copper_large"
     ],
     [
@@ -135,6 +135,7 @@
     [
       "minecraft:chorus_plant",
       "minecraft:glow_lichen",
+	  "minecraft:patch_grass_normal",
       "shioh:foliage/trees/secondary/trees_pine",
       "shioh:foliage/grass/grass_end",
       "shioh:foliage/trees/ryugu/trees_sakura",

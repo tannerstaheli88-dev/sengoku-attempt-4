@@ -31,7 +31,8 @@
       "sengoku:oak_paly_shoji_frame",
       "sengoku:oak_shoji_frame",
       "sengoku:oak_tatami_block",
-      "sengoku:oak_tatami_mat"
+      "sengoku:oak_tatami_mat",
+	  "shioh:oak_slab_to_plank"
     ]
   }
 }

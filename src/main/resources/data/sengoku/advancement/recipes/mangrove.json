@@ -31,7 +31,8 @@
       "sengoku:mangrove_paly_shoji_frame",
       "sengoku:mangrove_shoji_frame",
       "sengoku:mangrove_tatami_block",
-      "sengoku:mangrove_tatami_mat"
+      "sengoku:mangrove_tatami_mat",
+	  "shioh:mangrove_slab_to_plank"
     ]
   }
 }

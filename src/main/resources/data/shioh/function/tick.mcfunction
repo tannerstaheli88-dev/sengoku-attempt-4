@@ -153,7 +153,7 @@ execute as @e[type=sengoku:crow] run attribute @s minecraft:generic.flying_speed
 execute as @e[type=pillager] run data modify entity @s HandItems[1] set value {id:"minecraft:spectral_arrow",Count:1}
 execute as @e[type=minecraft:piglin,nbt={HandItems:[{id:"minecraft:crossbow"},{}]}] run data modify entity @s HandItems[0] set value {id:"sengoku:stone_kanabo",Count:1}
 
-function shioh:remove_flame_particle
+function shioh:particles
 function shioh:tick2
 
 

@@ -2,9 +2,14 @@
   "replace": false,
   "values": [
     "minecraft:wheat_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:pumpkin_seeds",
+    "minecraft:beetroot_seeds",
     "sengoku:ramie",
+    "sengoku:tea_seeds",
     "#minecraft:flowers",
     "#minecraft:saplings",
-    "minecraft:stick"
+    "minecraft:stick",
+    "minecraft:mangrove_propagule"
   ]
 }

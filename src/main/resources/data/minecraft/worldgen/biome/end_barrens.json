@@ -66,6 +66,7 @@
       "shioh:terrain/spring_water_end"
     ],
     [
+	  "minecraft:patch_grass_normal",
       "shioh:foliage/trees/secondary/trees_coral",
       "shioh:misc/coralboulders",
       "shioh:foliage/grass/patch_pampas_grass_short",
@@ -87,7 +88,7 @@
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:ningyo": {
-      "charge": 0.7,
+      "charge": 1,
       "energy_budget": 0.9
     },
     "sengoku:umi_nyobo": {
@@ -115,8 +116,8 @@
       "energy_budget": 0.9
     },
     "sengoku:kamiike_hime": {
-      "charge": 0.7,
-      "energy_budget": 0.15
+      "charge": 1,
+      "energy_budget": 0.9
     }
   },
   "spawners": {

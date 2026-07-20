@@ -76,7 +76,7 @@ scoreboard objectives add shioh.diff dummy
 
 scoreboard players set #Skel_plus shioh.diff 1
 
-function shioh:remove_flame_particle
+function shioh:particles
 
 
 schedule function #shioh:1sec 1s

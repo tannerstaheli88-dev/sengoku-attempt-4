@@ -52,12 +52,12 @@
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:kamiike_hime": {
-      "charge": 0.7,
-      "energy_budget": 0.152
+      "charge": 4.7,
+      "energy_budget": 1
     },
     "sengoku:ningyo": {
-      "charge": 0.7,
-      "energy_budget": 0.15
+      "charge": 4.7,
+      "energy_budget": 1
     },
     "minecraft:enderman": {
       "charge": 2,

@@ -18,7 +18,7 @@
         },
         {
           "type": "item",
-          "name": "minecraft:emerald_block",
+          "name": "sengoku:dark_reeds_block",
           "functions": [
             {
               "function": "set_count",

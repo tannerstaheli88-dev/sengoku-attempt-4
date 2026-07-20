@@ -14,8 +14,8 @@
       "type": "minecraft:mul",
       "argument1": {
         "type": "minecraft:mul",
-        "argument1": "shioh:ryugu/elasticity/global",
-        "argument2": "shioh:ryugu/elasticity/x"
+        "argument1": "shioh:ryugu/thing_i_stole_from_nullscape/global",
+        "argument2": "shioh:ryugu/thing_i_stole_from_nullscape/x"
       },
       "argument2": {
         "type": "minecraft:noise",
@@ -39,8 +39,8 @@
       "type": "minecraft:mul",
       "argument1": {
         "type": "minecraft:mul",
-        "argument1": "shioh:ryugu/elasticity/global",
-        "argument2": "shioh:ryugu/elasticity/z"
+        "argument1": "shioh:ryugu/thing_i_stole_from_nullscape/global",
+        "argument2": "shioh:ryugu/thing_i_stole_from_nullscape/z"
       },
       "argument2": {
         "type": "minecraft:noise",

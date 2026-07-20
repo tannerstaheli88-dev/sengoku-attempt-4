@@ -28,7 +28,8 @@
       "sengoku:dark_cedar_paly_shoji_frame",
       "sengoku:dark_cedar_shoji_frame",
       "sengoku:dark_cedar_tatami_block",
-      "sengoku:dark_cedar_tatami_mat"
+      "sengoku:dark_cedar_tatami_mat",
+	  "shioh:dark_oak_slab_to_plank"
     ]
   }
 }

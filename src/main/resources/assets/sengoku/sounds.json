@@ -1310,6 +1310,9 @@
                     }, {
                         "name": "sengoku:music/ryugu/ryugu_ambient2",
                         "stream": true
+                    }, {
+                        "name": "sengoku:music/ryugu/ryugu_ambient3",
+                        "stream": true
                     }
                 ],
                 "subtitle": "subtitles.music.ryugu"

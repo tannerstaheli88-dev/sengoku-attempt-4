@@ -1,11 +1,10 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     "minecraft:short_grass",
     "minecraft:wheat",
     "minecraft:lilac",
     "minecraft:lily_of_the_valley",
-    "minecraft:wheat_seeds",
     "minecraft:peony",
     "minecraft:blue_orchid"
   ]

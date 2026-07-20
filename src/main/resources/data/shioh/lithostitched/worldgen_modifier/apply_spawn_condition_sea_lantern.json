@@ -16,8 +16,8 @@
             "range_type": "heightmap_relative",
             "heightmap": "MOTION_BLOCKING_NO_LEAVES",
             "permitted_range": {
-              "min_inclusive": -125,
-              "max_inclusive": 125
+              "min_inclusive": -50,
+              "max_inclusive": 50
             }
           },
           {

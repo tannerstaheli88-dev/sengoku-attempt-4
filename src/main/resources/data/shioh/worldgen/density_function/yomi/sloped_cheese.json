@@ -249,6 +249,6 @@
     },
     "type": "minecraft:mul"
   },
-  "argument2": "shioh:math/base_3d_noise",
+  "argument2": "shioh:math/yomi_terrain",
   "type": "minecraft:add"
 }

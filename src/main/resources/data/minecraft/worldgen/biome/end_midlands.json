@@ -67,8 +67,13 @@
     ],
     [
       "minecraft:chorus_plant",
+      "shioh:foliage/trees/secondary/trees_pine",
+      "shioh:foliage/grass/grass_end",
+      "shioh:foliage/trees/ryugu/trees_sakura",
+      "minecraft:flower_cherry",
+      "minecraft:trees_flower_forest",
       "shioh:misc/mossy_rocks",
-	    "shioh:misc/mossy_stone_pillars",
+	  "shioh:misc/mossy_stone_pillars",
       "shioh:foliage/trees/ryugu/mangrove_swamp_mangroves",
       "shioh:terrain/ryugu_vegetation",
 	    "minecraft:flower_forest_flowers",
@@ -88,8 +93,8 @@
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:ningyo": {
-      "charge": 0.7,
-      "energy_budget": 0.6
+      "charge": 1,
+      "energy_budget": 0.9
     },
     "sengoku:umi_nyobo": {
       "charge": 0.7,
@@ -104,7 +109,7 @@
       "energy_budget": 0.9
     },
     "sengoku:kamiike_hime": {
-      "charge": 0.7,
+      "charge": 1.7,
       "energy_budget": 0.6
     }
   },

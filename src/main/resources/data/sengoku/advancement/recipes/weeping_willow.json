@@ -28,7 +28,8 @@
       "sengoku:weeping_willow_paly_shoji_frame",
       "sengoku:weeping_willow_shoji_frame",
       "sengoku:weeping_willow_tatami_block",
-      "sengoku:weeping_willow_tatami_mat"
+      "sengoku:weeping_willow_tatami_mat",
+	  "shioh:warped_slab_to_plank"
     ]
   }
 }

@@ -13,7 +13,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "shioh:palace/palace_courtyard1",
-        "processors": "minecraft:empty",
+        "processors": "shioh:decoration/jungle_well_weathering",
         "projection": "rigid"
       },
       "weight": 1
@@ -22,7 +22,7 @@
       "element": {
         "element_type": "minecraft:single_pool_element",
         "location": "shioh:palace/palace_courtyard2",
-        "processors": "minecraft:empty",
+        "processors": "shioh:decoration/jungle_well_weathering",
         "projection": "rigid"
       },
       "weight": 1

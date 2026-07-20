@@ -3,7 +3,7 @@
    "argument1": {
       "type": "mul",
       "argument1": -0.2,
-      "argument2": "shioh:ryugu/elasticity/global"
+      "argument2": "shioh:ryugu/thing_i_stole_from_nullscape/global"
    },
    "argument2": {
       "type": "add",

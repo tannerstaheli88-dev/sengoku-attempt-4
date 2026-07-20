@@ -31,7 +31,8 @@
       "sengoku:birch_paly_shoji_frame",
       "sengoku:birch_shoji_frame",
       "sengoku:birch_tatami_block",
-      "sengoku:birch_tatami_mat"
+      "sengoku:birch_tatami_mat",
+	  "shioh:birch_slab_to_plank"
     ]
   }
 }

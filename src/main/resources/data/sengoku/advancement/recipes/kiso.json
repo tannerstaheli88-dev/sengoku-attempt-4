@@ -28,7 +28,8 @@
       "sengoku:kiso_paly_shoji_frame",
       "sengoku:kiso_shoji_frame",
       "sengoku:kiso_tatami_block",
-      "sengoku:kiso_tatami_mat"
+      "sengoku:kiso_tatami_mat",
+	  "shioh:jungle_slab_to_plank"
     ]
   }
 }

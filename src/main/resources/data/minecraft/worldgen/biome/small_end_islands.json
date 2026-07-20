@@ -67,6 +67,7 @@
     ],
     [
       "minecraft:glow_lichen",
+	  "minecraft:patch_grass_normal",
       "shioh:foliage/trees/ryugu/conifer_trees",
       "shioh:foliage/trees/ryugu/trees_sakura",
       "minecraft:flower_cherry",
@@ -94,11 +95,11 @@
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:ningyo": {
-      "charge": 0.7,
+      "charge": 1,
       "energy_budget": 0.9
     },
     "sengoku:kamiike_hime": {
-      "charge": 0.7,
+      "charge": 1,
       "energy_budget": 0.9
     },
     "sengoku:umi_nyobo": {
@@ -119,7 +120,7 @@
     },
     "minecraft:turtle": {
       "charge": 0.7,
-      "energy_budget": 0.15
+      "energy_budget": 0.95
     },
     "minecraft:squid": {
       "charge": 0.7,
@@ -131,7 +132,7 @@
     },
     "minecraft:dolphin": {
       "charge": 0.7,
-      "energy_budget": 0.15
+      "energy_budget": 0.35
     },
     "minecraft:guardian": {
       "charge": 0.7,

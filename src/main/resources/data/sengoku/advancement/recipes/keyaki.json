@@ -28,7 +28,8 @@
       "sengoku:keyaki_paly_shoji_frame",
       "sengoku:keyaki_shoji_frame",
       "sengoku:keyaki_tatami_block",
-      "sengoku:keyaki_tatami_mat"
+      "sengoku:keyaki_tatami_mat",
+	  "shioh:acacia_slab_to_plank"
     ]
   }
 }

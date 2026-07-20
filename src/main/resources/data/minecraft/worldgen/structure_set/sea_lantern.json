@@ -6,8 +6,8 @@
       "other_set": "minecraft:end_cities"
     },
     "salt": 19123341,
-    "separation": 2,
-    "spacing": 5,
+    "separation": 4,
+    "spacing": 6,
     "spread_type": "triangular"
   },
   "structures": [

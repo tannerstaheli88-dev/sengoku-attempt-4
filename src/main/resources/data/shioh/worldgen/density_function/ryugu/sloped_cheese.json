@@ -209,6 +209,6 @@
     },
     "type": "minecraft:mul"
   },
-  "argument2": "shioh:ryugu/base/base_3d_noise",
+  "argument2": "shioh:overworld/ridges",
   "type": "minecraft:add"
 }

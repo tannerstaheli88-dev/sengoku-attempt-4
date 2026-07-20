@@ -4,34 +4,40 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class AdjustableBeardRegistry {
-    private static final List<AdjustableBeardBox> ACTIVE_BEARDS = new ArrayList<>();
+    // volatile array reference — writers publish a new snapshot, readers just read the reference.
+    // no lock on the hot path.
+    private static volatile AdjustableBeardBox[] ACTIVE_BEARDS = new AdjustableBeardBox[0];
+    private static final Object WRITE_LOCK = new Object();
 
     private AdjustableBeardRegistry() {
     }
 
     public static void clear() {
-        synchronized (ACTIVE_BEARDS) {
-            ACTIVE_BEARDS.clear();
+        synchronized (WRITE_LOCK) {
+            ACTIVE_BEARDS = new AdjustableBeardBox[0];
         }
     }
 
     public static void add(AdjustableBeardBox beardBox) {
-        synchronized (ACTIVE_BEARDS) {
-            for (AdjustableBeardBox existing : ACTIVE_BEARDS) {
+        synchronized (WRITE_LOCK) {
+            AdjustableBeardBox[] current = ACTIVE_BEARDS;
+            for (AdjustableBeardBox existing : current) {
                 if (same(existing, beardBox)) {
                     return;
                 }
             }
-            ACTIVE_BEARDS.add(beardBox);
+            AdjustableBeardBox[] updated = new AdjustableBeardBox[current.length + 1];
+            System.arraycopy(current, 0, updated, 0, current.length);
+            updated[current.length] = beardBox;
+            ACTIVE_BEARDS = updated;
         }
     }
 
     public static double computeContribution(int x, int y, int z) {
+        AdjustableBeardBox[] snapshot = ACTIVE_BEARDS; // single volatile read, no lock
         double total = 0.0D;
-        synchronized (ACTIVE_BEARDS) {
-            for (AdjustableBeardBox beardBox : ACTIVE_BEARDS) {
-                total += beardBox.computeContribution(x, y, z);
-            }
+        for (AdjustableBeardBox beardBox : snapshot) {
+            total += beardBox.computeContribution(x, y, z);
         }
         return total;
     }

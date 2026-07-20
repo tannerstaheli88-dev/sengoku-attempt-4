@@ -31,7 +31,9 @@
       "sengoku:bamboo_paly_shoji_frame",
       "sengoku:bamboo_shoji_frame",
       "sengoku:bamboo_tatami_block",
-      "sengoku:bamboo_tatami_mat"
+      "sengoku:bamboo_tatami_mat",
+	  "shioh:bamboo_slab_to_plank",
+	  "shioh:bamboo_mosaic_slab_to_plank"
     ]
   }
 }
