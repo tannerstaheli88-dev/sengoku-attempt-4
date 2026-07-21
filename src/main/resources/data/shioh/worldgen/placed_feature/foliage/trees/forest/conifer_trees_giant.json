@@ -9,7 +9,7 @@
     },
     {
       "type": "minecraft:count",
-      "count": 50
+      "count": 40
     },
     {
       "type": "minecraft:count",
@@ -35,7 +35,7 @@
       "type": "lithostitched:condition",
       "condition": {
         "type": "lithostitched:grid",
-        "radius": 40,
+        "radius": 10,
         "distance_between_points": 6,
         "condition": {
           "type": "lithostitched:in_biome",
