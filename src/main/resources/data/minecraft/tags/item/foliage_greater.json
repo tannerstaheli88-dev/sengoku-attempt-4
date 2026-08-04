@@ -1,5 +1,5 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     "minecraft:wheat",
     "sengoku:rice",
@@ -12,7 +12,6 @@
     "minecraft:nether_wart",
     "minecraft:cocoa_beans",
     "minecraft:torchflower_seeds",
-    "minecraft:pitcher_pod",
-    "minecraft:dried_kelp"
+    "minecraft:pitcher_pod"
   ]
 }

@@ -198,9 +198,12 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                         }
                                     } catch (Throwable ignored) {}
 
-                                    // Strong knockback + brief slow on attacker
+                                    // Strong knockback + brief slow on attacker — skip for ranged/projectile
+                                    // attacks, since the "attacker" here is the shooter, not the projectile,
+                                    // and yanking a distant shooter toward you on a parried arrow feels wrong.
                                     try {
-                                        if (attacker instanceof net.minecraft.world.entity.LivingEntity livingAttacker) {
+                                        boolean isProjectileAttack = source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile;
+                                        if (!isProjectileAttack && attacker instanceof net.minecraft.world.entity.LivingEntity livingAttacker) {
                                             if (!(livingAttacker instanceof com.shioh.sengoku.entity.WarlordEntity)) {
                                                 net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(
                                                     livingAttacker.getX() - player.getX(), 0.0, livingAttacker.getZ() - player.getZ());

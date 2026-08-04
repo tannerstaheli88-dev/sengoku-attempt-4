@@ -32,6 +32,15 @@ public class AvoidShideGoal extends Goal {
     private static final int COOLDOWN_TICKS = 40; // ticks to wait after fleeing
     private static final int SAMPLE_ATTEMPTS = 20; // random samples per check
 
+    // Flee-distance tuning: wide search + minimum guaranteed distance from the shide,
+    // so the mob ends up well outside typical re-aggro/detection range, not just a few blocks off.
+    private static final int FLEE_HORIZONTAL_RANGE = 32;
+    private static final int FLEE_VERTICAL_RANGE = 10;
+    private static final double MIN_FLEE_DISTANCE = 32.0D;
+    private static final double MIN_FLEE_DISTANCE_SQ = MIN_FLEE_DISTANCE * MIN_FLEE_DISTANCE;
+    private static final int MAX_FLEE_ATTEMPTS = 6;
+    private static final int DETECTION_Y_RANGE = 6; // vertical detection range — shide often hangs from tori gate crossbeams
+
     public AvoidShideGoal(PathfinderMob mob, double speedModifier, int searchRange) {
         this.mob = mob;
         this.speedModifier = speedModifier;
@@ -64,13 +73,12 @@ public class AvoidShideGoal extends Goal {
         BlockPos mobPos = this.mob.blockPosition();
         // First, check a small guaranteed radius around the mob for reliability.
         int immediateRadius = Math.min(3, this.searchRange);
-        int yRange = 2;
-        BlockPos from = mobPos.offset(-immediateRadius, -yRange, -immediateRadius);
-        BlockPos to = mobPos.offset(immediateRadius, yRange, immediateRadius);
+        BlockPos from = mobPos.offset(-immediateRadius, -DETECTION_Y_RANGE, -immediateRadius);
+        BlockPos to = mobPos.offset(immediateRadius, DETECTION_Y_RANGE, immediateRadius);
 
         for (BlockPos pos : BlockPos.betweenClosed(from, to)) {
             if (this.mob.level().getBlockState(pos).getBlock() == SengokuBlocks.SHIDE) {
-                Vec3 awayPos = DefaultRandomPos.getPosAway(this.mob, 16, 7, Vec3.atBottomCenterOf(pos));
+                Vec3 awayPos = findFleePosition(pos);
                 if (awayPos != null) {
                     this.wantedPos = awayPos;
                     this.cooldown = COOLDOWN_TICKS;
@@ -91,11 +99,11 @@ public class AvoidShideGoal extends Goal {
                 rx = this.mob.getRandom().nextInt(closeSampleMax * 2 + 1) - closeSampleMax;
                 rz = this.mob.getRandom().nextInt(closeSampleMax * 2 + 1) - closeSampleMax;
             }
-            int ry = this.mob.getRandom().nextInt(5) - 2;
+            int ry = this.mob.getRandom().nextInt(DETECTION_Y_RANGE * 2 + 1) - DETECTION_Y_RANGE;
 
             BlockPos samplePos = mobPos.offset(rx, ry, rz);
             if (this.mob.level().getBlockState(samplePos).getBlock() == SengokuBlocks.SHIDE) {
-                Vec3 awayPos = DefaultRandomPos.getPosAway(this.mob, 16, 7, Vec3.atBottomCenterOf(samplePos));
+                Vec3 awayPos = findFleePosition(samplePos);
                 if (awayPos != null) {
                     this.wantedPos = awayPos;
                     this.cooldown = COOLDOWN_TICKS;
@@ -105,6 +113,35 @@ public class AvoidShideGoal extends Goal {
         }
 
         return false;
+    }
+
+    /**
+     * Finds a flee destination at least MIN_FLEE_DISTANCE away from the shide block,
+     * retrying with fresh random samples if the first attempts land too close.
+     * Falls back to the farthest candidate found if no attempt clears the minimum.
+     */
+    private Vec3 findFleePosition(BlockPos shidePos) {
+        Vec3 shideCenter = Vec3.atBottomCenterOf(shidePos);
+        Vec3 best = null;
+        double bestDistSq = -1.0D;
+
+        for (int attempt = 0; attempt < MAX_FLEE_ATTEMPTS; attempt++) {
+            Vec3 candidate = DefaultRandomPos.getPosAway(this.mob, FLEE_HORIZONTAL_RANGE, FLEE_VERTICAL_RANGE, shideCenter);
+            if (candidate == null) continue;
+
+            double distSq = candidate.distanceToSqr(shideCenter);
+            if (distSq >= MIN_FLEE_DISTANCE_SQ) {
+                return candidate;
+            }
+            if (distSq > bestDistSq) {
+                bestDistSq = distSq;
+                best = candidate;
+            }
+        }
+
+        // No candidate cleared the minimum (e.g. boxed in) — use the farthest one found
+        // rather than giving up and leaving the mob standing near the shide.
+        return best;
     }
 
     @Override

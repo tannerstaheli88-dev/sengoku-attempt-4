@@ -404,6 +404,21 @@
                     }, {
                         "name": "minecraft:mob/endermen/idle6",
                         "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
                     }
                 ],
                 "subtitle": "subtitles.entity.shiryo.ambient"
@@ -1493,6 +1508,21 @@
                         "stream": false
                     }, {
                         "name": "sengoku:ronin/aggro4",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
+                        "stream": false
+                    }, {
+                        "name": "minecraft:mob/silence",
                         "stream": false
                     }
                 ],

@@ -37,7 +37,7 @@
                   {
                     "weight": 10,
                     "data": {
-                      "Name": "minecraft:birch_leaves",
+                      "Name": "sengoku:autumnal_birch_leaves",
                       "Properties": {
                         "distance": "7",
                         "persistent": "false",
@@ -129,7 +129,7 @@
                   {
                     "weight": 10,
                     "data": {
-                      "Name": "minecraft:oak_leaves",
+                      "Name": "sengoku:autumnal_oak_leaves",
                       "Properties": {
                         "distance": "7",
                         "persistent": "false",
@@ -220,7 +220,7 @@
               {
                 "weight": 10,
                 "data": {
-                  "Name": "minecraft:birch_leaves",
+                  "Name": "sengoku:autumnal_keyaki_leaves",
                   "Properties": {
                     "distance": "7",
                     "persistent": "false",

@@ -10,7 +10,7 @@
     "minecraft:tuff_bricks",
     "minecraft:tuff_brick_slab",
     "minecraft:tuff_brick_stairs",
-    "minecraft:hay_block",
+	"#sengoku:straw_blocks",
     "#minecraft:leaves"
   ]
 }

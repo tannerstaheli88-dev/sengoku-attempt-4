@@ -10,17 +10,17 @@
     },
     {
       "structure": "shioh:castle_ruin",
-      "weight": 5
+      "weight": 3
     }
   ],
   "placement": {
 	"exclusion_zone": {
     "other_set": "minecraft:villages",
-    "chunk_count": 7
+    "chunk_count": 8
     },
     "salt": 992963,
-    "spacing": 30,
-    "separation": 18,
+    "spacing": 25,
+    "separation": 15,
     "type": "minecraft:random_spread"
   }
 }

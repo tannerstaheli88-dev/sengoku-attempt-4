@@ -2,7 +2,7 @@
   "feature": {
     "type": "minecraft:random_patch",
     "config": {
-      "tries": 256,
+      "tries": 56,
       "xz_spread": 5,
       "y_spread": 10,
       "feature": {

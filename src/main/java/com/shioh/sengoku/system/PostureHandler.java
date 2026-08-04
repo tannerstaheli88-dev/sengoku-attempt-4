@@ -28,19 +28,20 @@ import java.util.UUID;
 
 public class PostureHandler {
     private static final float PERFECT_PARRY_REDIRECT_MULTIPLIER = 0.30f;
-    private static final float PERFECT_PARRY_DIAMOND_AND_ABOVE_RESISTANCE = 1.00f;
+    private static final float PERFECT_PARRY_DIAMOND_AND_ABOVE_RESISTANCE = 0.70f;
     private static final float PERFECT_PARRY_IRON_RESISTANCE = 0.70f;
     private static final float PERFECT_PARRY_STONE_AND_GOLD_RESISTANCE = 0.40f;
     private static final float PERFECT_PARRY_WOOD_RESISTANCE = 0.20f;
 
     private static final int GUARD_BREAK_COOLDOWN_TICKS = 60; // 3 seconds (20 ticks * 3)
+    private static final float HUNGER_RECOVERY_FLOOR = 0.3f; // minimum recovery-rate multiplier at 0 hunger
     private static final int GUARD_BREAK_SLOW_TICKS = 24;
     private static final float SWORD_POSTURE_DAMAGE_MULTIPLIER = 0.85f;
     private static final float TANTO_POSTURE_DAMAGE_MULTIPLIER = 0.70f;
     private static final float YARI_POSTURE_DAMAGE_MULTIPLIER = 0.80f;
-    private static final float TETSUBO_POSTURE_DAMAGE_MULTIPLIER = 1.3f;
-    private static final float KANABO_POSTURE_DAMAGE_MULTIPLIER = 1.8f;
-    private static final float ODACHI_POSTURE_DAMAGE_MULTIPLIER = 1.8f;
+    private static final float TETSUBO_POSTURE_DAMAGE_MULTIPLIER = 1.1f;
+    private static final float KANABO_POSTURE_DAMAGE_MULTIPLIER = 1.4f;
+    private static final float ODACHI_POSTURE_DAMAGE_MULTIPLIER = 1.4f;
     private static final ResourceLocation BROKEN_GUARD_SPEED_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("sengoku", "broken_guard_speed");
     private static final double BROKEN_GUARD_SPEED_REDUCTION = -0.20D;
 
@@ -267,6 +268,13 @@ if (isParry) {
 
         syncBrokenGuardMovementModifier(player);
 
+        // Continuously cancel any block attempt while guard-broken, regardless of
+        // which weapon is currently held — closes the gap where swapping items
+        // bypassed the per-item cooldown applied at break time.
+        if (isGuardBroken(player) && player.isUsingItem()) {
+            player.stopUsingItem();
+        }
+
         // regen only every 5 ticks (reduce workload by 80%)
         if (player.tickCount % 5 != 0) return;
 
@@ -275,7 +283,13 @@ if (isParry) {
         if (!isGuardBroken(player)) {
             boolean blocking = player.isBlocking();
             // Adjust recovery for 5-tick interval
-            float recoveryRate = blocking ? 1f : 5f;
+            float recoveryRate = blocking ? 1f : 2f;
+
+            // Scale recovery by hunger: full hunger (20) = full rate, low hunger = slower recovery.
+            // Floor at HUNGER_RECOVERY_FLOOR so recovery never fully stalls even when starving.
+            float hunger = player.getFoodData().getFoodLevel();
+            float hungerFactor = Mth.clamp(hunger / 20f, HUNGER_RECOVERY_FLOOR, 1.0f);
+            recoveryRate *= hungerFactor;
 
             if (current > 0) {
                 float newValue = Math.max(0f, current - recoveryRate);

@@ -114,6 +114,9 @@
     ,"VindicatorAlwaysArmedMixin"
     ,"RaidSpawnHeightMixin"
     ,"FlowingFluidMixin"
+    ,"CamelStepIntervalMixin"
+    ,"SurfaceSystemMixin"
+    ,"SaplingBiomeGrowthMixin"
   ],
     "core": [
       "FireBlockNetherMixin"

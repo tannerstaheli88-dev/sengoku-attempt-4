@@ -16,24 +16,8 @@
     "minecraft:lily_pad",
     "minecraft:seagrass",
     "minecraft:sea_pickle",
-    "minecraft:moss_carpet",
-    "minecraft:azalea",
-    "minecraft:flowering_azalea",
-    "minecraft:spore_blossom",
-    "minecraft:big_dripleaf",
-    "minecraft:small_dripleaf",
-    "minecraft:hanging_roots",
-    "minecraft:twisting_vines",
-    "minecraft:weeping_vines",
-    "minecraft:crimson_fungus",
-    "minecraft:warped_fungus",
-    "minecraft:nether_sprouts",
     "minecraft:chorus_plant",
     "minecraft:chorus_flower",
-    "minecraft:brown_mushroom",
-    "minecraft:red_mushroom",
-    "minecraft:sugar_cane",
-    "minecraft:bamboo",
-    "minecraft:kelp"
+    "minecraft:dried_kelp"
   ]
 }

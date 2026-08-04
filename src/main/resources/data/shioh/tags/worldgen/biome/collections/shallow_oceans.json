@@ -3,6 +3,7 @@
   "values": [
     "minecraft:ocean",
     "minecraft:cold_ocean",
-    "minecraft:lukewarm_ocean"
+    "minecraft:lukewarm_ocean",
+	"minecraft:frozen_ocean"
   ]
 }

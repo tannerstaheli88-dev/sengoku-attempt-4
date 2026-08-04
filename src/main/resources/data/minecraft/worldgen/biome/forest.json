@@ -105,7 +105,6 @@
 	  "shioh:misc/mossy_rocks",
 	  "shioh:misc/stone_pillars",
       "shioh:foliage/grass/patch_tall_grass_2",
-      "minecraft:forest_flowers",
       "shioh:foliage/trees/secondary/forest_birch_grove",
       "shioh:foliage/trees/secondary/forest_pine",
       "shioh:foliage/trees/secondary/forest_montane",
@@ -118,14 +117,13 @@
     ],
     [
       "minecraft:freeze_top_layer",
-	    "shioh:terrain/snow_blocks",
+	  "shioh:terrain/snow_blocks",
       "shioh:foliage/grass/grass_forest",
-      "shioh:foliage/grass/fern_montane_forest",
       "shioh:foliage/grass/large_fern_forest",
       "shioh:terrain/volcanic_extinction",
       "shioh:terrain/replace_basalt_to_deepslate",
       "shioh:terrain/volcano_snow_blocks",
-	    "shioh:misc/snowy/layer/lite/first",
+	  "shioh:misc/snowy/layer/lite/first",
       "shioh:misc/snowy/layer/lite/second",
       "shioh:misc/snowy/layer/lite/third"
     ]

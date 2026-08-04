@@ -67,8 +67,8 @@
       "chunk_count": 8
     },
     "salt": 520,
-    "spacing": 15,
-    "separation": 7,
+    "spacing": 20,
+    "separation": 8,
     "type": "minecraft:random_spread"
   }
 }

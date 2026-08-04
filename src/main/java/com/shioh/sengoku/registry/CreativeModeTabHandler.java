@@ -199,6 +199,14 @@ public class CreativeModeTabHandler {
             entries.addAfter(SengokuBlocks.BLOODGOOD_LEAVES.asItem(), SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem(), SengokuBlocks.GINKGO_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.MAPLE_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_OAK_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_OAK_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_BIRCH_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_BIRCH_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_BLACK_PINE_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_BLACK_PINE_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_DARK_CEDAR_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_DARK_CEDAR_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_KEYAKI_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_KEYAKI_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_KISO_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_KISO_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_MANGROVE_LEAVES.asItem());
             // Saplings after oak sapling
             entries.addAfter(Items.OAK_SAPLING, SengokuBlocks.GINKGO_SAPLING.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_SAPLING.asItem(), SengokuBlocks.MAPLE_SAPLING.asItem());

@@ -34,104 +34,197 @@
         ]
       }
     },
-
     {
       "type": "minecraft:block_predicate_filter",
       "predicate": {
-        "type": "minecraft:all_of",
-        "predicates": [
-          {
-            "type": "minecraft:not",
-            "predicate": {
+        "type": "minecraft:not",
+        "predicate": {
+          "type": "minecraft:any_of",
+          "predicates": [
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [15, -1, 0],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                2,
+                -1,
+                0
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [-15, -1, 0],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                -2,
+                -1,
+                0
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [0, -1, 15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                0,
+                -1,
+                2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [0, -1, -15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                0,
+                -1,
+                -2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [15, -1, 15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                3,
+                -1,
+                0
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [15, -1, -15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                -3,
+                -1,
+                0
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [-15, -1, 15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
-            }
-          },
-          {
-            "type": "minecraft:not",
-            "predicate": {
+              "offset": [
+                0,
+                -1,
+                3
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
               "type": "minecraft:matching_blocks",
-              "offset": [-15, -1, -15],
-              "blocks": [
-                "minecraft:muddy_mangrove_roots",
-                "minecraft:farmland"
-              ]
+              "offset": [
+                0,
+                -1,
+                -3
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                2,
+                -1,
+                2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -2,
+                -1,
+                2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                2,
+                -1,
+                -2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -2,
+                -1,
+                -2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                1,
+                -1,
+                2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -1,
+                -1,
+                2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                1,
+                -1,
+                -2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -1,
+                -1,
+                -2
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                2,
+                -1,
+                1
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                2,
+                -1,
+                -1
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -2,
+                -1,
+                1
+              ],
+              "blocks": "#minecraft:villager_blocks"
+            },
+            {
+              "type": "minecraft:matching_blocks",
+              "offset": [
+                -2,
+                -1,
+                -1
+              ],
+              "blocks": "#minecraft:villager_blocks"
             }
-          }
-        ]
+          ]
+        }
       }
     },
-
     {
       "type": "minecraft:biome"
     }

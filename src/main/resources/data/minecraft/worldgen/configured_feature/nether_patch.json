@@ -10,9 +10,9 @@
         "Name": "minecraft:mycelium"
       }
     },
-    "replaceable": "#minecraft:moss_replaceable",
+    "replaceable": "#minecraft:nether_replaceable",
     "surface": "floor",
-    "vegetation_chance": 0.8,
+    "vegetation_chance": 0.2,
     "vegetation_feature": {
       "feature": "minecraft:nether_vegetation",
       "placement": []

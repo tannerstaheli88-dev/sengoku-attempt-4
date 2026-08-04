@@ -601,6 +601,7 @@ public class sengokuFabric implements ModInitializer {
         SengokuBlocks.init();
         // Register custom tree decorators that rely on mod blocks
         try { com.shioh.sengoku.registry.SengokuTreeDecorators.register(); } catch (Throwable ignored) {}
+        try { com.shioh.sengoku.registry.SengokuFeatures.register(); } catch (Throwable ignored) {}
         SoundRegistry.init();
         WeaponRegistry.init();
         EnchantmentRegistry.init();

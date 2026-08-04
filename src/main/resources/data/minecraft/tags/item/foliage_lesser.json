@@ -1,5 +1,5 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     "minecraft:wheat_seeds",
     "minecraft:melon_seeds",
@@ -10,6 +10,22 @@
     "#minecraft:flowers",
     "#minecraft:saplings",
     "minecraft:stick",
-    "minecraft:mangrove_propagule"
+    "minecraft:mangrove_propagule",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:sugar_cane",
+    "minecraft:kelp",
+    "minecraft:moss_carpet",
+    "minecraft:azalea",
+    "minecraft:flowering_azalea",
+    "minecraft:spore_blossom",
+    "minecraft:big_dripleaf",
+    "minecraft:small_dripleaf",
+    "minecraft:hanging_roots",
+    "minecraft:twisting_vines",
+    "minecraft:weeping_vines",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:nether_sprouts"
   ]
 }

@@ -79,7 +79,7 @@
       "element": {
         "location": "shioh:ruin/castle_ruin/mound_castle_small",
         "processors": "shioh:ruin/castle",
-        "projection": "rigid",
+        "projection": "terrain_matching",
         "element_type": "minecraft:legacy_single_pool_element"
       }
     },

@@ -27,7 +27,7 @@
             "entries": [
               {
                 "data": {
-                  "Name": "minecraft:mangrove_leaves",
+                  "Name": "sengoku:autumnal_mangrove_leaves",
                   "Properties": {
                     "distance": "7",
                     "persistent": "false",
@@ -38,7 +38,7 @@
               },
               {
                 "data": {
-                  "Name": "minecraft:mangrove_leaves",
+                  "Name": "sengoku:autumnal_mangrove_leaves",
                   "Properties": {
                     "distance": "7",
                     "persistent": "false",

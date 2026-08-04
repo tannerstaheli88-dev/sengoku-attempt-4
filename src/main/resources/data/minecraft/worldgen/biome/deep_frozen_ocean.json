@@ -1,4 +1,5 @@
 {
+  "temperature_modifier": "frozen",
   "carvers": {
     "air": [
       "minecraft:cave",
@@ -6,33 +7,31 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.4,
+  "downfall": 0.5,
   "effects": {
-    "fog_color": 11185841,
+    "fog_color": 12638463,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 10002336,
-    "water_color": 3034953,
-    "water_fog_color": 3034953
+    "sky_color": 8103167,
+    "water_color": 18286,
+    "water_fog_color": 18286
   },
   "features": [
-    [],
     [
-      "shioh:misc/stone_pile",
-      "shioh:terrain/highland_stone_cliffs_surface",
-      "shioh:terrain/highland_stone_cliffs",
-      "shioh:terrain/stone_cliffs_sheer",
-      "shioh:misc/boulders",
+      "shioh:terrain/beach_cliffs",
+      "shioh:terrain/stony_shore_tuff",
+      "shioh:terrain/stony_shore_grass"
+    ],
+    [
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode",
-    "sengoku:forest_rock"
+      "minecraft:amethyst_geode"
     ],
     [
       "minecraft:monster_room",
@@ -69,7 +68,9 @@
       "minecraft:disk_sand",
       "minecraft:disk_clay",
       "minecraft:disk_gravel",
-      "sengoku:iron_sand_in_river"
+      "sengoku:iron_sand_in_river",
+      "shioh:terrain/disk_sand_floor_transition",
+      "shioh:terrain/disk_sand_floor_transition_deep"
     ],
     [],
     [
@@ -77,25 +78,20 @@
       "minecraft:spring_lava"
     ],
     [
-      "shioh:foliage/grass/patch_mushroom",
-      "shioh:foliage/grass/dark_forest_grass",
-	  "shioh:foliage/trees/dark_forest/fallen_tree",
-      "shioh:foliage/trees/dark_forest/trees",
-	  "shioh:foliage/trees/dark_forest/thin_trees",
-    "shioh:foliage/bushes/bushes1",
-      "shioh:misc/lichen",
-      "shioh:misc/lichen_log",
       "minecraft:glow_lichen",
+      "minecraft:trees_water",
       "minecraft:flower_default",
-      "minecraft:patch_grass_forest",
+      "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
-      "minecraft:patch_berry_common"
+      "minecraft:seagrass_cold",
+      "minecraft:seagrass_simple",
+      "minecraft:kelp_cold"
     ],
     [
-      "minecraft:freeze_top_layer", 
+      "minecraft:freeze_top_layer",
       "shioh:misc/snowy/layer/first",
       "shioh:misc/snowy/layer/second",
       "shioh:misc/snowy/layer/third"
@@ -113,73 +109,12 @@
       }
     ],
     "axolotls": [],
-    "creature": [
-      {
-        "type": "minecraft:ocelot",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:goat",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 10
-      },
-      {
-        "type": "sengoku:crow",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:wolf",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 8
-      },
-      {
-        "type": "minecraft:snow_golem",
-        "maxCount": 3,
-        "minCount": 2,
-        "weight": 4
-      },
-      {
-        "type": "minecraft:polar_bear",
-        "maxCount": 2,
-        "minCount": 1,
-        "weight": 3
-      },
-      {
-        "type": "minecraft:llama",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 12
-      },
-      {
-        "type": "minecraft:fox",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 8
-      },
-	  {
-        "type": "minecraft:camel",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 1
-      },
-      {
-        "type": "minecraft:panda",
-        "maxCount": 4,
-        "minCount": 2,
-        "weight": 7
-      }
-    ],
+    "creature": [],
     "misc": [],
     "monster": [
       {
-        "type": "minecraft:stray",
-        "maxCount": 8,
+        "type": "minecraft:spider",
+        "maxCount": 4,
         "minCount": 4,
         "weight": 100
       },
@@ -197,13 +132,13 @@
       },
       {
         "type": "minecraft:skeleton",
-        "maxCount": 8,
-        "minCount": 4,
-        "weight": 100
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 70
       },
       {
         "type": "minecraft:creeper",
-        "maxCount": 4,
+        "maxCount": 2,
         "minCount": 1,
         "weight": 30
       },
@@ -228,8 +163,28 @@
         "weight": 10
       }
     ],
-    "water_ambient": [],
-    "water_creature": []
+    "water_ambient": [
+      {
+        "type": "minecraft:cod",
+        "maxCount": 6,
+        "minCount": 3,
+        "weight": 15
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "minecraft:squid",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "sengoku:kojin",
+        "maxCount": 3,
+        "minCount": 1,
+        "weight": 1
+      }
+    ]
   },
-  "temperature": -0.5
+  "temperature": 0
 }

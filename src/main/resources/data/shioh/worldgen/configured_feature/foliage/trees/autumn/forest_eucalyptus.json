@@ -37,7 +37,7 @@
                   {
                     "weight": 10,
                     "data": {
-                      "Name": "minecraft:jungle_leaves",
+                      "Name": "sengoku:autumnal_kiso_leaves",
                       "Properties": {
                         "distance": "7",
                         "persistent": "false",
@@ -220,7 +220,7 @@
               {
                 "weight": 10,
                 "data": {
-                  "Name": "minecraft:dark_oak_leaves",
+                  "Name": "sengoku:autumnal_dark_cedar_leaves",
                   "Properties": {
                     "distance": "7",
                     "persistent": "false",

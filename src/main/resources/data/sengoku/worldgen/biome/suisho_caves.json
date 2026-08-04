@@ -36,7 +36,7 @@
     [],
     [
       "minecraft:amethyst_geode",
-      "minecraft:large_dripstone"
+  	  "shioh:terrain/crystals/dripstone_to_crystal"
     ],
     [
       "minecraft:monster_room",
@@ -74,14 +74,13 @@
       "minecraft:disk_gravel"
     ],
     [
-	  "shioh:terrain/dripstone_to_ice",
-	  "shioh:terrain/crystals/dripstone_to_crystal",
       "shioh:terrain/crystals/hanging_crystals",
       "shioh:terrain/crystals/patch_floor",
       "shioh:terrain/crystals/patch_ceiling",
 	  "shioh:terrain/patch_ceiling",
       "shioh:terrain/crystals/patches",
-	  "shioh:terrain/crystals/patch_basalt"
+	  "shioh:terrain/crystals/patch_basalt",
+	  "shioh:terrain/ore_glowstone"
     ],
     [
       "minecraft:spring_water"

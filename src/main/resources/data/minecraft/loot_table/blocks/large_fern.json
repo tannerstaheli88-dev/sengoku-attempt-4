@@ -54,7 +54,7 @@
                   "condition": "minecraft:survives_explosion"
                 },
                 {
-                  "chance": 0.0125,
+                  "chance": 0.0325,
                   "condition": "minecraft:random_chance"
                 }
               ],
@@ -118,7 +118,7 @@
                   "condition": "minecraft:survives_explosion"
                 },
                 {
-                  "chance": 0.0125,
+                  "chance": 0.0325,
                   "condition": "minecraft:random_chance"
                 }
               ],

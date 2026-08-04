@@ -35,19 +35,19 @@ public final class PostureValues {
     public static final int TANTO     = 15;
 
     /** Tetsubo — heavy club. */
-    public static final int TETSUBO   = 40;
+    public static final int TETSUBO   = 30;
 
     /** Kanabo — massive iron club. */
-    public static final int KANABO    = 45;
+    public static final int KANABO    = 40;
 
     /** Naginata — two-handed polearm. */
-    public static final int NAGINATA  = 35;
+    public static final int NAGINATA  = 28;
 
     /** Yari — spear, moderate posture. */
-    public static final int YARI      = 30;
+    public static final int YARI      = 22;
 
     /** Odachi — great sword, highest modded posture. */
-    public static final int ODACHI    = 40;
+    public static final int ODACHI    = 35;
 
     // =========================================================================
     // TIER MULTIPLIERS
@@ -62,13 +62,13 @@ public final class PostureValues {
     public static final double TIER_STONE      = 0.75;
 
     /** Iron tier — the baseline (1.0 = no scaling). */
-    public static final double TIER_IRON       = 1.00;
+    public static final double TIER_IRON       = 0.90;
 
     /** Diamond tier. */
-    public static final double TIER_DIAMOND    = 1.25;
+    public static final double TIER_DIAMOND    = 1.00;
 
     /** Netherite tier. */
-    public static final double TIER_NETHERITE  = 1.50;
+    public static final double TIER_NETHERITE  = 1.25;
 
     /**
      * Returns posture damage for a weapon type at a given tier.

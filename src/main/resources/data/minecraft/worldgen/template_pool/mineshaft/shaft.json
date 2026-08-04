@@ -120,6 +120,33 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:mineshaft/shaft_room1",
+        "processors": "minecraft:mineshaft",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:mineshaft/shaft_room2",
+        "processors": "minecraft:mineshaft",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "minecraft:mineshaft/shaft_room3",
+        "processors": "minecraft:mineshaft",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
         "location": "minecraft:mineshaft/shaft_vertical1",
         "processors": "minecraft:mineshaft",
         "projection": "rigid"

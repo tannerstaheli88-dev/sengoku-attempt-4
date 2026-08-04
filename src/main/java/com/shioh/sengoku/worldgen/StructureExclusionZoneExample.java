@@ -66,7 +66,7 @@ public class StructureExclusionZoneExample {
         addMultipleExclusionZones(
             structureSetRegistry,
             "shioh:castles",
-            new ExclusionZoneConfig("minecraft:pillager_outposts", 5)
+            new ExclusionZoneConfig("minecraft:pillager_outposts", 9)
         );
         // Make woodland mansions avoid pillager outposts by 5 chunks
         addMultipleExclusionZones(

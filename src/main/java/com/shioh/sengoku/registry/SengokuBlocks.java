@@ -53,6 +53,13 @@ public class SengokuBlocks {
     public static final Map<String, Block> LACQUERED_WOODS = new HashMap<>();
 
     // Leaves
+    public static Block AUTUMNAL_BIRCH_LEAVES;
+    public static Block AUTUMNAL_OAK_LEAVES;
+    public static Block AUTUMNAL_BLACK_PINE_LEAVES;
+    public static Block AUTUMNAL_DARK_CEDAR_LEAVES;
+    public static Block AUTUMNAL_KEYAKI_LEAVES;
+    public static Block AUTUMNAL_KISO_LEAVES;
+    public static Block AUTUMNAL_MANGROVE_LEAVES;
     public static Block BLOODGOOD_LEAVES;
     public static Block WEEPING_WILLOW_LEAVES;
     public static Block GINKGO_LEAVES;
@@ -265,13 +272,26 @@ public class SengokuBlocks {
 
         // Leaves (decay & shears behavior via LeavesBlock)
         BLOODGOOD_LEAVES = register("bloodgood_leaves",
-            new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.CRIMSON_STEM)));
+            new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.CRIMSON_NYLIUM)));
         WEEPING_WILLOW_LEAVES = register("weeping_willow_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.WARPED_WART_BLOCK)));
-
+        AUTUMNAL_OAK_LEAVES = register("autumnal_oak_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_ORANGE)));
+AUTUMNAL_BLACK_PINE_LEAVES = register("autumnal_black_pine_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)));
+AUTUMNAL_DARK_CEDAR_LEAVES = register("autumnal_dark_cedar_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));
+AUTUMNAL_KEYAKI_LEAVES = register("autumnal_keyaki_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_ORANGE)));
+AUTUMNAL_KISO_LEAVES = register("autumnal_kiso_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_RED)));
+AUTUMNAL_MANGROVE_LEAVES = register("autumnal_mangrove_leaves",
+    new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_ORANGE)));
         // Ginkgo (yellow) and Maple (red) leaves
         GINKGO_LEAVES = register("ginkgo_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.GOLD)));
+        AUTUMNAL_BIRCH_LEAVES = register("autumnal_birch_leaves",
+            new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_YELLOW)));
         MAPLE_LEAVES = register("maple_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_RED)));
 

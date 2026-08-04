@@ -97,8 +97,6 @@
       "minecraft:freeze_top_layer",
 	  "shioh:terrain/snow_blocks",
       "shioh:foliage/grass/grass_forest",
-      "shioh:foliage/grass/fern_montane_forest",
-      "shioh:foliage/grass/large_fern_forest",
       "shioh:terrain/volcanic_extinction",
       "shioh:terrain/replace_basalt_to_deepslate",
       "shioh:terrain/volcano_snow_blocks",

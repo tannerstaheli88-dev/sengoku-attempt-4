@@ -1081,6 +1081,8 @@ public class sengokuClient implements ClientModInitializer {
         private final SpriteSet sprites;
         private float targetOpacity;
         private static final int FADE_TICKS = 30; // smooth in/out
+        private boolean replacementSpawned = false; // ensures we only backfill once per particle
+
 
         protected MistWeatherFogParticle(ClientLevel world, double x, double y, double z,
                                          double velocityX, double velocityY, double velocityZ,
@@ -1115,37 +1117,51 @@ public class sengokuClient implements ClientModInitializer {
             this.yd = 0.002F;
         }
 
-        @Override
-        public void tick() {
-            super.tick();
-            // Quick fade-in, constant hold, quick fade-out — no mid-life dithering
-            if (age < FADE_TICKS) {
-                this.alpha = ((float) age / FADE_TICKS) * targetOpacity;
-            } else if (age > lifetime - FADE_TICKS) {
-                this.alpha = ((float) (lifetime - age) / FADE_TICKS) * targetOpacity;
-            } else {
-                this.alpha = targetOpacity;
-            }
+    @Override
+    public void tick() {
+        super.tick();
+        if (age < FADE_TICKS) {
+            this.alpha = ((float) age / FADE_TICKS) * targetOpacity;
+        } else if (age > lifetime - FADE_TICKS) {
+            this.alpha = ((float) (lifetime - age) / FADE_TICKS) * targetOpacity;
+        } else {
+            this.alpha = targetOpacity;
+        }
 
-            // If the player walks into this particle, force a quick fade-out.
-            // Use the player's eye position and a slightly larger radius to ensure reliable triggering.
-            try {
-                net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-                net.minecraft.client.player.LocalPlayer pl = mc.player;
-                if (pl != null) {
-                    double dx = this.x - pl.getX();
-                    double dy = this.y - pl.getEyeY();
-                    double dz = this.z - pl.getZ();
-                    double dist2 = dx * dx + dy * dy + dz * dz;
-                    double fadeRadius = 4.0D; // player 'inside' threshold in blocks
-                    if (dist2 < fadeRadius * fadeRadius) {
-                        if (this.lifetime - this.age > FADE_TICKS) {
-                            this.lifetime = this.age + FADE_TICKS; // start quick fade-out
-                        }
+        try {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            net.minecraft.client.player.LocalPlayer pl = mc.player;
+            if (pl != null) {
+                double dx = this.x - pl.getX();
+                double dy = this.y - pl.getEyeY();
+                double dz = this.z - pl.getZ();
+                double dist2 = dx * dx + dy * dy + dz * dz;
+
+                // Scale with the particle's own quad size, not a fixed radius —
+                // a 16-block-wide sprite needs a much bigger trigger zone.
+                double closeRadius = this.quadSize * 0.6D;
+
+                double horizDist2 = dx * dx + dz * dz;
+                double farRadius = 56.0D;
+
+                boolean tooClose = dist2 < closeRadius * closeRadius;
+                boolean tooFar = horizDist2 > farRadius * farRadius;
+
+                if ((tooClose || tooFar) && this.lifetime - this.age > FADE_TICKS) {
+                    this.lifetime = this.age + FADE_TICKS;
+
+                    // Backfill density: spawn one replacement out near the mist
+                    // range so fading this particle doesn't just thin out the
+                    // cloud. Guarded so it only fires once per particle even
+                    // though this branch keeps being true while it fades.
+                    if (!replacementSpawned) {
+                        replacementSpawned = true;
+                        sengokuClient.spawnReplacementMistParticle((ClientLevel) this.level, pl);
                     }
                 }
-            } catch (Throwable ignored) {}
-        }
+            }
+        } catch (Throwable ignored) {}
+}
 
         @Override
         public ParticleRenderType getRenderType() {
@@ -1971,6 +1987,63 @@ final double nearChance = 0.65D;
             fogSpawned++;
         }
     }
+/**
+ * Spawns a single replacement mist particle out near the player's mist range,
+ * used to backfill density when a particle fades early due to being too
+ * close/too far. Keeps mist coverage roughly constant instead of thinning
+ * out wherever the player walks.
+ */
+private static void spawnReplacementMistParticle(ClientLevel level, LocalPlayer player) {
+    if (level == null || player == null) return;
+
+    com.shioh.sengoku.config.SengokuConfig cfg = com.shioh.sengoku.config.SengokuConfig.getInstance();
+    if (!cfg.mistFogParticlesEnabled || !cfg.fogParticlesEnabled) return;
+    if (!com.shioh.sengoku.system.MistWeatherSystem.isMisty(player.level())) return;
+
+    int configuredMax = Math.max(8, Math.min(128, cfg.mistFogMaxRange));
+    final int minRadius = 24;
+    final int maxRadius = Math.max(minRadius + 2, configuredMax);
+
+    double px = player.getX();
+    double pz = player.getZ();
+
+    // Same forward-lead bias as normal spawning, so replacements land ahead
+    // of the player rather than randomly behind.
+    net.minecraft.world.phys.Vec3 velocity = player.getDeltaMovement();
+    double velLen = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
+    double leadScale = Math.min(10.0D, Math.max(0.0D, velLen * 18.0D));
+    double leadX = velLen > 1.0E-4D ? (velocity.x / velLen) * leadScale : 0.0D;
+    double leadZ = velLen > 1.0E-4D ? (velocity.z / velLen) * leadScale : 0.0D;
+    double centerX = px + leadX;
+    double centerZ = pz + leadZ;
+
+    final double nearMin = 20.0D;
+    final double nearMax = Math.max(nearMin + 4.0D, Math.min(maxRadius * 0.6D, 48.0D));
+
+    int attempts = 0;
+    int maxAttempts = 6;
+    while (attempts < maxAttempts) {
+        attempts++;
+        double r = nearMin + (nearMax - nearMin) * Math.sqrt(level.random.nextDouble());
+        double a = level.random.nextDouble() * (Math.PI * 2.0);
+        double spawnX = centerX + Math.cos(a) * r;
+        double spawnZ = centerZ + Math.sin(a) * r;
+
+        int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+            (int) Math.floor(spawnX), (int) Math.floor(spawnZ));
+        BlockPos groundCheck = new BlockPos((int) Math.floor(spawnX), surfaceY - 1, (int) Math.floor(spawnZ));
+        net.minecraft.world.level.block.state.BlockState groundState = level.getBlockState(groundCheck);
+        if (groundState.isAir() || !groundState.getFluidState().isEmpty()) {
+            continue; // no solid ground here, try another point
+        }
+
+        double spawnY = surfaceY + level.random.nextDouble() * 4.0;
+        level.addParticle(ParticleRegistry.FOG_MIST, true, spawnX, spawnY, spawnZ, 0.0, 0.0, 0.0);
+        return;
+    }
+    // All attempts failed to find solid ground — silently skip this cycle,
+    // next fade-triggered call will try again.
+}
 
     private static int getApproxRenderableEntityCount(Minecraft client, ClientLevel level, LocalPlayer player) {
         int tickNow = player.tickCount;

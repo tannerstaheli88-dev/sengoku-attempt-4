@@ -117,13 +117,14 @@ public class WeaponBlockGoal extends Goal {
             }
         }
         
-        if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
+if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
             return this.mob.getRandom().nextFloat() < 0.92F * blockChanceMultiplier(this.mob);
         }
         PostureComponent pcCheck = getOrCreatePosture(this.mob);
         if (pcCheck.isBroken()) return false;
-        
-        return false;
+
+        float outerBlockChance = 0.6F; // chance to block within full BLOCK_RANGE when not caught by earlier checks
+        return this.mob.getRandom().nextFloat() < outerBlockChance * blockChanceMultiplier(this.mob);
     }
     
     @Override

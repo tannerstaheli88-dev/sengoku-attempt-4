@@ -42,10 +42,10 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private Phase phase = Phase.GUARD;
 
     // Spacing parameters — very close melee engagement
-    private static final double PREFERRED_MIN = 0.5D;
+    private static final double PREFERRED_MIN = 1.0D;
     private static final double PREFERRED_MAX = 1.5D;
     private static final double BREACH_DISTANCE = 1.8D;
-    private static final double HARD_MIN_DISTANCE = 0.3D;
+    private static final double HARD_MIN_DISTANCE = 0.6D;
 
     // Windup / timing
     private int windupRemaining = 0;
@@ -290,10 +290,14 @@ public class AdvancedMeleeAttackGoal extends Goal {
         }
     }
 
-    private void handleGuard(LivingEntity target, double dist) {
+private void handleGuard(LivingEntity target, double dist) {
         // Close into melee range rather than holding far back
         if (dist > PREFERRED_MAX) {
             throttledMoveTo(target, 1.2D * speedModifier);
+            return;
+        }
+        if (dist < PREFERRED_MIN) {
+            backpedalFrom(target);
             return;
         }
         
@@ -312,10 +316,12 @@ public class AdvancedMeleeAttackGoal extends Goal {
         } else startPressure();
     }
 
-    private void handlePressure(LivingEntity target, double dist) {
+private void handlePressure(LivingEntity target, double dist) {
         // Aggressively close into melee range; pressure means move in and threaten
         if (dist > PREFERRED_MAX) {
             throttledMoveTo(target, 1.2D * speedModifier);
+        } else if (dist < PREFERRED_MIN) {
+            backpedalFrom(target);
         } else {
             mob.getNavigation().stop();
         }
@@ -412,11 +418,9 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private void handleRetreat(LivingEntity target, double dist) {
         if (retreatTicks <= 0) { phase = Phase.RECOVERY; recoveryTicks = getRecoveryTicks(); return; }
         retreatTicks--;
-        // Just maintain distance, don't actively strafe
-        if (dist < PREFERRED_MIN) {
-            mob.getNavigation().stop();
-        } else if (dist > PREFERRED_MAX * 1.5) {
-            throttledMoveTo(target, 0.8D * speedModifier);
+        // Actually back off after a strike instead of standing at melee range.
+        if (dist < PREFERRED_MAX) {
+            backpedalFrom(target);
         } else {
             mob.getNavigation().stop();
         }
@@ -434,6 +438,20 @@ public class AdvancedMeleeAttackGoal extends Goal {
         } else if (stopNavInside) {
             mob.getNavigation().stop();
         }
+    }
+
+    /**
+     * Push away from a target that's stood too close, instead of just standing still.
+     */
+    private void backpedalFrom(LivingEntity target) {
+        if (pathUpdateTimer > 0) return;
+        Vec3 away = mob.position().subtract(target.position());
+        if (away.lengthSqr() < 1.0E-4D) {
+            away = new Vec3(mob.getRandom().nextDouble() - 0.5D, 0.0D, mob.getRandom().nextDouble() - 0.5D);
+        }
+        Vec3 dest = mob.position().add(away.normalize().scale(2.0D));
+        mob.getNavigation().moveTo(dest.x, dest.y, dest.z, 1.0D * speedModifier);
+        pathUpdateTimer = PATH_UPDATE_INTERVAL;
     }
 
     /**

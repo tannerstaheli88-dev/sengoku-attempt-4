@@ -42,8 +42,11 @@ public class RamieCropBlock extends CropBlock {
             return;
         }
 
-        if (this.getAge(state) < this.getMaxAge() && random.nextInt(2) == 0) {
-            this.growCrops(world, pos, state);
+        if (this.getAge(state) < this.getMaxAge()) {
+            float growthSpeed = getGrowthSpeed(this, world, pos);
+            if (random.nextInt((int) (25.0F / growthSpeed) + 1) == 0) {
+                this.growCrops(world, pos, state);
+            }
         }
     }
 

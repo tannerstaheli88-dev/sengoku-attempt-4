@@ -4,10 +4,10 @@ tag @e[type=sengoku:shinobi_lord] add shinobi_boss
 tag @e[type=illusioner,nbt={ArmorItems:[{},{},{},{id:"minecraft:white_concrete"}]}] add sengoku_elite
 
 bossbar set giant_hp players @a
-execute at @a run execute as @e[type=giant,distance=..60] run execute store result bossbar giant_hp value run data get entity @s Health
-execute at @a if entity @e[type=giant,distance=..60] run bossbar set giant_hp visible true
-execute at @a if entity @e[type=giant,distance=60..] run bossbar set giant_hp visible false
-execute at @a unless entity @e[type=giant,distance=..60] run bossbar set giant_hp visible false
+execute at @a run execute as @e[type=giant,distance=..60,predicate=shioh:plains] run execute store result bossbar giant_hp value run data get entity @s Health
+execute at @a if entity @e[type=giant,distance=..60,predicate=shioh:plains] run bossbar set giant_hp visible true
+execute at @a if entity @e[type=giant,distance=60,predicate=shioh:plains] run bossbar set giant_hp visible false
+execute at @a unless entity @e[type=giant,distance=..60,predicate=shioh:plains] run bossbar set giant_hp visible false
 
 bossbar set umibozu players @a
 execute at @a run execute as @e[type=sengoku:umi_bozu,distance=..60] run execute store result bossbar umibozu value run data get entity @s Health
