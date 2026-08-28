@@ -26,6 +26,11 @@
     "minecraft:sparse_jungle",
     "minecraft:bamboo_jungle",
     "minecraft:windswept_savanna",
+	"sengoku:serotinal_forest",
+	"sengoku:serotinal_plains",
+	"sengoku:serotinal_bamboo_forest",
+	"sengoku:serotinal_birch_forest",
+	"sengoku:autumnal_dark_forest",
     {
       "id": "sengoku:kerria_field",
       "required": false

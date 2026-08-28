@@ -1,10 +1,9 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
 	"minecraft:savanna_plateau",
 	"minecraft:badlands",
 	"minecraft:wooded_badlands",
-	"minecraft:warm_ocean",
-	"sengoku:hotsprings_autumnal"
+	"sengoku:autumnal_dark_forest"
   ]
 }

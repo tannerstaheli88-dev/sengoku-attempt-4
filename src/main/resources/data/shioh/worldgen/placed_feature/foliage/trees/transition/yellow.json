@@ -60,7 +60,7 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              40,
+              60,
               0,
               0
             ],
@@ -72,7 +72,7 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              -40,
+              -60,
               0,
               0
             ],
@@ -86,7 +86,7 @@
             "offset": [
               0,
               0,
-              40
+              60
             ],
             "condition": {
               "type": "lithostitched:in_biome",
@@ -98,7 +98,7 @@
             "offset": [
               0,
               0,
-              -40
+              -60
             ],
             "condition": {
               "type": "lithostitched:in_biome",
@@ -108,9 +108,9 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              40,
+              60,
               0,
-              40
+              60
             ],
             "condition": {
               "type": "lithostitched:in_biome",
@@ -120,9 +120,9 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              40,
+              60,
               0,
-              -40
+              -60
             ],
             "condition": {
               "type": "lithostitched:in_biome",
@@ -132,9 +132,9 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              -40,
+              -60,
               0,
-              40
+              60
             ],
             "condition": {
               "type": "lithostitched:in_biome",
@@ -144,9 +144,9 @@
           {
             "type": "lithostitched:offset",
             "offset": [
-              -40,
+              -60,
               0,
-              -40
+              -60
             ],
             "condition": {
               "type": "lithostitched:in_biome",

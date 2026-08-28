@@ -11,6 +11,9 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.monster.Illusioner;
 import net.minecraft.world.entity.LivingEntity;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -30,11 +33,35 @@ public class ShinobiMusicSync {
     private static final int INTERVAL = 20;
     private static final double RADIUS = 96.0D;
 
+    static {
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (entity instanceof ServerPlayer player) {
+                resetPlayerState(player);
+            }
+        });
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> {
+            resetPlayerState(newPlayer);
+        });
+    }
+
+    private static void resetPlayerState(ServerPlayer player) {
+        UUID id = player.getUUID();
+        LAST_SENT.put(id, false);
+        LAST_SHINOBI_LORD_PHASE_SENT.put(id, 0);
+        SHINOBI_LORD_COMBAT_TICKS.put(id, 0);
+        SHINOBI_LORD_HELD_PHASE.put(id, 0);
+        try {
+            ServerPlayNetworking.send(player, new ShinobiMusicPayload(false));
+            ServerPlayNetworking.send(player, new ShinobiLordMusicPayload(0));
+        } catch (Throwable ignored) {}
+    }
+
     public static void serverTick(ServerLevel level) {
         if ((tickCounter = (tickCounter + 1) % INTERVAL) != 0) return;
         try {
             for (ServerPlayer player : level.players()) {
                 boolean illusionerFound = false;
+                int illusionerTargetingCount = 0;
                 int shinobiLordPhaseFound = 0;
 
                 try {
@@ -44,11 +71,11 @@ public class ShinobiMusicSync {
 LivingEntity target = illusioner.getTarget();
 boolean targetingPlayer = target != null && target.getUUID().equals(player.getUUID());
 if (targetingPlayer) {
-    illusionerFound = true;
-    break;
+    illusionerTargetingCount++;
 }
                         } catch (Throwable ignored) {}
                     }
+                    illusionerFound = illusionerTargetingCount >= 2;
 
                     for (ShinobiLordEntity shinobiLord : level.getEntitiesOfClass(ShinobiLordEntity.class, player.getBoundingBox().inflate(RADIUS))) {
                         if (shinobiLord.isRemoved()) continue;

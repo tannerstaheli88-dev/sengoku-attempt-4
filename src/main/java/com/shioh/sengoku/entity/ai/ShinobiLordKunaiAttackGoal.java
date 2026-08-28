@@ -3,10 +3,12 @@ package com.shioh.sengoku.entity.ai;
 import com.shioh.sengoku.entity.KunaiEntity;
 import com.shioh.sengoku.entity.ShinobiLordEntity;
 import com.shioh.sengoku.init.ThrowableArrowReg;
+import com.shioh.sengoku.registry.ParticleRegistry;
 import com.shioh.sengoku.sengokuFabric;
 import java.util.EnumSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -24,6 +26,8 @@ public class ShinobiLordKunaiAttackGoal extends Goal {
     private boolean strafingClockwise;
     private boolean strafingBackwards;
     private int strafingTime = -1;
+    private static final int WINDUP_TICKS = 5; // ticks before throw when the tell fires
+    private boolean windupPlayed = false;
 
     public ShinobiLordKunaiAttackGoal(Mob attacker, double speedModifier, int attackInterval, float attackRadius) {
         this.attacker = attacker;
@@ -60,6 +64,7 @@ public class ShinobiLordKunaiAttackGoal extends Goal {
         this.seeTime = 0;
         this.attackTime = -1;
         this.strafingTime = -1;
+        this.windupPlayed = false;
     }
 
     @Override
@@ -117,16 +122,52 @@ public class ShinobiLordKunaiAttackGoal extends Goal {
         }
 
         --this.attackTime;
+
+        if (this.attackTime == WINDUP_TICKS && canSeeTarget && !this.windupPlayed) {
+            this.playWindupCue();
+            this.windupPlayed = true;
+        }
+
         if (this.attackTime == 0) {
             if (!canSeeTarget) {
+                this.windupPlayed = false;
                 return;
             }
 
             this.throwKunai(target);
             this.attackTime = this.attackIntervalMin;
+            this.windupPlayed = false;
         } else if (this.attackTime < 0) {
             this.attackTime = this.attackIntervalMin;
+            this.windupPlayed = false;
         }
+    }
+
+    private void playWindupCue() {
+        if (this.attacker.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(
+                ParticleRegistry.POSTURE_SPARK,
+                this.attacker.getX(),
+                this.attacker.getEyeY() - 0.2D,
+                this.attacker.getZ(),
+                6,
+                0.15D,
+                0.15D,
+                0.15D,
+                0.05D
+            );
+        }
+
+        this.attacker.level().playSound(
+            null,
+            this.attacker.getX(),
+            this.attacker.getY(),
+            this.attacker.getZ(),
+            SoundEvents.TRIAL_SPAWNER_SPAWN_ITEM,
+            this.attacker.getSoundSource(),
+            4.0F,
+            1.4F
+        );
     }
 
     private void throwKunai(LivingEntity target) {

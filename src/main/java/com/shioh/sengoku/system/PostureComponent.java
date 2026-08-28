@@ -13,6 +13,7 @@ public class PostureComponent {
     private int maxPosture;
     private int cooldownTicks;
     private boolean broken;
+    private long breakExpiryGameTime = -1L;
 
     public PostureComponent(LivingEntity entity, int maxPosture) {
         this.entity = entity;
@@ -32,11 +33,16 @@ public class PostureComponent {
         }
     }
 
-    /** Break posture and disable blocking temporarily. */
+/** Break posture and disable blocking temporarily. */
     private void breakPosture() {
         broken = true;
         cooldownTicks = 100; // 5 seconds @ 20 ticks/sec
         posture = 0;
+        try {
+            breakExpiryGameTime = entity.level().getGameTime() + 100L;
+        } catch (Throwable ignored) {
+            breakExpiryGameTime = -1L;
+        }
         // TODO: optionally send packet/trigger animation
     }
 
@@ -69,7 +75,10 @@ public class PostureComponent {
         }
     } else {
         // Passive regen: 1 point every 2 seconds (every 40 ticks)
-        if (posture < maxPosture && entity.level().getGameTime() % 10L == 0L) {
+        // Dummy-tagged mobs skip regen entirely so dev testing gets a clean
+        // damage-per-hit reading without regen noise between swings.
+        boolean isDummy = entity instanceof net.minecraft.world.entity.Mob mobEntity && mobEntity.getTags().contains("dummy");
+        if (!isDummy && posture < maxPosture && entity.level().getGameTime() % 10L == 0L) {
             posture++;
         }
     }
@@ -80,6 +89,8 @@ public class PostureComponent {
     private void reset() {
         posture = maxPosture;
         broken = false;
+        cooldownTicks = 0;
+        breakExpiryGameTime = -1L;
     }
 
     /** Forcefully restore posture to full immediately (clear broken state). */
@@ -87,6 +98,7 @@ public class PostureComponent {
         this.posture = this.maxPosture;
         this.broken = false;
         this.cooldownTicks = 0;
+        this.breakExpiryGameTime = -1L;
     }
 
     public void setMaxPosture(int maxPosture) {
@@ -99,6 +111,13 @@ public class PostureComponent {
     }
 
         public boolean isBroken() {
+        if (broken && breakExpiryGameTime >= 0) {
+            try {
+                if (entity.level().getGameTime() >= breakExpiryGameTime) {
+                    reset();
+                }
+            } catch (Throwable ignored) {}
+        }
         return broken;
     }
 

@@ -52,13 +52,13 @@
       },
       "trunk_offset_y": {
         "type": "minecraft:uniform",
-          "min_inclusive": 3,
-          "max_inclusive": 5
+          "min_inclusive": 1,
+          "max_inclusive": 4
       },
       "mangrove_root_placement": {
-        "max_root_width": 1,
+        "max_root_width": 4,
         "max_root_length": 15,
-        "random_skew_chance": 0,
+        "random_skew_chance": 0.3,
         "can_grow_through": "#minecraft:mangrove_roots_can_grow_through",
         "muddy_roots_in": [
           "minecraft:mud",

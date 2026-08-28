@@ -11,6 +11,14 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:location_check",
+              "predicate": {
+                "dimension": "minecraft:the_nether"
+              }
+            }
+          ],
           "functions": [
             {
               "add": false,
@@ -19,15 +27,7 @@
                 "max": 1,
                 "min": 0
               },
-              "function": "minecraft:set_count",
-              "conditions": [
-                {
-                  "condition": "minecraft:location_check",
-                  "predicate": {
-                    "dimension": "minecraft:the_nether"
-                  }
-                }
-              ]
+              "function": "minecraft:set_count"
             },
             {
               "count": {

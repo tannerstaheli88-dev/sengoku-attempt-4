@@ -1,7 +1,7 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
     "minecraft:windswept_savanna",
-	  "minecraft:sparse_jungle"
+	"minecraft:sparse_jungle"
   ]
 }

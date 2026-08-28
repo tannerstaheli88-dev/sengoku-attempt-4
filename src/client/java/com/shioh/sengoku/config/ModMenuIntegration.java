@@ -142,6 +142,34 @@ public class ModMenuIntegration implements ModMenuApi {
             .build());
 
         miscCategory.addEntry(entryBuilder.startBooleanToggle(
+                Component.literal("Realistic guns mode (spectral arrows)"),
+                config.realisticGunsMode)
+            .setDefaultValue(false)
+            .setTooltip(Component.literal("A gun will never be as beautiful as a sword, but with a gun, you can take any sword you want. Default: disabled"))
+            .setSaveConsumer(value -> config.realisticGunsMode = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startDoubleField(
+                Component.literal("Spectral bullet speed multiplier (balanced)"),
+                config.spectralBulletMultiplier)
+            .setDefaultValue(1.5)
+            .setMin(1.0)
+            .setMax(8.0)
+            .setTooltip(Component.literal("Velocity multiplier for spectral 'bullet' arrows when Realistic Guns Mode is off. Vanilla crossbow speed is 1.0. Default: 1.5"))
+            .setSaveConsumer(value -> config.spectralBulletMultiplier = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startDoubleField(
+                Component.literal("Spectral bullet damage multiplier"),
+                config.spectralBulletDamageMultiplier)
+            .setDefaultValue(0.5)
+            .setMin(0.1)
+            .setMax(2.0)
+            .setTooltip(Component.literal("Scales spectral arrow hit damage independently of speed. Lower this if bullets are one-shotting things. Default: 0.5"))
+            .setSaveConsumer(value -> config.spectralBulletDamageMultiplier = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Yokai avoid Shide blocks"),
                 config.monstersAvoidShideEnabled)
             .setDefaultValue(true)

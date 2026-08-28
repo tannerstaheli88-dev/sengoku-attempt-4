@@ -126,7 +126,7 @@ public class UmiNyoboEntity extends AbstractIllager implements RangedAttackMob, 
         return Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.33)
             .add(Attributes.FOLLOW_RANGE, 30.0)
-            .add(Attributes.MAX_HEALTH, 60.0)
+            .add(Attributes.MAX_HEALTH, 80.0)
             .add(Attributes.ATTACK_DAMAGE, 8.0)
             .add(Attributes.ARMOR, 4.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.5);

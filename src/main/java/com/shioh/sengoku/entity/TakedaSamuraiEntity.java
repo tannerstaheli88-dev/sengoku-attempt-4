@@ -16,6 +16,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Evoker;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.Entity;
@@ -25,6 +26,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import com.shioh.sengoku.entity.EliteMob;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
@@ -38,13 +41,14 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Takeda Samurai - Exact copy of Vindicator but attacks other clans and carries iron sword or yari.
  */
-public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, EliteMob {
 
     private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_BLOCKING =
         net.minecraft.network.syncher.SynchedEntityData.defineId(TakedaSamuraiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
 
-    private static final float SENGOKU_ELITE_SPAWN_CHANCE = 0.08F;
-    private static final double SENGOKU_ELITE_MAX_HEALTH = 48.0D;
+    private static final float SENGOKU_ELITE_SPAWN_CHANCE = 0.1F;
+    private static final double SENGOKU_ELITE_MAX_HEALTH = 84.0D;
+    private static final double SENGOKU_ELITE_ARMOR = 12.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
     private boolean sengoku$eliteWeaponInitialized = false;
 
@@ -67,7 +71,30 @@ public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku
     public boolean sengoku$isBlockingPose() {
         try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
     }
-    
+
+    private boolean sengoku$elite = false;
+
+    @Override
+    public void sengoku$setElite(boolean elite) {
+        this.sengoku$elite = elite;
+        if (elite) {
+            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealth != null) {
+                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
+                this.setHealth(this.getMaxHealth());
+            }
+        }
+    }
+
+    @Override
+    public boolean sengoku$isElite() {
+        return this.sengoku$elite;
+    }
+    public static AttributeSupplier.Builder createAttributes() {
+        return Mob.createMobAttributes()
+            .add(Attributes.MAX_HEALTH, 64.0)
+            .add(Attributes.ARMOR, 8.0);
+    }
     @Override
     public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType spawnType, SpawnGroupData spawnGroupData) {
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
@@ -89,11 +116,7 @@ public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku
 
         boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
         if (makeElite) {
-            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealth != null) {
-                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
-                this.setHealth(this.getMaxHealth());
-            }
+            this.sengoku$setElite(true);
             this.sengoku$applyEliteWeaponEnchantments();
         }
         return data;
@@ -109,11 +132,7 @@ public class TakedaSamuraiEntity extends Vindicator implements com.shioh.sengoku
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.getBoolean("Elite")) {
-            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealth != null) {
-                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
-                this.setHealth(this.getMaxHealth());
-            }
+            this.sengoku$setElite(true);
             if (this.getMainHandItem().isEmpty()) {
                 this.setItemSlot(EquipmentSlot.MAINHAND, sengoku$createPrimaryWeapon());
             }

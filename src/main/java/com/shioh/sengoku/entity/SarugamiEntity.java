@@ -1,5 +1,9 @@
 package com.shioh.sengoku.entity;
 
+import com.shioh.sengoku.entity.ai.AdvancedMeleeAttackGoal;
+import com.shioh.sengoku.entity.ai.CircleStrafeGoal;
+import net.minecraft.world.phys.Vec3;
+import com.shioh.sengoku.entity.ai.WeaponBlockGoal;
 import com.shioh.sengoku.registry.SoundRegistry;
 import com.shioh.sengoku.util.MoonPhaseSpawnUtil;
 import net.minecraft.core.BlockPos;
@@ -37,11 +41,53 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Sarugami - agile monkey yokai variant formerly a scaled zombie.
  */
-public class SarugamiEntity extends Monster {
+public class SarugamiEntity extends Monster implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, com.shioh.sengoku.entity.SengokuWindupPoseEntity {
+
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_BLOCKING =
+        net.minecraft.network.syncher.SynchedEntityData.defineId(SarugamiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_WINDUP_POSE =
+        net.minecraft.network.syncher.SynchedEntityData.defineId(SarugamiEntity.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
 
     public SarugamiEntity(EntityType<? extends SarugamiEntity> type, Level level) {
         super(type, level);
         this.xpReward = 7;
+    }
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BLOCKING, false);
+        builder.define(DATA_WINDUP_POSE, false);
+    }
+
+    @Override
+    public void sengoku$setBlockingPose(boolean blocking) {
+        try { this.entityData.set(DATA_BLOCKING, blocking); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isBlockingPose() {
+        try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
+    }
+
+    @Override
+    public void sengoku$setWindupPose(boolean windingUp) {
+        try { this.entityData.set(DATA_WINDUP_POSE, windingUp); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    public boolean sengoku$isWindupPose() {
+        try { return this.entityData.get(DATA_WINDUP_POSE); } catch (Throwable ignored) { return false; }
+    }
+
+    @Override
+    public void setAggressive(boolean aggressive) {
+        // The Molang windup pose reads is_aggressive directly (same convention used for
+        // Ronin/Goryo/Warlord). Those mobs always carry a weapon, so that's safe — but
+        // an unarmed Sarugami still triggers vanilla attack/aggression state via its
+        // fallback MeleeAttackGoal, which would otherwise raise the (empty) hand into
+        // the windup pose. Hard-block the flag from ever going true while unarmed.
+        super.setAggressive(hasWeaponInHand() && aggressive);
     }
 
     public static boolean checkSarugamiSpawnRules(EntityType<SarugamiEntity> type, LevelAccessor level,
@@ -89,7 +135,34 @@ public class SarugamiEntity extends Monster {
     protected void registerGoals() {
         super.registerGoals();
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2D, true));
+
+        // Advanced duel AI only engages if this Sarugami actually rolled a weapon on spawn.
+        // Falls through to the plain MeleeAttackGoal below (priority 4) when unarmed.
+        this.goalSelector.addGoal(1, new WeaponBlockGoal(this));
+        this.goalSelector.addGoal(2, new AdvancedMeleeAttackGoal(this, 1.0D, false) {
+            @Override
+            public boolean canUse() {
+                return hasWeaponInHand() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return hasWeaponInHand() && super.canContinueToUse();
+            }
+        });
+        this.goalSelector.addGoal(3, new CircleStrafeGoal(this) {
+            @Override
+            public boolean canUse() {
+                return hasWeaponInHand() && super.canUse();
+            }
+
+            @Override
+            public boolean canContinueToUse() {
+                return hasWeaponInHand() && super.canContinueToUse();
+            }
+        });
+
+        this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.2D, true));
         this.goalSelector.addGoal(7, new RandomStrollGoal(this, 1.0D));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 10.0F));
         this.goalSelector.addGoal(9, new RandomLookAroundGoal(this));
@@ -112,6 +185,14 @@ public class SarugamiEntity extends Monster {
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, SatomiSoheiEntity.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, BanditEntity.class, true));
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, RoninEntity.class, true));
+    }
+
+    /**
+     * Whether this Sarugami rolled a real weapon on spawn (as opposed to
+     * its usual empty-handed clawing). Advanced combat AI is gated on this.
+     */
+    private boolean hasWeaponInHand() {
+        return !this.getMainHandItem().isEmpty();
     }
 
     @Override
@@ -140,9 +221,49 @@ public class SarugamiEntity extends Monster {
     }
 
     @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)) {
+            this.playSound(
+                amount >= 6.0F ? SoundRegistry.PARTIAL_PARRY : SoundRegistry.WEAPON_PARRY,
+                1.0F, 0.8F + this.random.nextFloat() * 0.4F
+            );
+            com.shioh.sengoku.entity.ai.WeaponBlockGoal.spawnBlockFeedbackParticles(this, amount);
+
+            net.minecraft.world.entity.Entity attacker = source.getEntity();
+            if (!this.level().isClientSide && attacker instanceof LivingEntity livingAttacker) {
+                Vec3 dir = this.position().subtract(livingAttacker.position()).normalize();
+                this.setDeltaMovement(this.getDeltaMovement().add(dir.scale(0.25)));
+                this.hurtMarked = true;
+            }
+
+            try {
+                if (attacker instanceof LivingEntity) {
+                    this.setTarget((LivingEntity) attacker);
+                    this.setAggressive(true);
+                }
+            } catch (Throwable ignored) {}
+            try {
+                com.shioh.sengoku.entity.ai.WeaponBlockGoal.onSuccessfulBlock(
+                    this, attacker instanceof LivingEntity ? (LivingEntity) attacker : null
+                );
+            } catch (Throwable ignored) {}
+            return false;
+        }
+
+        return super.hurt(source, amount);
+    }
+
+    @Override
     protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
-        this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        // Beneath Ronin tier — most Sarugami stay clawed/unarmed. A minority spawn
+        // with a low-tier blade, which is what triggers the advanced blocking/duel AI.
+        if (random.nextFloat() < 0.20F) {
+            this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(net.minecraft.world.item.Items.STONE_SWORD));
+            this.setDropChance(EquipmentSlot.MAINHAND, 0.05F);
+        } else {
+            this.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+        }
     }
 
     @Override

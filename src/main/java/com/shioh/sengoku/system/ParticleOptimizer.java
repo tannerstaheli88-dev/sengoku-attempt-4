@@ -11,25 +11,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
 
-/**
- * Optimized particle effect system.
- * 
- * REPLACES: remove_flame_particle.mcfunction (entire file - 20+ commands)
- * 
- * Original datapack commands run EVERY tick:
- *   execute as @e[type=magma_cube,nbt={Size:0}] at @s run particle...
- *   execute as @e[type=magma_cube,nbt={Size:1}] at @s run particle...
- *   execute as @e[type=skeleton_horse] at @s run particle...
- *   execute as @e[type=zombie_horse] at @s run particle...
- *   ... (20+ more commands)
- * 
- * OPTIMIZATION:
- * - Runs every 2 ticks instead of every tick (-50% particle commands)
- * - Single pass through cached entities instead of 20+ @e queries
- * - Caches entity list every 5 ticks to reduce world queries
- * 
- * EXPECTED PERFORMANCE GAIN: +15-25 FPS
- */
 public class ParticleOptimizer {
     
     private static int tickCounter = 0;

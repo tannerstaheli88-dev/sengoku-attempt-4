@@ -89,7 +89,7 @@
     "VindicatorArmPoseMixin",
     "LivingEntityVindicatorParryMixin"
     ,"IronGolemTargetClearMixin"
-    ,"MobWeaponBlockingMixin"
+    ,"AbstractIllagerBlockingDataMixin"
     ,"PolarBearHostilityMixin"
     ,"LevelPreventDeadCoralMixin"
     ,"PigBehaviorMixin"
@@ -111,19 +111,28 @@
     ,"FoxSafeAvoidanceMixin"
     ,"MoonPhaseSpawnMixin"
     ,"LivingEntitySuffocationMixin"
-    ,"VindicatorAlwaysArmedMixin"
     ,"RaidSpawnHeightMixin"
     ,"FlowingFluidMixin"
     ,"CamelStepIntervalMixin"
     ,"SurfaceSystemMixin"
     ,"SaplingBiomeGrowthMixin"
+    ,"ParrotFollowMobGoalMixin"
+    ,"MaceAttackSpeedMixin"
+    ,"LivingEntitySkeletonShieldBlockMixin"
+    ,"PlayerRespawnFallbackMixin"
+    ,"PlayerRespawnLayerMixin"
+    ,"RangedCrossbowAttackGoalAccessor"
+    ,"RangedCrossbowAttackGoalMixin"
+    ,"PillagerArrowVelocityMixin"
+    ,"SpectralArrowDamageMixin"
+    ,"SengokuAttackStrengthAccessor"
+    ,"MobAttackRangeMixin"
   ],
     "core": [
       "FireBlockNetherMixin"
     ],
   "client": [
     "client.BlastFurnaceCampfireSmokeMixin",
-    "client.TwoHandBlockMixin",
     "client.IllagerModelTwoHandMixin",
     "client.BossHealthOverlayAccessor"
   ],

@@ -8,7 +8,7 @@
   },
   "downfall": 0.0,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 14017791,
     "foliage_color": 14782528,
     "grass_color": 12034369,
     "mood_sound": {
@@ -23,7 +23,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.badlands"
     },
-    "sky_color": 7842047,
+    "sky_color": 7912446,
     "water_color": 7795675,
     "water_fog_color": 7795675
   },
@@ -36,7 +36,7 @@
       "shioh:terrain/onsen",
       "shioh:terrain/scree",
       "shioh:misc/boulders",
-	  "shioh:foliage/bushes/bushes_forest"
+	  "shioh:foliage/bushes/bushes_autumnal"
 	],
     [
       "minecraft:lake_lava_underground",
@@ -92,16 +92,14 @@
     ],
     [
       "minecraft:glow_lichen",
-	  "shioh:foliage/trees/transition/hotsprings/bloodgood_trees",
-	  "shioh:foliage/trees/transition/hotsprings/orange_trees",
-	  "shioh:foliage/trees/transition/hotsprings/trees_maple",
-	  "shioh:foliage/trees/autumn/trees_hotsprings_autumnal",
+	    "shioh:foliage/trees/transition/hotsprings/bloodgood_trees",
+	    "shioh:foliage/trees/transition/hotsprings/orange_trees",
+	    "shioh:foliage/trees/transition/hotsprings/trees_maple",
+	    "shioh:foliage/trees/hotspring/trees_hotsprings_autumnal",
       "shioh:foliage/trees/autumn/trees_maple_cold",
-      "shioh:foliage/trees/autumn/trees_maple",
       "shioh:foliage/trees/taiga/trees_tall",
-      "shioh:foliage/trees/autumn/acacia_bonsai_fall",
+      "shioh:foliage/trees/autumn/curved_cedar",
       "minecraft:patch_grass_plain",
-      "shioh:foliage/grass/flower_blue",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane_badlands",

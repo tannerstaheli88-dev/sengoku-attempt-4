@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 14017791,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -17,7 +17,7 @@
     },
     "foliage_color": 12355897,
     "grass_color": 16765810,
-    "sky_color": 7898252,
+    "sky_color": 7912446,
     "water_color": 1864032,
     "water_fog_color": 1864032
   },
@@ -87,6 +87,7 @@
       "minecraft:spring_lava"
     ],
     [
+	  "shioh:foliage/trees/transition/conifer",
       "minecraft:glow_lichen",
 	  "shioh:foliage/grass/patch_pampas_grass_transition",
       "minecraft:patch_tall_grass_2",

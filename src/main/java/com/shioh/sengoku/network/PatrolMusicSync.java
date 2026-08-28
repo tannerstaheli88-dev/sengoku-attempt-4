@@ -54,7 +54,7 @@ public class PatrolMusicSync {
             for (Mob mob : level.getEntitiesOfClass(
                     Mob.class,
                     player.getBoundingBox().inflate(96.0D))) {
-                if (mob.isRemoved()) continue;
+                if (mob.isRemoved() || !mob.isAlive()) continue;
                 boolean isNormal = mob.getType().is(RONIN_TAG);
                 boolean isElite = mob.getType().is(RONIN_ELITE_TAG);
                 if (!isNormal && !isElite) continue;

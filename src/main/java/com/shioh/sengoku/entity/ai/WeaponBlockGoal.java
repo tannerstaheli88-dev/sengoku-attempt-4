@@ -17,6 +17,7 @@ import net.minecraft.world.effect.MobEffects;
 
 import com.shioh.sengoku.system.PostureComponent;
 import com.shioh.sengoku.system.PostureHandler;
+import com.shioh.sengoku.system.PostureOverrides;
 import com.shioh.sengoku.system.WeaponPostureStats;
 import com.shioh.sengoku.registry.SoundRegistry;
 import net.minecraft.resources.ResourceLocation;
@@ -45,14 +46,21 @@ public class WeaponBlockGoal extends Goal {
     private int blockCooldown = 0;
     
     private static final double BLOCK_RANGE = 4.0D; // Block when target is within this range
-    
+
+    // ── DEV TESTING ──────────────────────────────────────────────────────────
+    // Tag a mob "dummy" (e.g. /tag @e[type=sengoku:ronin,limit=1,sort=nearest] add dummy)
+    // to make it stand still, never move, and perma-block until its posture breaks.
+    // Intended for isolating block/posture-damage tuning without combat AI noise.
+    private static boolean isDummy(Mob mob) {
+        return mob != null && mob.getTags().contains("dummy");
+    }    
     private static final Map<Mob, Long> DISABLED_BLOCKING_EXPIRY = new WeakHashMap<>();
     private static final Map<Mob, Long> BLOCK_FATIGUE_EXPIRY = new WeakHashMap<>();
     private static final Map<Mob, Integer> CONSECUTIVE_BLOCKS = new WeakHashMap<>();
     private static final Map<Mob, PostureComponent> MOB_POSTURE = new WeakHashMap<>();
     private static final Map<Mob, Long> RECENT_POISE_BREAK = new WeakHashMap<>();
     private static final Map<Mob, Long> STUNNED_MOBS = new WeakHashMap<>();
-    private static final int POSTURE_DAMAGE_PER_BLOCK = 4;
+    private static final int POSTURE_DAMAGE_PER_BLOCK = 1;
     private static final float POSTURE_DAMAGE_MULTIPLIER = 1.1f;
     private static final int MOB_POSTURE_BREAK_DISABLE = 100;
     private static final int MOB_POSTURE_BREAK_STUN = 40;
@@ -71,6 +79,15 @@ public class WeaponBlockGoal extends Goal {
     @Override
     public boolean canUse() {
         if (this.mob.isPassenger()) return false;
+
+        if (isDummy(this.mob)) {
+            // Dummy mobs ignore blocking-disable windows, cooldowns, targets, and chance
+            // rolls entirely — always try to block as long as posture isn't broken.
+            // NOTE: do NOT setNoAi(true) here — vanilla Mob.tick() skips the whole goal
+            // selector when isNoAi() is true, which would stop this goal from ticking too.
+            return !isPoiseBroken(this.mob);
+        }
+
         if (isBlockingDisabled(this.mob)) return false;
 
         if (blockCooldown > 0) {
@@ -130,6 +147,11 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
     @Override
     public boolean canContinueToUse() {
         if (this.mob.isPassenger()) return false;
+
+        if (isDummy(this.mob)) {
+            return !isPoiseBroken(this.mob);
+        }
+
         if (this.target == null || !this.target.isAlive()) return false;
         if (isBlockingDisabled(this.mob)) return false;
         if (isPoiseBroken(this.mob)) return false;
@@ -141,6 +163,17 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
 @Override
     public void start() {
         if (this.mob.isPassenger()) return;
+        if (isDummy(this.mob)) {
+            this.target = null;
+            this.blockDuration = 0;
+            this.mob.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
+            try {
+                if (isBlockableWeapon(this.mob.getMainHandItem()) && this.mob instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable) {
+                    blockable.sengoku$setBlockingPose(true);
+                }
+            } catch (Throwable ignored) {}
+            return;
+        }
         this.target = this.mob.getTarget();
         this.blockDuration = 0;
         this.mob.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
@@ -167,6 +200,16 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
     @Override
     public void tick() {
         if (this.mob.isPassenger()) { stop(); return; }
+
+        if (isDummy(this.mob)) {
+            // Stand perfectly still, keep the blocking pose up, never break out to AFK-fatigue logic.
+            if (!this.mob.isUsingItem()) {
+                this.mob.startUsingItem(net.minecraft.world.InteractionHand.MAIN_HAND);
+            }
+            try { this.mob.getNavigation().stop(); } catch (Throwable ignored) {}
+            return;
+        }
+
         if (this.target == null) return;
         if (this.target instanceof net.minecraft.world.entity.npc.Villager || this.target instanceof net.minecraft.world.entity.npc.WanderingTrader) { stop(); return; }
         this.blockDuration++;
@@ -195,7 +238,7 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
             }
         }
 
-        final int AFK_BREAK_THRESHOLD = 200;
+        final int AFK_BREAK_THRESHOLD = 50;
         if (this.blockDuration > AFK_BREAK_THRESHOLD) {
             if (this.blockDuration % 20 == 0) {
                 float p = 0.5F;
@@ -325,6 +368,15 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
                 scaled = Math.max(1, Math.round(scaled * PostureHandler.getAttackerPostureDamageMultiplier(livingAttacker)));
             }
             pc.damage(scaled);
+            if (mob.getTags().contains("dummy")) {
+                mob.level().getServer().getPlayerList().broadcastSystemMessage(
+                    net.minecraft.network.chat.Component.literal(
+                        "[posture] hit=" + scaled
+                            + " remaining=" + pc.getPosture() + "/" + pc.getMaxPosture()
+                            + " broken=" + pc.isBroken()
+                    ), false
+                );
+            }
         } catch (Throwable ignored) {}
             
         try {
@@ -385,21 +437,21 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
 
     private static PostureComponent getOrCreatePosture(Mob mob) {
         if (mob == null) return new PostureComponent(mob, 20);
+        float armorValue = 0.0F;
+        try { armorValue = (float) mob.getAttributeValue(Attributes.ARMOR); } catch (Throwable ignored) {}
         int desiredMaxPosture = WeaponPostureStats.getMobMaxPosture(
             mob.getMainHandItem(),
-            (float) mob.getAttributeValue(Attributes.MAX_HEALTH)
+            (float) mob.getAttributeValue(Attributes.MAX_HEALTH),
+            armorValue
         );
         try { desiredMaxPosture = Math.round(desiredMaxPosture * MOB_POSTURE_BUFF); } catch (Throwable ignored) {}
-        try {
-            if (mob instanceof UmiNyoboEntity) {
-                desiredMaxPosture = Math.max(desiredMaxPosture, Math.min(64, Math.round(desiredMaxPosture * 1.6F)));
-            }
-        } catch (Throwable ignored) {}
-        try {
-            if (mob instanceof com.shioh.sengoku.entity.WarlordEntity) {
-                desiredMaxPosture = Math.max(48, Math.min(80, Math.round(desiredMaxPosture * 2.0F)));
-            }
-        } catch (Throwable ignored) {}
+
+        // All per-entity overrides (Warlord, UmiNyobo, AbstractSkeleton, etc.) now live
+        // in one place — see PostureOverrides. Add new special cases there, not here.
+        try { desiredMaxPosture = PostureOverrides.apply(mob, desiredMaxPosture); } catch (Throwable ignored) {}
+
+        // Hard ceiling — no mob, no matter how many multipliers stack, can exceed this.
+        desiredMaxPosture = Math.max(MIN_POSTURE_FLOOR, Math.min(WeaponPostureStats.HARD_MAX_MOB_POSTURE, desiredMaxPosture));
 
         PostureComponent pc = MOB_POSTURE.get(mob);
         if (pc == null) {
@@ -447,12 +499,10 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
         try {
             ItemStack stack = attacker.getMainHandItem();
             if (stack == null || stack.isEmpty()) return 0;
-            String id = stack.getItem().toString().toLowerCase();
-            if (id.contains("wooden_sword") || id.contains("wood_sword")) return 4;
-            if (id.contains("stone_sword")) return 5;
-            if (id.contains("iron_sword")) return 6;
-            if (id.contains("diamond_sword")) return 7;
-            if (id.contains("netherite_sword")) return 8;
+            // Always prefer the live attack-damage attribute over hardcoded vanilla
+            // id checks — this covers vanilla AND modded weapons (tetsubo, kanabo,
+            // yari, etc.) consistently instead of silently falling back for anything
+            // that isn't a vanilla sword.
             try {
                 double atk = attacker.getAttributeValue(Attributes.ATTACK_DAMAGE);
                 return Math.max(1, (int) Math.round(atk * POSTURE_DAMAGE_MULTIPLIER));
@@ -461,8 +511,23 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
         return 0;
     }
 
+// replace:
+    /**
+     * Combined weapon-type + tier multiplier for posture damage dealt when this
+     * weapon lands a hit. Weapon TYPE (tanto/tetsubo/kanabo/etc.) is weighted
+     * against a baseline sword using the same PostureValues constants that drive
+     * WeaponPostureStats, so buffing e.g. PostureValues.TETSUBO now actually makes
+     * tetsubos hit harder on posture, not just make tetsubo-wielding mobs tankier.
+     */
     private static float computeWeaponTierMultiplier(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 1.0F;
+
+        float tierMult = resolveAttackerTierMultiplier(stack);
+        float typeMult = resolveAttackerTypeMultiplier(stack);
+        return tierMult * typeMult;
+    }
+
+    private static float resolveAttackerTierMultiplier(ItemStack stack) {
         String id;
         try { id = stack.getItem().toString().toLowerCase(); } catch (Throwable e) { return 1.0F; }
         if (id.contains("wood") || id.contains("wooden")) return 0.8F;
@@ -471,8 +536,23 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
         if (id.contains("iron")) return 1.15F;
         if (id.contains("diamond")) return 1.30F;
         if (id.contains("netherite")) return 1.40F;
-        if (id.contains("katana") || id.contains("blade")) return 1.20F;
         return 1.0F;
+    }
+
+    /**
+     * Weighs weapon TYPE against a sword baseline (PostureValues.VANILLA_IRON_BASE)
+     * using WeaponPostureStats' own type resolution, so this always stays in sync
+     * with PostureValues no matter how those constants get tuned later.
+     */
+    private static float resolveAttackerTypeMultiplier(ItemStack stack) {
+        try {
+            float typeBase = WeaponPostureStats.getMaxPosture(stack);
+            float swordBaseline = (float) com.shioh.sengoku.config.PostureValues.VANILLA_IRON_BASE;
+            if (swordBaseline <= 0.0F) return 1.0F;
+            return typeBase / swordBaseline;
+        } catch (Throwable ignored) {
+            return 1.0F;
+        }
     }
 
     public static void resetConsecutiveBlocks(Mob mob) {
@@ -481,6 +561,7 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
     }
 
     private static final float MOB_POSTURE_BUFF = 1.35F;
+    private static final int MIN_POSTURE_FLOOR = 6;
 
     public static void markRecentPoiseBreak(Mob mob, int ticks) {
         if (mob == null || ticks <= 0) return;

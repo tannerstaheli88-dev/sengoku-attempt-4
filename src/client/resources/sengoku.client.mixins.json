@@ -26,6 +26,13 @@
     "PlayerRendererArmorHideMixin"
     ,"PlayerRendererArmorLayerMixin"
     ,"VindicatorAlwaysShowWeaponMixin"
+    ,"MistSkyFogMixin"
+    ,"MistFogDistanceMixin"
+    ,"MistFogColorMixin"
+    ,"PlayerBlindnessCombatMixin"
+    ,"DistantHorizonsMistFogMixin"
+    ,"IllagerModelBlockPoseMixin"
+    ,"IllagerModelAccessor"
   ],
   "injectors": { 
     "defaultRequire": 1

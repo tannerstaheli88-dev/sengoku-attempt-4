@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 14017791,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -21,7 +21,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.bamboo_jungle"
     },
-    "sky_color": 7842047,
+    "sky_color": 7912446,
     "foliage_color": 12355897,
     "grass_color": 16765810,
     "water_color": 1864032,
@@ -80,21 +80,18 @@
 	  "shioh:foliage/trees/transition/grove"
     ],
     [
+	  "shioh:foliage/trees/transition/conifer",
       "minecraft:glow_lichen",
-	  "shioh:foliage/trees/transition/maple",
       "shioh:foliage/trees/bamboo/bamboo_trees_autumnal",
 	  "shioh:foliage/trees/bamboo/bamboo_medium",
       "shioh:foliage/grass/bamboo_grass",
 	  "shioh:foliage/grass/patch_silver_grass_bamboo",
 	  "shioh:misc/mossy_rocks",
       "minecraft:patch_grass_plain",
-	  "minecraft:patch_waterlily",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
       "minecraft:patch_sugar_cane",
-      "minecraft:patch_pumpkin",
-      "minecraft:vines",
-      "minecraft:patch_melon"
+      "minecraft:patch_pumpkin"
     ],
     [
       "minecraft:freeze_top_layer"

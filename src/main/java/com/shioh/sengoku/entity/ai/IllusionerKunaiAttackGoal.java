@@ -1,6 +1,8 @@
 package com.shioh.sengoku.entity.ai;
 
 import com.shioh.sengoku.entity.KunaiEntity;
+import com.shioh.sengoku.registry.ParticleRegistry;
+import net.minecraft.server.level.ServerLevel;
 import com.shioh.sengoku.sengokuFabric;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +27,8 @@ public class IllusionerKunaiAttackGoal extends Goal {
     private int seeTime;
     private boolean strafingClockwise;
     private boolean strafingBackwards;
+    private static final int WINDUP_TICKS = 5; // ticks before throw when the tell fires
+    private boolean windupPlayed = false;
     private int strafingTime = -1;
 
     public IllusionerKunaiAttackGoal(Mob attacker, double speedModifier, int attackInterval, float attackRadius) {
@@ -125,17 +129,53 @@ public class IllusionerKunaiAttackGoal extends Goal {
 
         // Handle kunai throwing timing
         --this.attackTime;
+
+        if (this.attackTime == WINDUP_TICKS && canSeeTarget && !this.windupPlayed) {
+            this.playWindupCue();
+            this.windupPlayed = true;
+        }
+
         if (this.attackTime == 0) {
             if (!canSeeTarget) {
+                this.windupPlayed = false;
                 return;
             }
 
             // Throw kunai
             this.throwKunai(target);
             this.attackTime = this.attackIntervalMin;
+            this.windupPlayed = false;
         } else if (this.attackTime < 0) {
             this.attackTime = this.attackIntervalMin;
+            this.windupPlayed = false;
         }
+    }
+
+    private void playWindupCue() {
+        if (this.attacker.level() instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(
+                ParticleRegistry.POSTURE_SPARK,
+                this.attacker.getX(),
+                this.attacker.getEyeY() - 0.2D,
+                this.attacker.getZ(),
+                6,
+                0.15D,
+                0.15D,
+                0.15D,
+                0.05D
+            );
+        }
+
+        this.attacker.level().playSound(
+            null,
+            this.attacker.getX(),
+            this.attacker.getY(),
+            this.attacker.getZ(),
+            SoundEvents.TRIAL_SPAWNER_SPAWN_ITEM,
+            this.attacker.getSoundSource(),
+            4.0F,
+            1.4F
+        );
     }
 
     private void throwKunai(LivingEntity target) {

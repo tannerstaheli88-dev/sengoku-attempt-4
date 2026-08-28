@@ -29,16 +29,48 @@ public abstract class SwordShieldMixin {
                 || stack.getItem() instanceof SweeplessItem;
     }
 
+    /**
+     * Returns true if the offhand item has its own meaningful "use" action
+     * (wind charge, shield, food, etc.) that should take priority over
+     * mainhand weapon-blocking when the player right-clicks.
+     */
+private boolean offhandWantsPriority(ItemStack offHand) {
+    if (offHand.isEmpty()) {
+        return false;
+    }
+    // Shield already handled separately above, but include for safety
+    if (offHand.getItem() instanceof ShieldItem) {
+        return true;
+    }
+    // If the offhand item is itself blockable (e.g. dual-wielding swords),
+    // don't treat it as a priority interrupt — let mainhand block normally.
+    if (isBlockable(offHand)) {
+        return false;
+    }
+    // Any other non-empty offhand item (wind charge, bow, food, potion,
+    // crossbow, throwables, etc.) should get first crack at the interaction —
+    // don't gate this on UseAnim, since direct-action items like WindChargeItem
+    // use NONE and never call startUsingItem in the first place.
+    return true;
+}
+
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
     private void sengoku$use(Level level, Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
         ItemStack stack = player.getItemInHand(hand);
         if (isBlockable(stack)) {
 
-            // ⛔ Prioritize shield: if player has a shield in either hand, don't allow weapon blocking
             ItemStack mainHand = player.getMainHandItem();
             ItemStack offHand = player.getOffhandItem();
+
+            // ⛔ Shield always takes priority - let vanilla handle it
             if (mainHand.getItem() instanceof ShieldItem || offHand.getItem() instanceof ShieldItem) {
-                // Shield takes priority - let vanilla handle it
+                return;
+            }
+
+            // ⛔ Only relevant when blocking is attempted via the MAIN hand.
+            // If the offhand has something more important to do (wind charge, etc.),
+            // pass so vanilla's interaction logic falls through to the offhand item.
+            if (hand == InteractionHand.MAIN_HAND && offhandWantsPriority(offHand)) {
                 return;
             }
 
@@ -46,6 +78,18 @@ public abstract class SwordShieldMixin {
             if (PostureHandler.isGuardBroken(player)) {
                 cir.setReturnValue(InteractionResultHolder.pass(stack));
                 return;
+            }
+
+            // Better Combat gates right-click item-use behind its attack-speed/upswing
+            // state, which makes blocking feel unusably clunky right after a slow
+            // weapon's swing. Better Combat exposes a stable public API for this exact
+            // situation: adding its vanilla entity command tag temporarily disables its
+            // combat gating for this player, and it self-removes a moment later. This
+            // avoids mixin-ing into any Better Combat internal class entirely.
+            try {
+                player.addTag("bettercombat_disabled");
+            } catch (Throwable ignored) {
+                // Better Combat not present — safe to no-op.
             }
 
             player.startUsingItem(hand);

@@ -5,6 +5,7 @@ import com.shioh.sengoku.entity.ai.CircleStrafeGoal;
 import com.shioh.sengoku.entity.ai.WeaponBlockGoal;
 import com.shioh.sengoku.entity.ai.PatrolCautiousEngagementGoal;
 import com.shioh.sengoku.registry.SoundRegistry;
+import com.shioh.sengoku.entity.EliteMob;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -44,13 +45,14 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
  * Ronin entity - a masterless samurai that fights with an iron sword.
  * Similar to vindicator but themed as a wandering samurai.
  */
-public class RoninEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+public class RoninEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, EliteMob {
 private static final EntityDataAccessor<Boolean> DATA_WINDING_UP = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_WINDUP_TICKS = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.BOOLEAN);
     private static final double SENGOKU_ELITE_MAX_HEALTH = 60.0D;
     private static final String SENGOKU_ELITE_TAG = "sengoku_elite";
     private boolean sengoku$eliteWeaponInitialized = false;
+private boolean sengoku$elite = false;
     private int aggroAmbientCooldown = 0;
     
     public RoninEntity(EntityType<? extends RoninEntity> type, Level level) {
@@ -77,14 +79,23 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
     }
 
     // Windup animation / state helpers (used by AI to synchronize client-side animation playback)
-    public void sengoku$setElite(boolean elite) {
-        if (!elite) return;
-        var maxHealth = this.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+@Override
+public void sengoku$setElite(boolean elite) {
+    this.sengoku$elite = elite;
+
+    if (elite) {
+        var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
         if (maxHealth != null) {
-            maxHealth.setBaseValue(60.0D);
+            maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
             this.setHealth(this.getMaxHealth());
         }
     }
+}
+
+@Override
+public boolean sengoku$isElite() {
+    return this.sengoku$elite;
+}
 
     public void setWindingUp(boolean flag) {
         try { this.entityData.set(DATA_WINDING_UP, flag); } catch (Throwable ignored) {}
@@ -106,7 +117,6 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
     
     @Override
     protected void registerGoals() {
-        super.registerGoals();
         
         // Basic AI goals
         this.goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(this));
@@ -146,7 +156,7 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
         return Mob.createMobAttributes()
             .add(Attributes.MOVEMENT_SPEED, 0.35)
             .add(Attributes.FOLLOW_RANGE, 32.0)
-            .add(Attributes.MAX_HEALTH, 30.0)  // Increased Ronin HP from 16 to 30
+            .add(Attributes.MAX_HEALTH, 20.0)  
             .add(Attributes.ATTACK_DAMAGE, 1.5)  // Nerfed further from 2.0
             .add(Attributes.ARMOR, 2.0);
     }
@@ -321,8 +331,9 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
         this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
         this.applyAdvancementWeaponProgression(level);
         this.populateDefaultEquipmentEnchantments(level, level.getRandom(), difficulty);
-        boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
-        if (makeElite) {
+boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
+if (makeElite) {
+    this.sengoku$setElite(true);
             var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null) {
                 maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
@@ -343,6 +354,7 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.getBoolean("Elite")) {
+    this.sengoku$setElite(true);
             var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
             if (maxHealth != null) {
                 maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);

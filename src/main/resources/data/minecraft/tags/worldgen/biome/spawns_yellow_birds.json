@@ -4,8 +4,12 @@
     "minecraft:cherry_grove",
     "minecraft:windswept_savanna",
 	"minecraft:savanna",
+	"minecraft:badlands",
+	"minecraft:wooded_badlands",
+	"minecraft:eroded_badlands",
 	"minecraft:savanna_plateau",
 	"minecraft:river",
+	"sengoku:autumnal_dark_forest",
     {
       "id": "sengoku:lily_field",
       "required": false

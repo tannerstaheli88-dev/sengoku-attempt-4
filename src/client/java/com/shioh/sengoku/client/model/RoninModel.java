@@ -68,6 +68,11 @@ public class RoninModel extends EntityModel<RoninEntity> implements ArmedModel {
     public void setupAnim(RoninEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
         this.head.yRot = netHeadYaw * ((float)Math.PI / 180F);
         this.head.xRot = headPitch * ((float)Math.PI / 180F);
+        
+                if (entity instanceof com.shioh.sengoku.entity.SengokuBlockingPoseEntity blockable && blockable.sengoku$isBlockingPose()) {
+            com.shioh.sengoku.client.model.SengokuTwoHandBlockPose.apply(this.rightArm, this.leftArm, entity.getMainArm());
+            return;
+        }
 
         this.leftArm.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
         this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount;

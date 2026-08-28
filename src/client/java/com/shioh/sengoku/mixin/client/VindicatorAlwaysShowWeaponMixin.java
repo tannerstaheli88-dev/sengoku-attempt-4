@@ -2,6 +2,7 @@ package com.shioh.sengoku.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.shioh.sengoku.entity.SengokuBlockingPoseEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.IllagerModel;
@@ -39,16 +40,27 @@ public abstract class VindicatorAlwaysShowWeaponMixin<T extends LivingEntity, M 
         @SuppressWarnings("unchecked")
         IllagerModel<Vindicator> illagerModel = (IllagerModel<Vindicator>) this.model;
 
-poseStack.pushPose();
-illagerModel.translateToHand(HumanoidArm.RIGHT, poseStack);
-poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
-poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
-poseStack.translate(1.0F / 16.0F, 0.125F, -0.625F); // right arm -> +1/16; would be -1/16 for left arm
+        boolean blocking = vindicator instanceof SengokuBlockingPoseEntity b && b.sengoku$isBlockingPose();
 
-Minecraft.getInstance().gameRenderer.itemInHandRenderer.renderItem(
-    vindicator, stack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false,
-    poseStack, buffer, packedLight
-);
-poseStack.popPose();
+        poseStack.pushPose();
+        illagerModel.translateToHand(HumanoidArm.RIGHT, poseStack);
+
+        if (blocking) {
+            // TODO: retune against the two-hand block pose in-game — starting
+            // from the swing offset as a baseline, nudge from here.
+            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            poseStack.translate(1.0F / 126.0F, 0.125F, -0.625F);
+        } else {
+            poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
+            poseStack.translate(1.0F / 126.0F, 0.125F, -0.625F);
+        }
+
+        Minecraft.getInstance().gameRenderer.itemInHandRenderer.renderItem(
+            vindicator, stack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false,
+            poseStack, buffer, packedLight
+        );
+        poseStack.popPose();
     }
 }

@@ -26,6 +26,9 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 
 public class FabricEventManager {
     private static final net.minecraft.resources.ResourceLocation PERFECT_PARRY_ADVANCEMENT =
@@ -35,6 +38,15 @@ public class FabricEventManager {
     // Track recent weapon-use start ticks per player (server-side) to detect short-tap perfect parries
     private static final java.util.Map<java.util.UUID, Long> WEAPON_USE_START_TICKS = new java.util.HashMap<>();
     private static final long IMMEDIATE_GUARD_GRACE_TICKS = 4L;
+
+    // Perfect parry counter-attack window: grants a large attack-speed boost so the
+    // player can land a fast, satisfying counter. Consumed on their next attack, or
+    // fades on its own after PERFECT_PARRY_BOOST_DURATION_TICKS if they stay idle.
+    private static final net.minecraft.resources.ResourceLocation PERFECT_PARRY_SPEED_MODIFIER_ID =
+        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("sengoku", "perfect_parry_speed_boost");
+    private static final double PERFECT_PARRY_ATTACK_SPEED_MULTIPLIER = 2.0D; // +200% attack speed
+    private static final long PERFECT_PARRY_BOOST_DURATION_TICKS = 60L; // 3 seconds
+    private static final java.util.Map<java.util.UUID, Long> PERFECT_PARRY_BOOST_EXPIRY = new java.util.HashMap<>();
 
     // Partial parry: fixed tick range immediately after the perfect parry window ends.
     // e.g. if perfect window is 5 ticks, partial parry covers ticks 6–15 (PARTIAL_PARRY_OFFSET to PARTIAL_PARRY_OFFSET + PARTIAL_PARRY_DURATION).
@@ -106,6 +118,37 @@ public class FabricEventManager {
         if (holder != null) {
             player.getAdvancements().award(holder, criterion);
         }
+    }
+
+    private static void grantPerfectParryAttackSpeedBoost(Player player) {
+        try {
+            var attackSpeedAttr = player.getAttribute(Attributes.ATTACK_SPEED);
+            if (attackSpeedAttr == null) return;
+
+            // Remove any existing instance first so re-parrying refreshes cleanly instead of stacking.
+            attackSpeedAttr.removeModifier(PERFECT_PARRY_SPEED_MODIFIER_ID);
+
+            AttributeModifier boost = new AttributeModifier(
+                    PERFECT_PARRY_SPEED_MODIFIER_ID,
+                    PERFECT_PARRY_ATTACK_SPEED_MULTIPLIER,
+                    AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+            );
+            attackSpeedAttr.addTransientModifier(boost);
+
+            if (player.level() != null) {
+                PERFECT_PARRY_BOOST_EXPIRY.put(player.getUUID(), player.level().getGameTime() + PERFECT_PARRY_BOOST_DURATION_TICKS);
+            }
+        } catch (Throwable ignored) {}
+    }
+
+    private static void clearPerfectParryAttackSpeedBoost(Player player) {
+        try {
+            var attackSpeedAttr = player.getAttribute(Attributes.ATTACK_SPEED);
+            if (attackSpeedAttr != null) {
+                attackSpeedAttr.removeModifier(PERFECT_PARRY_SPEED_MODIFIER_ID);
+            }
+        } catch (Throwable ignored) {}
+        PERFECT_PARRY_BOOST_EXPIRY.remove(player.getUUID());
     }
 
     public static void init() {
@@ -183,9 +226,20 @@ public class FabricEventManager {
                                     if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
                                         awardAdvancement(serverPlayer, PERFECT_PARRY_ADVANCEMENT, PERFECT_PARRY_CRITERION);
                                     }
+                                    boolean isWoodenParryWeapon = false;
+                                    try {
+                                        String parryItemId = blockingItem.getItem().toString().toLowerCase();
+                                        isWoodenParryWeapon = parryItemId.contains("wooden_") || parryItemId.contains("wood_") || parryItemId.contains("_wood");
+                                    } catch (Throwable ignored) {}
+                                    net.minecraft.sounds.SoundEvent perfectParrySound = isWoodenParryWeapon
+                                            ? SoundEvents.SHIELD_BLOCK
+                                            : com.shioh.sengoku.registry.SoundRegistry.PERFECT_PARRY;
+                                    float perfectParryPitch = isWoodenParryWeapon
+                                            ? 1.5F + player.level().random.nextFloat() * 0.2F
+                                            : 0.9F + player.level().random.nextFloat() * 0.2F;
                                     try {
                                         if (!player.level().isClientSide && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-                                            serverLevel.playSound(null, player.blockPosition(), com.shioh.sengoku.registry.SoundRegistry.PERFECT_PARRY, SoundSource.PLAYERS, 1.0F, 0.9F + player.level().random.nextFloat() * 0.2F);
+                                            serverLevel.playSound(null, player.blockPosition(), perfectParrySound, SoundSource.PLAYERS, 1.0F, perfectParryPitch);
                                             double lookX = -Math.sin(Math.toRadians(player.getYRot())) * Math.cos(Math.toRadians(player.getXRot()));
 double lookY = -Math.sin(Math.toRadians(player.getXRot()));
 double lookZ = Math.cos(Math.toRadians(player.getYRot())) * Math.cos(Math.toRadians(player.getXRot()));
@@ -193,7 +247,7 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                                 // Also emit extra posture sparks for a satisfying perfect-parry feedback
                                                 serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.POSTURE_SPARK, player.getX(), player.getY() + 1.5, player.getZ(), 20, 0.4, 0.4, 0.4, 0.12);
                                         } else {
-                                                try { player.level().playSound(null, player.getX(), player.getY(), player.getZ(), com.shioh.sengoku.registry.SoundRegistry.PERFECT_PARRY, SoundSource.PLAYERS, 1.0F, 0.9F + player.level().random.nextFloat() * 0.2F); } catch (Throwable ignored) {}
+                                                try { player.level().playSound(null, player.getX(), player.getY(), player.getZ(), perfectParrySound, SoundSource.PLAYERS, 1.0F, perfectParryPitch); } catch (Throwable ignored) {}
                                                 try { player.level().addParticle(com.shioh.sengoku.registry.ParticleRegistry.POSTURE_SPARK, player.getX(), player.getY() + 1.5, player.getZ(), 0.0, 0.0, 0.0); } catch (Throwable ignored) {}
                                         }
                                     } catch (Throwable ignored) {}
@@ -222,6 +276,9 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                         }
                                     } catch (Throwable ignored) {}
 
+                                    // Reward the perfect parry with a brief attack-speed boost for a counter-attack
+                                    grantPerfectParryAttackSpeedBoost(player);
+
                                     // Cancel vanilla damage on perfect parry
                                     return false;
                                 }
@@ -232,10 +289,18 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                     if (partial) {
                                         // Play partial parry sound
                                         try {
+                                            boolean isWoodenPartialWeapon = false;
+                                            try {
+                                                String partialItemId = blockingItem.getItem().toString().toLowerCase();
+                                                isWoodenPartialWeapon = partialItemId.contains("wooden_") || partialItemId.contains("wood_") || partialItemId.contains("_wood");
+                                            } catch (Throwable ignored) {}
+                                            net.minecraft.sounds.SoundEvent partialParrySound = isWoodenPartialWeapon
+                                                    ? SoundEvents.SHIELD_BLOCK
+                                                    : com.shioh.sengoku.registry.SoundRegistry.PARTIAL_PARRY;
                                             if (!player.level().isClientSide && player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-                                                serverLevel.playSound(null, player.blockPosition(), com.shioh.sengoku.registry.SoundRegistry.PARTIAL_PARRY, SoundSource.PLAYERS, 1.0F, 0.85F + player.level().random.nextFloat() * 0.2F);
+                                                serverLevel.playSound(null, player.blockPosition(), partialParrySound, SoundSource.PLAYERS, 1.0F, 0.85F + player.level().random.nextFloat() * 0.2F);
                                             } else {
-                                                try { player.level().playSound(null, player.getX(), player.getY(), player.getZ(), com.shioh.sengoku.registry.SoundRegistry.PARTIAL_PARRY, SoundSource.PLAYERS, 1.0F, 0.85F + player.level().random.nextFloat() * 0.2F); } catch (Throwable ignored) {}
+                                                try { player.level().playSound(null, player.getX(), player.getY(), player.getZ(), partialParrySound, SoundSource.PLAYERS, 1.0F, 0.85F + player.level().random.nextFloat() * 0.2F); } catch (Throwable ignored) {}
                                             }
                                         } catch (Throwable ignored) {}
 
@@ -372,7 +437,9 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                         stack.getItem() instanceof net.minecraft.world.item.AxeItem ||
                         stack.getItem() instanceof com.shioh.sengoku.item.SweeplessItem
                 );
-                if (isWeapon) {
+                // ⛔ Don't let a mainhand weapon start blocking if a shield is equipped —
+                // let vanilla's shield interaction take priority, same as SwordShieldMixin.
+                if (isWeapon && !hasShieldEquipped(player)) {
                     try { player.startUsingItem(hand); } catch (Throwable ignored) {}
                     try {
                         if (!world.isClientSide) {
@@ -528,6 +595,32 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
             long now = server.overworld().getGameTime();
             WEAPON_USE_START_TICKS.entrySet().removeIf(entry -> now - entry.getValue() > 40L);
         });
+
+        // Consume the perfect-parry attack-speed boost the instant the player lands their counter-hit
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (!world.isClientSide && PERFECT_PARRY_BOOST_EXPIRY.containsKey(player.getUUID())) {
+                clearPerfectParryAttackSpeedBoost(player);
+            }
+            return InteractionResult.PASS;
+        });
+
+        // Let the boost fade on its own if the player stays idle for 3 seconds
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            long now = server.overworld().getGameTime();
+            PERFECT_PARRY_BOOST_EXPIRY.entrySet().removeIf(entry -> {
+                if (now >= entry.getValue()) {
+                    var p = server.getPlayerList().getPlayer(entry.getKey());
+                    if (p != null) {
+                        try {
+                            var attr = p.getAttribute(Attributes.ATTACK_SPEED);
+                            if (attr != null) attr.removeModifier(PERFECT_PARRY_SPEED_MODIFIER_ID);
+                        } catch (Throwable ignored) {}
+                    }
+                    return true;
+                }
+                return false;
+            });
+        });
     }
 
     private static boolean isNether(net.minecraft.world.level.Level level) {
@@ -592,8 +685,23 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                              || blockingItem.getItem() instanceof net.minecraft.world.item.AxeItem
                              || blockingItem.getItem() instanceof com.shioh.sengoku.item.SweeplessItem;
         
-        if (isWeaponBlock) {
-            // Play custom weapon parry sound for swords, axes, and custom weapons
+        boolean isWoodenWeapon = false;
+        try {
+            String itemId = blockingItem.getItem().toString().toLowerCase();
+            isWoodenWeapon = itemId.contains("wooden_") || itemId.contains("wood_") || itemId.contains("_wood");
+        } catch (Throwable ignored) {}
+
+        if (isWeaponBlock && isWoodenWeapon) {
+            // Wooden weapons use the vanilla shield block sound instead of the metal parry sound
+            player.level().playSound(
+                    null,
+                    player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.SHIELD_BLOCK,
+                    SoundSource.PLAYERS,
+                    1.0F, 0.8F + player.level().random.nextFloat() * 0.4F
+            );
+        } else if (isWeaponBlock) {
+            // Play custom weapon parry sound for non-wooden swords, axes, and custom weapons
             player.level().playSound(
                     null,
                     player.getX(), player.getY(), player.getZ(),

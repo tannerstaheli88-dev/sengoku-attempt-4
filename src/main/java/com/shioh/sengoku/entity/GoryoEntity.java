@@ -4,6 +4,7 @@ import com.shioh.sengoku.entity.ai.AdvancedMeleeAttackGoal;
 import com.shioh.sengoku.entity.ai.CircleStrafeGoal;
 import com.shioh.sengoku.entity.ai.WeaponBlockGoal;
 import com.shioh.sengoku.registry.SoundRegistry;
+import com.shioh.sengoku.entity.EliteMob;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -44,7 +45,7 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 /**
  * Goryo entity - a vengeful ghost samurai that haunts the Nether.
  */
-public class GoryoEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity {
+public class GoryoEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, EliteMob {
     private static final EntityDataAccessor<Boolean> DATA_WINDING_UP = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_WINDUP_TICKS = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(GoryoEntity.class, EntityDataSerializers.BOOLEAN);
@@ -74,6 +75,25 @@ public class GoryoEntity extends AbstractIllager implements com.shioh.sengoku.en
     @Override
     public boolean sengoku$isBlockingPose() {
         try { return this.entityData.get(DATA_BLOCKING); } catch (Throwable ignored) { return false; }
+    }
+
+    private boolean sengoku$elite = false;
+
+    @Override
+    public void sengoku$setElite(boolean elite) {
+        this.sengoku$elite = elite;
+        if (elite) {
+            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealth != null) {
+                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
+                this.setHealth(this.getMaxHealth());
+            }
+        }
+    }
+
+    @Override
+    public boolean sengoku$isElite() {
+        return this.sengoku$elite;
     }
 
     // Windup animation / state helpers (used by AI to synchronize client-side animation playback)
@@ -270,11 +290,7 @@ public void setAggressive(boolean aggressive) {
         this.populateDefaultEquipmentEnchantments(level, level.getRandom(), difficulty);
         boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
         if (makeElite) {
-            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealth != null) {
-                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
-                this.setHealth(this.getMaxHealth());
-            }
+            this.sengoku$setElite(true);
             this.sengoku$applyEliteWeaponEnchantments();
         }
         // Let super finalize spawn (may assign raid/patrol equipment), then clear head slot
@@ -316,11 +332,7 @@ public void setAggressive(boolean aggressive) {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         if (tag.getBoolean("Elite")) {
-            var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealth != null) {
-                maxHealth.setBaseValue(SENGOKU_ELITE_MAX_HEALTH);
-                this.setHealth(this.getMaxHealth());
-            }
+            this.sengoku$setElite(true);
             if (this.getMainHandItem().isEmpty()) {
                 this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
             }

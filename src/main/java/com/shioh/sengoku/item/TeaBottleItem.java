@@ -38,7 +38,7 @@ public class TeaBottleItem extends Item {
 
         // add Haste I (260 ticks = 13 seconds)
         if (entity instanceof Player player && !world.isClientSide) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 260, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 3900, 0));
         }
 
         // return empty glass bottle

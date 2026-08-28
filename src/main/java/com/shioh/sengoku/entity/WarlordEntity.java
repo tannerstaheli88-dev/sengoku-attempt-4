@@ -48,7 +48,8 @@ public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entit
     private static final EntityDataAccessor<Boolean> DATA_ACTIVE = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_MUSIC_ACTIVE = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(WarlordEntity.class, EntityDataSerializers.BOOLEAN);
-    private static final double ACTIVATION_RANGE = 5.0D; // blocks to trigger combat
+        private static final double ACTIVATION_RANGE = 5.0D; // blocks to trigger combat
+    private static final double ARMOR_ACTIVATION_RANGE = 3.5D; // tighter range required for armor-based aggro
     // When in combat, give up when the player gets this far away (20-30 blocks requested)
     private static final double DEACTIVATION_RANGE = 30.0D; // distance to give up combat
     private static final double DEFENSE_RANGE = 3.0D; // instantly kill hostile mobs within this range (only in idle)
@@ -110,7 +111,7 @@ public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entit
         
         // Advanced combat AI for the Warlord boss - Ghost of Tsushima/Sekiro style
         this.goalSelector.addGoal(1, new WeaponBlockGoal(this)); // Block incoming attacks (boss blocks more often)
-        this.goalSelector.addGoal(2, new AdvancedMeleeAttackGoal(this, 0.8, false)); // Faster, more aggressive attacks
+        this.goalSelector.addGoal(2, new AdvancedMeleeAttackGoal(this, 1.0, false)); // Faster, more aggressive attacks
         this.goalSelector.addGoal(3, new CircleStrafeGoal(this)); // Circle around target like a master swordsman
     }
 
@@ -119,9 +120,24 @@ public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entit
         return Vindicator.createAttributes()
             .add(Attributes.MAX_HEALTH, 100.0D)
             .add(Attributes.ATTACK_DAMAGE, 12.0D)
-            .add(Attributes.ARMOR, 6.0)
+            .add(Attributes.ARMOR, 12.0)
+            .add(Attributes.ARMOR_TOUGHNESS, 4.0)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.65D)
             .add(Attributes.SCALE, 1.0D);
+    }
+
+    private boolean hasFullArmor(Player player) {
+        if (player == null) {
+            return false;
+        }
+        try {
+            return !player.getItemBySlot(EquipmentSlot.HEAD).isEmpty()
+                && !player.getItemBySlot(EquipmentSlot.CHEST).isEmpty()
+                && !player.getItemBySlot(EquipmentSlot.LEGS).isEmpty()
+                && !player.getItemBySlot(EquipmentSlot.FEET).isEmpty();
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     private LivingEntity resolveCombatTarget() {
@@ -596,14 +612,19 @@ public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entit
         }
         return super.getDeathSound();
     }
-
+    @Override
+    public boolean fireImmune() {
+        return true;
+    }
     /**
      * Goal that keeps the Warlord stationary until a player gets close enough
      * or the mob is attacked. Prevents wandering in its boss room.
      */
     private class DormantGoal extends Goal {
         public DormantGoal() {
-            this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
+            // Only claim MOVE so vanilla look goals (LookAtPlayerGoal, RandomLookAroundGoal)
+            // can still run while dormant - keeps him from looking like a lifeless statue
+            this.setFlags(EnumSet.of(Flag.MOVE));
         }
 
         @Override
@@ -622,9 +643,9 @@ public class WarlordEntity extends Vindicator implements com.shioh.sengoku.entit
             try {
                 WarlordEntity.this.getNavigation().stop();
                 if (!WarlordEntity.this.level().isClientSide) {
-                    Player p = WarlordEntity.this.level().getNearestPlayer(WarlordEntity.this, ACTIVATION_RANGE);
-                    if (p != null && p.isAlive() && !p.isCreative() && !p.isSpectator()) {
-                        // Player entered activation range
+                    Player p = WarlordEntity.this.level().getNearestPlayer(WarlordEntity.this, ARMOR_ACTIVATION_RANGE);
+                    if (p != null && p.isAlive() && !p.isCreative() && !p.isSpectator() && hasFullArmor(p)) {
+                        // Player entered activation range fully armored - Warlord deems them a worthy threat
                         WarlordEntity.this.setTarget(p);
                         setActive(true);
                     }

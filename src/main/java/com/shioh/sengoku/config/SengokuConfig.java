@@ -46,11 +46,17 @@ public class SengokuConfig {
     public boolean concealmentVignetteEnabled = true; // Enable vignette when hiding in grass
     public boolean fogParticlesEnabled = true; // Enable ground fog particles after rain/storm (client-side)
     public boolean mistFogParticlesEnabled = true; // Enable volumetric FOG_MIST particles during mist weather
-    public int mistFogMaxRange = 38; // Max radius (blocks) for FOG_MIST spawning during mist weather
+        public int mistFogMaxRange = 38; // Max radius (blocks) for FOG_MIST spawning during mist weather
+    public double mistFogDensityMultiplier = 1.0; // Scales FOG_MIST particle cap/spawn rate. 1.0 = default, 0.25 = light, 2.0 = heavy
+    public boolean mistDistantHorizonsMode = false; // Use renderer-based mist fog for Distant Horizons LOD compatibility
     // Warm water system (onsen) - enables particles, server checks, and ice melting
     public boolean warmWaterEnabled = true; // Enable/disable all warm water features
     public int warmWaterParticleRadius = 32; // How far (blocks) warm water fog/flat-fog particles are visible
-    
+
+    // Butterfly ambient particle settings
+    public boolean butterflyParticlesEnabled = true; // Enable/disable ambient butterfly particles entirely
+    public double butterflySpawnRateMultiplier = 1.0; // Scales spawn chance; 1.0 = default, 2.0 = twice as common, 0.5 = half
+
     // Monsters behavior toggles
     public boolean monstersAvoidShideEnabled = true; // Enable mobs avoiding Shide blocks
     // Individual flee toggles
@@ -64,7 +70,10 @@ public class SengokuConfig {
     public double pigCallForHelpRadius = 16.0;    // Radius in blocks for nearby pigs to be alerted
     public int pigRetaliationDurationTicks = 200; // How long (ticks) pigs will keep retaliating
 
-
+    // Spectral "bullet" arrow speed settings
+    public boolean realisticGunsMode = false; // If true, uses the full realistic-guns multiplier instead of the balanced one
+    public double spectralBulletMultiplier = 1.5; // Balanced-mode velocity multiplier for spectral arrows (default: 2.5x)
+    public double spectralBulletDamageMultiplier = 0.7; // Scales spectral arrow hit damage independently of speed (default: 0.5x, since fast+straight shots land far more often than arcing arrows)
     /**
      * Get the singleton config instance.
      * Loads from disk if not already loaded.
@@ -100,13 +109,11 @@ public class SengokuConfig {
                     props.getProperty("clanPatrolSpawnChance", "0.50"));
                     
                 config.yukiOnnaCheckInterval = Integer.parseInt(
-                    props.getProperty("yukiOnnaCheckInterval", "200"));
+                    props.getProperty("yukiOnnaCheckInterval", "7200"));
                 config.yukiOnnaEnabled = Boolean.parseBoolean(
                     props.getProperty("yukiOnnaEnabled", "true"));
                 config.yukiOnnaSpawnChance = Double.parseDouble(
-                    props.getProperty("yukiOnnaSpawnChance", "0.8"));
-                config.clanPatrolsEnabled = Boolean.parseBoolean(
-                    props.getProperty("clanPatrolsEnabled", "true"));
+                    props.getProperty("yukiOnnaSpawnChance", "1.0"));
                 config.nightZombiePatrolCheckInterval = Integer.parseInt(
                     props.getProperty("nightZombiePatrolCheckInterval", "600"));
                 config.nightZombiePatrolSpawnChance = Double.parseDouble(
@@ -129,6 +136,10 @@ public class SengokuConfig {
                     props.getProperty("mistFogParticlesEnabled", "true"));
                 config.mistFogMaxRange = Integer.parseInt(
                     props.getProperty("mistFogMaxRange", "38"));
+                config.mistFogDensityMultiplier = Double.parseDouble(
+                    props.getProperty("mistFogDensityMultiplier", "1.0"));
+                config.mistDistantHorizonsMode = Boolean.parseBoolean(
+                    props.getProperty("mistDistantHorizonsMode", "false"));
                 config.warmWaterEnabled = Boolean.parseBoolean(
                     props.getProperty("warmWaterEnabled", "true"));
                 config.warmWaterParticleRadius = Integer.parseInt(
@@ -149,6 +160,12 @@ public class SengokuConfig {
                     props.getProperty("pigCallForHelpRadius", "16.0"));
                 config.pigRetaliationDurationTicks = Integer.parseInt(
                     props.getProperty("pigRetaliationDurationTicks", "200"));
+                config.realisticGunsMode = Boolean.parseBoolean(
+                    props.getProperty("realisticGunsMode", "false"));
+                config.spectralBulletMultiplier = Double.parseDouble(
+                    props.getProperty("spectralBulletMultiplier", "2.5"));
+                config.spectralBulletDamageMultiplier = Double.parseDouble(
+                    props.getProperty("spectralBulletDamageMultiplier", "0.5"));
                     
             } catch (IOException | NumberFormatException e) {
                 System.err.println("Failed to load Sengoku config, using defaults: " + e.getMessage());
@@ -164,8 +181,12 @@ public class SengokuConfig {
                 config.fogParticlesEnabled = Boolean.parseBoolean(cprops.getProperty("fogParticlesEnabled", String.valueOf(config.fogParticlesEnabled)));
                 config.mistFogParticlesEnabled = Boolean.parseBoolean(cprops.getProperty("mistFogParticlesEnabled", String.valueOf(config.mistFogParticlesEnabled)));
                 config.mistFogMaxRange = Integer.parseInt(cprops.getProperty("mistFogMaxRange", String.valueOf(config.mistFogMaxRange)));
+                config.mistFogDensityMultiplier = Double.parseDouble(cprops.getProperty("mistFogDensityMultiplier", String.valueOf(config.mistFogDensityMultiplier)));
+                config.mistDistantHorizonsMode = Boolean.parseBoolean(cprops.getProperty("mistDistantHorizonsMode", String.valueOf(config.mistDistantHorizonsMode)));
                 config.warmWaterEnabled = Boolean.parseBoolean(cprops.getProperty("warmWaterEnabled", String.valueOf(config.warmWaterEnabled)));
                 config.warmWaterParticleRadius = Integer.parseInt(cprops.getProperty("warmWaterParticleRadius", String.valueOf(config.warmWaterParticleRadius)));
+                config.butterflyParticlesEnabled = Boolean.parseBoolean(cprops.getProperty("butterflyParticlesEnabled", String.valueOf(config.butterflyParticlesEnabled)));
+                config.butterflySpawnRateMultiplier = Double.parseDouble(cprops.getProperty("butterflySpawnRateMultiplier", String.valueOf(config.butterflySpawnRateMultiplier)));
             } catch (IOException | NumberFormatException e) {
                 System.err.println("Failed to load Sengoku client config, using defaults: " + e.getMessage());
             }
@@ -199,12 +220,12 @@ public class SengokuConfig {
             props.setProperty("shinobiPatrolCheckInterval", String.valueOf(shinobiPatrolCheckInterval));
             props.setProperty("shinobiPatrolsEnabled", String.valueOf(shinobiPatrolsEnabled));
             props.setProperty("shinobiPatrolSpawnChance", String.valueOf(shinobiPatrolSpawnChance));
-            props.setProperty("clanPatrolsEnabled", String.valueOf(clanPatrolsEnabled));
-            props.setProperty("yukiOnnaEnabled", String.valueOf(yukiOnnaEnabled));
             props.setProperty("concealmentVignetteEnabled", String.valueOf(concealmentVignetteEnabled));
             props.setProperty("fogParticlesEnabled", String.valueOf(fogParticlesEnabled));
             props.setProperty("mistFogParticlesEnabled", String.valueOf(mistFogParticlesEnabled));
             props.setProperty("mistFogMaxRange", String.valueOf(mistFogMaxRange));
+            props.setProperty("mistFogDensityMultiplier", String.valueOf(mistFogDensityMultiplier));
+            props.setProperty("mistDistantHorizonsMode", String.valueOf(mistDistantHorizonsMode));
             props.setProperty("warmWaterEnabled", String.valueOf(warmWaterEnabled));
             props.setProperty("warmWaterParticleRadius", String.valueOf(warmWaterParticleRadius));
             props.setProperty("monstersAvoidShideEnabled", String.valueOf(monstersAvoidShideEnabled));
@@ -215,8 +236,11 @@ public class SengokuConfig {
             props.setProperty("pigBoarBehaviorEnabled", String.valueOf(pigBoarBehaviorEnabled));
             props.setProperty("pigCallForHelpRadius", String.valueOf(pigCallForHelpRadius));
             props.setProperty("pigRetaliationDurationTicks", String.valueOf(pigRetaliationDurationTicks));
+            props.setProperty("realisticGunsMode", String.valueOf(realisticGunsMode));
+            props.setProperty("spectralBulletMultiplier", String.valueOf(spectralBulletMultiplier));
+            props.setProperty("spectralBulletDamageMultiplier", String.valueOf(spectralBulletDamageMultiplier));
             
-            props.store(Files.newOutputStream(CONFIG_PATH), 
+            props.store(Files.newOutputStream(CONFIG_PATH),
                 "Sengoku Jidai Configuration\n" +
                 "Spawn intervals are in ticks (20 ticks = 1 second)\n" +
                 "Spawn chances are percentages from 0.0 to 1.0");
@@ -226,9 +250,13 @@ public class SengokuConfig {
             cprops.setProperty("concealmentVignetteEnabled", String.valueOf(concealmentVignetteEnabled));
             cprops.setProperty("fogParticlesEnabled", String.valueOf(fogParticlesEnabled));
             cprops.setProperty("mistFogParticlesEnabled", String.valueOf(mistFogParticlesEnabled));
-            cprops.setProperty("mistFogMaxRange", String.valueOf(mistFogMaxRange));
+                        cprops.setProperty("mistFogMaxRange", String.valueOf(mistFogMaxRange));
+            cprops.setProperty("mistFogDensityMultiplier", String.valueOf(mistFogDensityMultiplier));
+            cprops.setProperty("mistDistantHorizonsMode", String.valueOf(mistDistantHorizonsMode));
             cprops.setProperty("warmWaterEnabled", String.valueOf(warmWaterEnabled));
             cprops.setProperty("warmWaterParticleRadius", String.valueOf(warmWaterParticleRadius));
+            cprops.setProperty("butterflyParticlesEnabled", String.valueOf(butterflyParticlesEnabled));
+            cprops.setProperty("butterflySpawnRateMultiplier", String.valueOf(butterflySpawnRateMultiplier));
             Files.createDirectories(CLIENT_CONFIG_PATH.getParent());
             cprops.store(Files.newOutputStream(CLIENT_CONFIG_PATH), 
                 "Sengoku Jidai Client Configuration\n" +

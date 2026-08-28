@@ -919,6 +919,9 @@
                     }, {
                         "name": "sengoku:music/day_time/daytime27",
                         "stream": true
+                    }, {
+                        "name": "sengoku:music/day_time/daytime28",
+                        "stream": true
                     }
                 ],
                 "subtitle": "subtitles.music.day"
@@ -1138,6 +1141,9 @@
                         "stream": true
                     }, {
                         "name": "sengoku:music/night_time/underground3",
+                        "stream": true
+                    }, {
+                        "name": "sengoku:music/night_time/underground4",
                         "stream": true
                     }, {
                         "name": "music/menu/mutation",

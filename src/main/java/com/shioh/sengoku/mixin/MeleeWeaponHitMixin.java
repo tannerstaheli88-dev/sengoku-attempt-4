@@ -213,20 +213,25 @@ public class MeleeWeaponHitMixin {
 
                             if (!noisyBefore && !mobHasDetected) {
                                 boolean allowedByCooldown = true;
+                                long cooldownTicks = 100L;
+                                if (held.getItem() instanceof TantoItem tantoItem) {
+                                    cooldownTicks = tantoItem.getStealthOneShotCooldownTicks();
+                                }
                                 try {
                                     if (playerAttacker != null) {
-                                        allowedByCooldown = StealthCritCooldownManager.getInstance().tryConsume(playerAttacker, (LivingEntity)self, 100L);
+                                        allowedByCooldown = StealthCritCooldownManager.getInstance().tryConsume(playerAttacker, (LivingEntity)self, cooldownTicks);
                                     }
                                 } catch (Throwable ignored) {}
 
                                 if (allowedByCooldown) {
                                     float newAmount = self.getHealth() + 1.0F;
+                                    // (cooldown already consumed above using material-scaled value)
                                     try {
                                         if (playerAttacker instanceof ServerPlayer) {
                                             ServerPlayer spAtk = (ServerPlayer) playerAttacker;
                                             ItemStack heldStack = livingAttacker.getMainHandItem();
                                             if (!heldStack.isEmpty()) {
-                                                spAtk.getCooldowns().addCooldown(heldStack.getItem(), 100);
+                                                spAtk.getCooldowns().addCooldown(heldStack.getItem(), (int) cooldownTicks);
                                             }
                                         }
                                     } catch (Throwable ignored) {}

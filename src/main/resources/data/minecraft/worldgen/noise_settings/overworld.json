@@ -247,6 +247,7 @@
                                                 "type": "minecraft:biome",
                                                 "biome_is": [
                                                     "minecraft:savanna",
+													"minecraft:eroded_badlands",
                                                     "minecraft:windswept_savanna",
                                                     "minecraft:windswept_forest",
                                                     "minecraft:windswept_hills",
@@ -271,16 +272,23 @@
                                                     "sengoku:ginkgo_forest",
                                                     "sengoku:spider_lily_field",
                                                     "sengoku:lily_field",
+													"sengoku:rose_field",
                                                     "sengoku:autumnal_bamboo_forest",
                                                     "sengoku:kerria_field",
                                                     "minecraft:dark_forest",
+													"sengoku:autumnal_dark_forest",
                                                     "sengoku:snowy_dark_forest",
                                                     "sengoku:snowy_forest",
                                                     "minecraft:meadow",
                                                     "minecraft:wooded_badlands",
                                                     "minecraft:bamboo_jungle",
                                                     "minecraft:ice_spikes",
-                                                    "minecraft:sunflower_plains"
+                                                    "minecraft:sunflower_plains",
+													"sengoku:serotinal_forest",
+													"sengoku:serotinal_plains",
+													"sengoku:serotinal_birch_forest",
+													"sengoku:serotinal_bamboo_forest"
+													
                                                 ]
                                             },
                                             "then_run": {
@@ -450,7 +458,9 @@
                                                 "biome_is": [
                                                     "minecraft:sparse_jungle",
                                                     "minecraft:plains",
-                                                    "minecraft:savanna"
+													"sengoku:serotinal_plains",
+                                                    "minecraft:savanna",
+													"minecraft:eroded_badlands"
                                                 ]
                                             },
                                             "then_run": {
@@ -782,6 +792,7 @@
                                                 "type": "minecraft:biome",
                                                 "biome_is": [
                                                     "minecraft:birch_forest",
+													"sengoku:serotinal_birch_forest",
                                                     "minecraft:old_growth_birch_forest"
                                                 ]
                                             },
@@ -1173,7 +1184,9 @@
                                         "if_true": {
                                             "type": "minecraft:biome",
                                             "biome_is": [
-                                                "minecraft:mangrove_swamp"
+                                                "minecraft:mangrove_swamp",
+												"minecraft:eroded_badlands"
+												
                                             ]
                                         },
                                         "then_run": {
@@ -1851,10 +1864,13 @@
                                                             "minecraft:savanna_plateau",
                                                             "sengoku:ginkgo_forest",
                                                             "minecraft:savanna",
+															"minecraft:eroded_badlands",
                                                             "minecraft:stony_shore",
                                                             "minecraft:dark_forest",
+															"sengoku:autumnal_dark_forest",
                                                             "minecraft:forest",
                                                             "minecraft:swamp",
+															"sengoku:serotinal_forest",
                                                             "minecraft:old_growth_spruce_taiga"
                                                         ]
                                                     },
@@ -1899,7 +1915,8 @@
                                                     "if_true": {
                                                         "type": "minecraft:biome",
                                                         "biome_is": [
-                                                            "minecraft:mangrove_swamp"
+                                                            "minecraft:mangrove_swamp",
+															"minecraft:eroded_badlands"
                                                         ]
                                                     },
                                                     "then_run": {
@@ -2797,7 +2814,8 @@
                                             "if_true": {
                                                 "type": "minecraft:biome",
                                                 "biome_is": [
-                                                    "minecraft:mangrove_swamp"
+                                                    "minecraft:mangrove_swamp",
+													"minecraft:eroded_badlands"
                                                 ]
                                             },
                                             "then_run": {

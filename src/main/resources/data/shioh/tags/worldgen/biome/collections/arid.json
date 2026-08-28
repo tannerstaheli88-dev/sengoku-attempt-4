@@ -1,5 +1,5 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
 	"minecraft:desert",
     "minecraft:savanna",
@@ -8,11 +8,7 @@
 	"minecraft:wooded_badlands",
 	"minecraft:eroded_badlands",
 	"minecraft:warm_ocean",
-	"minecraft:old_growth_spruce_taiga",
-	"minecraft:old_growth_pine_taiga",
-	"minecraft:old_growth_birch_forest",
 	"minecraft:taiga",
-	"minecraft:sparse_jungle",
 	"minecraft:mangrove_swamp",
 	"minecraft:windswept_gravelly_hills",
 	"sengoku:ginkgo_forest",

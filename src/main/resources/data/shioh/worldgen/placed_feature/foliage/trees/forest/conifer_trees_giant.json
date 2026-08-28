@@ -35,7 +35,7 @@
       "type": "lithostitched:condition",
       "condition": {
         "type": "lithostitched:grid",
-        "radius": 10,
+        "radius": 20,
         "distance_between_points": 6,
         "condition": {
           "type": "lithostitched:in_biome",

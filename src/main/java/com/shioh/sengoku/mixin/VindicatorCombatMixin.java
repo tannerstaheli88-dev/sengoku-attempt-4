@@ -2,6 +2,7 @@ package com.shioh.sengoku.mixin;
 
 import com.shioh.sengoku.entity.ShinobiLordEntity;
 import com.shioh.sengoku.entity.ai.WeaponBlockGoal;
+import com.shioh.sengoku.entity.ai.AdvancedMeleeAttackGoal;
 import com.shioh.sengoku.registry.ParticleRegistry;
 import com.shioh.sengoku.registry.SoundRegistry;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +25,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Vindicator.class)
 public abstract class VindicatorCombatMixin {
 
-    @Inject(method = "registerGoals", at = @At("TAIL"))
+@Inject(method = "registerGoals", at = @At("TAIL"))
     private void sengoku$injectWeaponBlockGoal(CallbackInfo ci) {
         try {
             Vindicator self = (Vindicator)(Object)this;
@@ -35,9 +36,11 @@ public abstract class VindicatorCombatMixin {
                 f.setAccessible(true);
                 GoalSelector selector = (GoalSelector) f.get(self);
                 selector.addGoal(1, new WeaponBlockGoal(self));
+                selector.addGoal(2, new AdvancedMeleeAttackGoal(self, 1.0D, false));
             } catch (Throwable ignored2) {}
         } catch (Throwable ignored) {}
     }
+
 
     @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
     private void sengoku$weaponBlockHurt(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {

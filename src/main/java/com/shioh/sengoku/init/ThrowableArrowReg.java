@@ -21,33 +21,36 @@ public final class ThrowableArrowReg {
     // Kunai variants
     // Basic kunai with no effects
     public static final Item KUNAI = new ThrowableTippedArrow(
-        new Item.Properties()
+        new Item.Properties().stacksTo(16)
     );
     
     public static final Item POISON_KUNAI = new ThrowableTippedArrow(
         new Item.Properties()
+            .stacksTo(16)
             .component(DataComponents.POTION_CONTENTS, new PotionContents(
                 java.util.Optional.empty(),
                 java.util.Optional.of(0x4E9331),
-                java.util.List.of(new MobEffectInstance(MobEffects.POISON, 220, 0))
+                java.util.List.of(new MobEffectInstance(MobEffects.POISON, 100, 0))
             ))
     );
     
     public static final Item WEAKNESS_KUNAI = new ThrowableTippedArrow(
         new Item.Properties()
+            .stacksTo(16)
             .component(DataComponents.POTION_CONTENTS, new PotionContents(
                 java.util.Optional.empty(),
                 java.util.Optional.of(0x484D48),
-                java.util.List.of(new MobEffectInstance(MobEffects.WEAKNESS, 1800, 0))
+                java.util.List.of(new MobEffectInstance(MobEffects.WEAKNESS, 220, 0))
             ))
     );
     
     public static final Item SLOWNESS_KUNAI = new ThrowableTippedArrow(
         new Item.Properties()
+            .stacksTo(16)
             .component(DataComponents.POTION_CONTENTS, new PotionContents(
                 java.util.Optional.empty(),
                 java.util.Optional.of(0x5A6C81),
-                java.util.List.of(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 1800, 0))
+                java.util.List.of(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 220, 0))
             ))
     );
     

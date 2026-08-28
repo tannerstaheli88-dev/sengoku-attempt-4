@@ -113,7 +113,8 @@ def getParchmentWithDecrementedMC(minecraftVersion) {
 	throw new GradleException("No valid Parchment version found for $minecraftVersion or earlier.")
 }
 
-def (fabric_loader_version, fabric_api_version) = getLatestFabric(releaseVersion)
+def fabric_loader_version = "0.19.2" // pinned — auto-latest was silently picking up loader versions with a newer bundled Sponge Mixin (0.17.4) that appears incompatible with MixinExtras 0.5.4 for large mixin sets
+def (_, fabric_api_version) = getLatestFabric(releaseVersion)
 def (decrementedVersion, pMinecraftVersion, mostRecentParchmentDate) = getParchmentWithDecrementedMC(releaseVersion)
 
 dependencies {
@@ -124,6 +125,7 @@ dependencies {
 	}
 	modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	
 
 	// Config Libraries
 	modImplementation "com.terraformersmc:modmenu:11.0.3"
@@ -131,9 +133,19 @@ dependencies {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
 
+	// MixinExtras
+	include(implementation("io.github.llamalad7:mixinextras-fabric:0.5.4"))
+	clientImplementation "io.github.llamalad7:mixinextras-fabric:0.5.4"
+
 	// Compat: Better Beds / EBE
 	//modRuntimeOnly "maven.modrinth:better-beds:${project.betterbeds_version}"
 	//modRuntimeOnly "maven.modrinth:ebe:${project.ebe_version}"
+
+	// EMF (Entity Model Features) + its hard dependency ETF (Entity Texture Features)
+	// Client-only rendering mods — modImplementation so the API classes and jars
+	// are present at both compile time and in the dev-run/game environment.
+	modImplementation "maven.modrinth:4I1XuqiY:9t01xL7K" // EMF 2.4.1, MC 1.21-1.21.1 Fabric/Quilt
+	modImplementation "maven.modrinth:BVzZfTc1:jPQAUD19" // ETF 6.2.1, MC 1.21.1 Fabric/Quilt
 }
 
 processResources {

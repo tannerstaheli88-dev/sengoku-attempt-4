@@ -3,9 +3,7 @@ package com.shioh.sengoku.client.animation;
 /**
  * Small data-holder exposing the main animation timing constants from
  * the Blockbench export. This file is a lightweight bridge so model
- * code can refer to the exported animation's durations. If you want
- * the full Blockbench runtime applied exactly, I can integrate the
- * runtime next.
+ * code can refer to the exported animation's durations. 
  */
 public final class MacaqueAnimations {
     private MacaqueAnimations() {}

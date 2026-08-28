@@ -39,9 +39,9 @@ public class PostureHandler {
     private static final float SWORD_POSTURE_DAMAGE_MULTIPLIER = 0.85f;
     private static final float TANTO_POSTURE_DAMAGE_MULTIPLIER = 0.70f;
     private static final float YARI_POSTURE_DAMAGE_MULTIPLIER = 0.80f;
-    private static final float TETSUBO_POSTURE_DAMAGE_MULTIPLIER = 1.1f;
-    private static final float KANABO_POSTURE_DAMAGE_MULTIPLIER = 1.4f;
-    private static final float ODACHI_POSTURE_DAMAGE_MULTIPLIER = 1.4f;
+    private static final float TETSUBO_POSTURE_DAMAGE_MULTIPLIER = 0.95f;
+    private static final float KANABO_POSTURE_DAMAGE_MULTIPLIER = 1.1f;
+    private static final float ODACHI_POSTURE_DAMAGE_MULTIPLIER = 1.1f;
     private static final ResourceLocation BROKEN_GUARD_SPEED_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("sengoku", "broken_guard_speed");
     private static final double BROKEN_GUARD_SPEED_REDUCTION = -0.20D;
 
@@ -233,15 +233,6 @@ if (isParry) {
         }
         if (weapon.getItem() instanceof com.shioh.sengoku.item.YariItem) {
             return YARI_POSTURE_DAMAGE_MULTIPLIER;
-        }
-
-        // Vanilla mace and axes should also do bonus posture damage
-        if (weapon.getItem() instanceof net.minecraft.world.item.MaceItem) {
-            return KANABO_POSTURE_DAMAGE_MULTIPLIER;
-        }
-
-        if (weapon.getItem() instanceof net.minecraft.world.item.AxeItem) {
-            return TETSUBO_POSTURE_DAMAGE_MULTIPLIER;
         }
 
         if (weapon.getItem() instanceof net.minecraft.world.item.SwordItem

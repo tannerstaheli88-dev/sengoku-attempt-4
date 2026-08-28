@@ -10,6 +10,7 @@
     "sengoku:hotsprings",
 	"sengoku:kerria_field",
 	"sengoku:rose_field",
+	"#shioh:collections/serotinal",
     {
       "id": "sengoku:kerria_field",
       "required": false

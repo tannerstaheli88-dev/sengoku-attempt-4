@@ -29,7 +29,6 @@ import com.shioh.sengoku.init.ShinobiArmorMaterialReg;
 import com.shioh.sengoku.init.IronSandReg;
 import com.shioh.sengoku.init.TamahaganeItemReg;
 import com.shioh.sengoku.init.ZenGardenReg;
-// import com.shioh.sengoku.init.KunaiItemReg;
 import com.shioh.sengoku.registry.ModMenuTypes;
 import com.shioh.sengoku.registry.ModEntities;
 import com.shioh.sengoku.worldgen.StructureExclusionZoneExample;

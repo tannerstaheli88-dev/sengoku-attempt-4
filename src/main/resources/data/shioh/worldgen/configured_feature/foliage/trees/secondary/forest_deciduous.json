@@ -55,9 +55,9 @@
               },
               "foliage_placer": {
                 "type": "minecraft:dark_oak_foliage_placer",
-                "radius": 1,
+                "radius": 0,
                 "offset": 0,
-                "height": 4,
+                "height": 2,
                 "wide_bottom_layer_hole_chance": 0,
                 "corner_hole_chance": 3,
                 "hanging_leaves_chance": 0

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
 	"sengoku:autumnal_bamboo_forest",
+	"sengoku:serotinal_bamboo_forest",
 	"minecraft:old_growth_spruce_taiga",
 	"minecraft:old_growth_birch_forest",
 	"minecraft:dark_forest",
@@ -10,6 +11,7 @@
 	"minecraft:jungle",
 	"minecraft:badlands",
 	"minecraft:wooded_badlands",
+	"sengoku:autumnal_dark_forest",
 	"minecraft:old_growth_pine_taiga",
 	"minecraft:warm_ocean"
   ]

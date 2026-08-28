@@ -4,6 +4,7 @@ import com.shioh.sengoku.entity.RedCrownedCraneEntity;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.horse.Horse;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,9 +36,11 @@ public class CraneCautiousTemptGoal extends Goal {
     private static final double SLOW_APPROACH_THRESHOLD = 0.08D;
     private static final double RUN_SPEED_THRESHOLD = 0.09D; // horizontal speed to consider "running" (includes mounts)
     private static final double HORSE_MOVE_THRESHOLD = 0.02D; // minimal horizontal speed to treat a ridden horse as "moving"
+    // Track last-tick positions so we can measure real displacement instead of trusting
+    // instantaneous getDeltaMovement(), which can under-report for ridden entities.
+    private Vec3 lastVehiclePos = null;
 
-    public CraneCautiousTemptGoal(RedCrownedCraneEntity crane, double fleeSpeed, double approachSpeed) {
-        this.crane = crane;
+    public CraneCautiousTemptGoal(RedCrownedCraneEntity crane, double fleeSpeed, double approachSpeed) {        this.crane = crane;
         this.fleeSpeed = fleeSpeed;
         this.approachSpeed = approachSpeed;
         this.fleeDistance = 7.0D;   // mirror parrot's skittish distance
@@ -52,6 +55,9 @@ public class CraneCautiousTemptGoal extends Goal {
     public CraneCautiousTemptGoal(RedCrownedCraneEntity crane, double approachSpeed) {
         this(crane, 1.4D, approachSpeed);
     }
+
+    @Override
+    public boolean requiresUpdateEveryTick() { return true; }
 
     @Override
     public boolean canUse() {
@@ -92,10 +98,15 @@ public class CraneCautiousTemptGoal extends Goal {
 
         // Scan nearby entities (within 3 blocks) for any fast-moving entity
         // and flee from it — mirrors armadillo behavior for high-velocity entities.
-        List<Entity> nearby = this.crane.level().getEntities(this.crane, this.crane.getBoundingBox().inflate(3.0D), e -> e != this.crane && e.isAlive());
+        List<Entity> nearby = this.crane.level().getEntities(this.crane, this.crane.getBoundingBox().inflate(this.temptDistance), e -> e != this.crane && e.isAlive());
         for (Entity ent : nearby) {
+            boolean isHorseLike = ent instanceof AbstractHorse
+                    || ent.getVehicle() instanceof AbstractHorse
+                    || (ent instanceof Player p && p.getVehicle() instanceof AbstractHorse);
             double hs = getEntityHorizontalSpeed(ent);
-            if (hs > RUN_SPEED_THRESHOLD) {
+            double threshold = isHorseLike ? HORSE_MOVE_THRESHOLD : RUN_SPEED_THRESHOLD;
+            double fleeCheckDistance = isHorseLike ? this.temptDistance : this.fleeDistance;
+            if (hs > threshold && this.crane.distanceToSqr(ent) <= fleeCheckDistance * fleeCheckDistance) {
                 try { this.crane.fleeAwayFrom(ent); } catch (Throwable ignored) { try { this.crane.getNavigation().stop(); } catch (Throwable ignored2) {} }
                 return;
             }
@@ -114,15 +125,26 @@ public class CraneCautiousTemptGoal extends Goal {
         // Treat ridden horses specially: if the vehicle is a Horse and is moving above the threshold,
         // always consider it a running approach so the crane flees.
         Entity vehicle = this.targetPlayer.getVehicle();
-        boolean horseMoving = false;
-        if (vehicle instanceof Horse) {
-            double vx = vehicle.getDeltaMovement().x;
-            double vz = vehicle.getDeltaMovement().z;
-            double vhs = Math.sqrt(vx * vx + vz * vz);
-            horseMoving = vhs > HORSE_MOVE_THRESHOLD;
+        boolean playerIsSprinting;
+        if (vehicle instanceof AbstractHorse) {
+            // Mounted on a horse-family entity: ignore isSprinting() entirely — it does not
+            // reliably reflect actual gallop speed. Measure real displacement across ticks
+            // instead of trusting instantaneous getDeltaMovement(), which can under-report
+            // for ridden entities on certain ticks.
+            Vec3 currentPos = vehicle.position();
+            double measuredSpeed;
+            if (this.lastVehiclePos != null) {
+                measuredSpeed = currentPos.subtract(this.lastVehiclePos).horizontalDistance();
+            } else {
+                Vec3 vel = vehicle.getDeltaMovement();
+                measuredSpeed = Math.sqrt(vel.x * vel.x + vel.z * vel.z);
+            }
+            this.lastVehiclePos = currentPos;
+            playerIsSprinting = measuredSpeed > HORSE_MOVE_THRESHOLD;
+        } else {
+            this.lastVehiclePos = null;
+            playerIsSprinting = this.targetPlayer.isSprinting() || playerSpeed > RUN_SPEED_THRESHOLD;
         }
-        boolean playerIsSprinting = this.targetPlayer.isSprinting() || playerSpeed > RUN_SPEED_THRESHOLD || horseMoving;
-
         // If player is very close and sprinting, trigger short flee flight
         if (distance < this.fleeDistance && playerIsSprinting) {
             try { this.crane.fleeAwayFrom(this.targetPlayer); } catch (Throwable ignored) { try { this.crane.getNavigation().stop(); } catch (Throwable ignored2) {} }

@@ -128,6 +128,34 @@ public class ModMenuIntegrationAlt implements ModMenuApi {
             .build());
 
         miscCategory.addEntry(entryBuilder.startBooleanToggle(
+                Component.literal("Realistic guns mode (evil mode)"),
+                config.realisticGunsMode)
+            .setDefaultValue(false)
+            .setTooltip(Component.literal("A gun will never be as beautiful as a sword, but with a gun, you can take any sword you want. Default: disabled"))
+            .setSaveConsumer(value -> config.realisticGunsMode = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startDoubleField(
+                Component.literal("Spectral bullet speed multiplier (balanced)"),
+                config.spectralBulletMultiplier)
+            .setDefaultValue(1.5)
+            .setMin(1.0)
+            .setMax(8.0)
+            .setTooltip(Component.literal("Velocity multiplier for bullets when Realistic Guns Mode is off. Vanilla crossbow speed is 1.0. Default: 1.5"))
+            .setSaveConsumer(value -> config.spectralBulletMultiplier = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startDoubleField(
+                Component.literal("Bullet damage multiplier"),
+                config.spectralBulletDamageMultiplier)
+            .setDefaultValue(0.7)
+            .setMin(0.1)
+            .setMax(2.0)
+            .setTooltip(Component.literal("Scales musket ball hit damage independently of speed. Lower this if bullets are one-shotting things. Default: 0.7"))
+            .setSaveConsumer(value -> config.spectralBulletDamageMultiplier = value)
+            .build());
+
+        miscCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Yokai avoid Shide blocks"),
                 config.monstersAvoidShideEnabled)
             .setDefaultValue(true)
@@ -171,7 +199,23 @@ public class ModMenuIntegrationAlt implements ModMenuApi {
         // Visuals / Client options
         ConfigCategory visualsCategory = builder.getOrCreateCategory(
             Component.literal("Visuals"));
+visualsCategory.addEntry(entryBuilder.startBooleanToggle(
+                Component.literal("Enable ambient butterflies"),
+                config.butterflyParticlesEnabled)
+            .setDefaultValue(true)
+            .setTooltip(Component.literal("Enable or disable ambient butterfly particles entirely. Default: enabled"))
+            .setSaveConsumer(value -> config.butterflyParticlesEnabled = value)
+            .build());
 
+        visualsCategory.addEntry(entryBuilder.startDoubleField(
+                Component.literal("Butterfly spawn rate multiplier"),
+                config.butterflySpawnRateMultiplier)
+            .setDefaultValue(1.0)
+            .setMin(0.1)
+            .setMax(5.0)
+            .setTooltip(Component.literal("Scales how often butterflies spawn. 1.0 = default, 2.0 = twice as common, 0.5 = half as common."))
+            .setSaveConsumer(value -> config.butterflySpawnRateMultiplier = value)
+            .build());
         visualsCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Concealment vignette (hide in grass)"),
                 config.concealmentVignetteEnabled)
@@ -191,8 +235,8 @@ public class ModMenuIntegrationAlt implements ModMenuApi {
         visualsCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Mist weather volumetric fog particles"),
                 config.mistFogParticlesEnabled)
-            .setDefaultValue(false)
-            .setTooltip(Component.literal("Enable or disable larger fog particles during the mist weather event only. Very experiental, may cause performance issues on lower-end machines. Default: disabled."))
+            .setDefaultValue(true)
+            .setTooltip(Component.literal("Enable or disable larger fog particles during the mist weather event only. Very experiental, may cause performance issues on lower-end machines."))
             .setSaveConsumer(value -> config.mistFogParticlesEnabled = value)
             .build());
 
@@ -204,6 +248,23 @@ public class ModMenuIntegrationAlt implements ModMenuApi {
             .setSaveConsumer(value -> config.mistFogMaxRange = value)
             .build());
 
+        visualsCategory.addEntry(entryBuilder.startIntSlider(
+                Component.literal("Mist weather fog density"),
+                (int) Math.round(config.mistFogDensityMultiplier * 100), 10, 300)
+            .setDefaultValue(100)
+            .setTextGetter(value -> Component.literal(value + "%"))
+            .setTooltip(Component.literal("Scales how many volumetric mist particles (not the ground fog) spawn and stay active at once. 100% = default. Lower for better performance, higher for denser mist."))
+            .setSaveConsumer(value -> config.mistFogDensityMultiplier = value / 100.0)
+            .build());
+        visualsCategory.addEntry(entryBuilder.startBooleanToggle(
+        Component.literal("Distant Horizons mist compatibility mode"),
+        config.mistDistantHorizonsMode)
+    .setDefaultValue(false)
+    .setTooltip(Component.literal(
+        "Uses renderer-based mist fog instead of sky fog so they can cover Distant Horizons LOD's. Will probably not work with shaders :( Default: disabled."
+    ))
+    .setSaveConsumer(value -> config.mistDistantHorizonsMode = value)
+    .build());
         visualsCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Enable warm water (onsen) features"),
                 config.warmWaterEnabled)

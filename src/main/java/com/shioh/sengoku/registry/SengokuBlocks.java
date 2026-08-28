@@ -62,6 +62,7 @@ public class SengokuBlocks {
     public static Block AUTUMNAL_MANGROVE_LEAVES;
     public static Block BLOODGOOD_LEAVES;
     public static Block WEEPING_WILLOW_LEAVES;
+    public static Block WEEPING_BLOSSOM_LEAVES;
     public static Block GINKGO_LEAVES;
     public static Block MAPLE_LEAVES;
     // Vines
@@ -275,6 +276,8 @@ public class SengokuBlocks {
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.CRIMSON_NYLIUM)));
         WEEPING_WILLOW_LEAVES = register("weeping_willow_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.WARPED_WART_BLOCK)));
+        WEEPING_BLOSSOM_LEAVES = register("weeping_blossom_leaves",
+        new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.WARPED_WART_BLOCK)));
         AUTUMNAL_OAK_LEAVES = register("autumnal_oak_leaves",
     new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_ORANGE)));
 AUTUMNAL_BLACK_PINE_LEAVES = register("autumnal_black_pine_leaves",

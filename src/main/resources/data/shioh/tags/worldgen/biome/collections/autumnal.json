@@ -9,13 +9,12 @@
 	"minecraft:warm_ocean",
 	"minecraft:old_growth_spruce_taiga",
 	"minecraft:old_growth_birch_forest",
-	"minecraft:sparse_jungle",
 	"minecraft:mangrove_swamp",
 	"sengoku:ginkgo_forest",
 	"sengoku:rose_field",
 	"sengoku:hotsprings_autumnal",
+	"sengoku:autumnal_dark_forest",
 	"sengoku:autumnal_bamboo_forest",
-	"sengoku:autumnal_river",
-	"sengoku:autumnal_beach"
+	"minecraft:eroded_badlands"
   ]
 }

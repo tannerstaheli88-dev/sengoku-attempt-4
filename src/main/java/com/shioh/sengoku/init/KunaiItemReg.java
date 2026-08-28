@@ -20,33 +20,33 @@ public final class KunaiItemReg {
     private KunaiItemReg() {}
     
     // Base kunai item
-    public static final Item KUNAI = new KunaiItem(5.0, new Item.Properties().durability(64));
+    public static final Item KUNAI = new KunaiItem(5.0, new Item.Properties().durability(16));
     
     // Tipped kunai variants - with default potion components
     public static final Item POISON_KUNAI = new KunaiItem(5.0, new Item.Properties()
-        .durability(64)
+        .durability(16)
         .component(DataComponents.POTION_CONTENTS, new PotionContents(
             java.util.Optional.empty(),
             java.util.Optional.of(0x4E9331), // Green color
-            java.util.List.of(new MobEffectInstance(MobEffects.POISON, 200, 0)) // 10 seconds
+            java.util.List.of(new MobEffectInstance(MobEffects.POISON, 20, 0)) // 10 seconds
         ))
     );
     
     public static final Item WEAKNESS_KUNAI = new KunaiItem(5.0, new Item.Properties()
-        .durability(64)
+        .durability(16)
         .component(DataComponents.POTION_CONTENTS, new PotionContents(
             java.util.Optional.empty(),
             java.util.Optional.of(0x484D48), // Gray color
-            java.util.List.of(new MobEffectInstance(MobEffects.WEAKNESS, 300, 0)) // 15 seconds
+            java.util.List.of(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0)) // 15 seconds
         ))
     );
     
     public static final Item SLOWNESS_KUNAI = new KunaiItem(5.0, new Item.Properties()
-        .durability(64)
+        .durability(16)
         .component(DataComponents.POTION_CONTENTS, new PotionContents(
             java.util.Optional.empty(),
             java.util.Optional.of(0x5A6C81), // Blue-gray color
-            java.util.List.of(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 400, 0)) // 20 seconds
+            java.util.List.of(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0)) // 20 seconds
         ))
     );
     

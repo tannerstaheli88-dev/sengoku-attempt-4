@@ -16,6 +16,12 @@ public class KenseiTantoItem extends TantoItem {
         super(tier, attackDamage, attackSpeed, reach, properties);
     }
 
+    @Override
+    public long getStealthOneShotCooldownTicks() {
+        // Legendary tanto - faster stealth one-shot recovery than any standard tier
+        return 60L; // 3s
+    }
+
     public static Item createDiamond() {
         return new KenseiTantoItem(
             Tiers.DIAMOND,

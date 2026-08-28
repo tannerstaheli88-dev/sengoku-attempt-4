@@ -88,13 +88,13 @@
     ],
     [
 	  
-	  "shioh:foliage/bushes/bushes_forest",
+	    "shioh:foliage/bushes/bushes_forest",
       "minecraft:glow_lichen",
-	  "shioh:foliage/trees/autumn/trees_hotsprings",
-      "shioh:foliage/trees/autumn/trees_maple_cold",
-      "shioh:foliage/trees/autumn/trees_maple",
+      "shioh:foliage/trees/transition/hotsprings/trees_sakura",
+      "shioh:foliage/trees/transition/hotsprings/trees_flower_forest",
+	    "shioh:foliage/trees/hotspring/trees_hotsprings",
       "shioh:foliage/trees/taiga/trees_tall",
-      "shioh:foliage/trees/autumn/acacia_bonsai_fall",
+      "shioh:foliage/trees/autumn/curved_cedar",
       "minecraft:patch_grass_plain",
       "shioh:foliage/grass/flower_blue",
       "minecraft:brown_mushroom_normal",

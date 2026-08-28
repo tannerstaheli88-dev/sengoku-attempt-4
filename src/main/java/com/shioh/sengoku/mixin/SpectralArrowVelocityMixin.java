@@ -1,29 +1,63 @@
 package com.shioh.sengoku.mixin;
 
 import net.minecraft.world.entity.projectile.SpectralArrow;
+import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Makes spectral arrows fly much faster and farther like bullets
  */
 @Mixin(SpectralArrow.class)
 public class SpectralArrowVelocityMixin {
-    
+
     private static final double DEFLECTION_THRESHOLD = 4.0; // If velocity drops below this, arrow was deflected
+    // Realistic mode uses a near-real-life bullet multiplier; balanced mode is config-driven
+    // and tuned for gameplay (avoids one-shotting everything).
+    private static final double REALISTIC_GUNS_MULTIPLIER = 8.0D;
     private boolean wasDeflected = false;
-    
+    private boolean hasBoosted = false; // tickCount starts at 1 on first real tick, not 0 — use our own flag instead    
     @Inject(method = "tick", at = @At("HEAD"))
     private void increaseBulletSpeed(CallbackInfo ci) {
         SpectralArrow arrow = (SpectralArrow)(Object)this;
         AbstractArrowAccessor accessor = (AbstractArrowAccessor)arrow;
-        
-        // On the first tick, multiply the velocity to make it go much faster
-        if (arrow.tickCount == 0) {
-            // Multiply velocity by 8x to make it fly like a bullet
-            arrow.setDeltaMovement(arrow.getDeltaMovement().scale(8.0));
+
+        // On the first tick, multiply the velocity to make it go much faster.
+        // Note: tickCount is already 1 (not 0) by the time this HEAD injection runs,
+        // so we track our own "have we boosted yet" flag instead of relying on tickCount.
+        if (!hasBoosted) {
+            hasBoosted = true;
+
+            com.shioh.sengoku.config.SengokuConfig config = com.shioh.sengoku.config.SengokuConfig.getInstance();
+            double multiplier = config.realisticGunsMode
+                    ? REALISTIC_GUNS_MULTIPLIER
+                    : config.spectralBulletMultiplier;
+
+            // Pillagers fired via vanilla's crossbow aim math, which adds upward pitch
+            // to compensate for gravity drop — but our bullets have no gravity, so that
+            // compensation overshoots. If this is a Pillager's shot, recompute a level,
+            // direct-aim trajectory instead of scaling vanilla's arced velocity.
+            net.minecraft.world.entity.Entity owner = arrow.getOwner();
+            net.minecraft.world.entity.LivingEntity ownerTarget = null;
+            if (owner instanceof net.minecraft.world.entity.monster.Pillager pillagerOwner) {
+                ownerTarget = pillagerOwner.getTarget();
+            }
+
+            if (ownerTarget != null) {
+                double dx = ownerTarget.getX() - arrow.getX();
+                double dy = (ownerTarget.getY() + ownerTarget.getBbHeight() * 0.5) - arrow.getY();
+                double dz = ownerTarget.getZ() - arrow.getZ();
+                double dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (dist > 1.0E-4) {
+                    double speed = arrow.getDeltaMovement().length() * multiplier;
+                    arrow.setDeltaMovement(new Vec3(dx / dist * speed, dy / dist * speed, dz / dist * speed));
+                }
+            } else {
+                arrow.setDeltaMovement(arrow.getDeltaMovement().scale(multiplier));
+            }
             
             // Remove gravity for bullet-like trajectory
             arrow.setNoGravity(true);

@@ -55,6 +55,11 @@
     "sengoku:hotsprings_snowy",
 	"sengoku:hotsprings_autumnal",
 	"sengoku:suisho_caves",
-	"sengoku:caverns"
+	"sengoku:caverns",
+	"sengoku:serotinal_forest",
+	"sengoku:serotinal_plains",
+	"sengoku:serotinal_birch_forest",
+	"sengoku:serotinal_bamboo_forest",
+	"sengoku:autumnal_dark_forest"
   ]
 }

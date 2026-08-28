@@ -197,7 +197,8 @@ public class CreativeModeTabHandler {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
             entries.addAfter(Items.OAK_LEAVES, SengokuBlocks.BLOODGOOD_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.BLOODGOOD_LEAVES.asItem(), SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem());
-            entries.addAfter(SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem(), SengokuBlocks.GINKGO_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem(), SengokuBlocks.WEEPING_BLOSSOM_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.WEEPING_BLOSSOM_LEAVES.asItem(), SengokuBlocks.GINKGO_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.MAPLE_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_OAK_LEAVES.asItem());

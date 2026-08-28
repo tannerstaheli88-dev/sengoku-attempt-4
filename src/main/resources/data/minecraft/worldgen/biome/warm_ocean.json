@@ -8,7 +8,7 @@
   },
   "downfall": 0.9,
   "effects": {
-    "fog_color": 12638463,
+    "fog_color": 14017791,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -17,13 +17,21 @@
     },
     "foliage_color": 12355897,
     "grass_color": 12034369,
-    "sky_color": 7898252,
+    "sky_color": 7912446,
     "water_color": 1864032,
     "water_fog_color": 1864032
   },
   "features": [
     [
-      "shioh:misc/deepslateboulders"
+      "shioh:terrain/highland_stone_cliffs_surface",
+      "shioh:misc/deepslateboulders",
+      "shioh:terrain/highland_stone_cliffs",
+      "shioh:terrain/stone_cliffs_sheer",
+      "shioh:terrain/crust_grass",
+      "shioh:terrain/onsen_calcite",
+      "shioh:terrain/onsen_deepslate",
+      "shioh:terrain/onsen_pools",
+      "shioh:terrain/scree"
     ],
     [
       "minecraft:lake_lava_underground",
@@ -89,7 +97,6 @@
       "shioh:misc/lichen",
       "shioh:misc/lichen_log",
       "minecraft:glow_lichen",
-      "minecraft:patch_grass_taiga",
       "minecraft:patch_dead_bush_badlands",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",

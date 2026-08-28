@@ -145,6 +145,7 @@ execute at @e[tag=horseman] run effect give @e[type=minecraft:skeleton_horse,dis
 # effect give @e[type=minecraft:llama] minecraft:speed 4 5 true
 
 # effect give @e[type=minecraft:skeleton_horse] minecraft:speed 3 4 true
+effect give @e[type=sengoku:warlord] minecraft:resistance infinite 2 true
 # execute as @e[type=skeleton_horse] run effect give @s minecraft:fire_resistance 2 1 true
 effect give @e[type=minecraft:camel] minecraft:speed 4 5 true
 

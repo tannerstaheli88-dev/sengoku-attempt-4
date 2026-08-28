@@ -21,7 +21,7 @@
     "foliage_provider": {
       "type": "minecraft:simple_state_provider",
       "state": {
-        "Name": "sengoku:weeping_willow_leaves",
+        "Name": "sengoku:weeping_blossom_leaves",
         "Properties": {
           "distance": "7",
           "persistent": "false",

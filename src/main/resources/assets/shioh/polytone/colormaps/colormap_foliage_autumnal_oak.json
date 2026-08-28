@@ -83,6 +83,11 @@
 		"sengoku:autumnal_beach": 17,
 		"sengoku:suisho_caves": 50,
 		"sengoku:caverns": 51,
+		"sengoku:serotinal_forest": 80,
+		"sengoku:serotinal_birch_forest": 80,
+		"sengoku:serotinal_plains": 80,
+		"sengoku:serotinal_bamboo_forest": 80,
+		"sengoku:autumnal_dark_forest": 26,
 		"texture_size": 256
 	}
 }

@@ -5,6 +5,7 @@
     "#shioh:collections/botanic_fields",
     "minecraft:savanna",
     "minecraft:plains",
+	"sengoku:serotinal_plains",
     "minecraft:meadow"
   ]
 }

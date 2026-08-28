@@ -12,6 +12,8 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.HumanoidArm;
+import com.shioh.sengoku.client.model.SengokuTwoHandBlockPose;
+import com.shioh.sengoku.client.model.SengokuWindupPose;
 
 /**
  * Simplified Sarugami model (monkey-like yokai) with tail and ears derived from JEM.
@@ -80,6 +82,18 @@ public class SarugamiModel extends EntityModel<SarugamiEntity> implements ArmedM
         this.rightArm.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount;
         this.leftLeg.xRot = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
         this.rightLeg.xRot = Mth.cos(limbSwing * 0.6662F + (float)Math.PI) * 1.4F * limbSwingAmount;
+
+        // Armed weapon-block raised-guard pose. Sarugami has no AbstractIllager arm-pose
+        // pipeline like Umi Nyobo, so this is applied directly here instead, using the
+        // same shared pose helpers as the Ronin/Warlord/Goryo models.
+        if (entity.sengoku$isBlockingPose()) {
+            SengokuTwoHandBlockPose.apply(this.rightArm, this.leftArm, entity.getMainArm());
+        } else if (entity.sengoku$isWindupPose()) {
+            SengokuWindupPose.apply(this.rightArm, this.leftArm, entity.getMainArm());
+        } else if (entity.isAggressive()) {
+            this.rightArm.xRot = -1.0F + this.rightArm.xRot * 0.5F;
+            this.leftArm.xRot = -0.8F + this.leftArm.xRot * 0.5F;
+        }
 
         // Tail gentle sway, faster if aggressive
         float tailBase = 0.6F;

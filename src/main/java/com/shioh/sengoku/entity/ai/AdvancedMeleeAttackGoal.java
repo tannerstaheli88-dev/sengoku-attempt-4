@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import com.shioh.sengoku.util.EntityVisibility;
+import com.shioh.sengoku.entity.EliteMob;
 import com.shioh.sengoku.entity.GoryoEntity;
 import com.shioh.sengoku.entity.KobayakawaSamuraiEntity;
 import com.shioh.sengoku.entity.RoninEntity;
@@ -53,7 +54,7 @@ public class AdvancedMeleeAttackGoal extends Goal {
     // Keep at least a 1-tick lead so the sweep telegraph can precede the hit consistently.
     private static final int WINDUP_MIN = 1;
     private static final int WINDUP_MAX = 14;
-    private static final int SWEEP_LEAD_TICKS = 3;
+    private static final int SWEEP_LEAD_TICKS = 6;
     // Randomized attack behavior
     private boolean feint = false;
     private static final float QUICK_ATTACK_CHANCE = 0.12F; // small chance for fast strike
@@ -85,47 +86,55 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private static final int ATTACK_VOICE_COOLDOWN_MIN = 20;
     private static final int ATTACK_VOICE_COOLDOWN_MAX = 100;
     // Ronin baseline (low tier) — kept exactly as originally tuned
-    private static final int SAMURAI_COOLDOWN_MIN = 5;
-    private static final int SAMURAI_COOLDOWN_MAX = 10;
+    private static final int SAMURAI_COOLDOWN_MIN = 4;
+    private static final int SAMURAI_COOLDOWN_MAX = 8;
     // Elevated samurai (Goryo, Takeda, Satomi, Kobayakawa) — more aggressive than Ronin
     private static final int CLAN_SAMURAI_COOLDOWN_MIN = 3;
     private static final int CLAN_SAMURAI_COOLDOWN_MAX = 6;
     private static final int SHINOBI_LORD_COOLDOWN_MIN = 5;
     private static final int SHINOBI_LORD_COOLDOWN_MAX = 10;
-    private static final int WARLORD_PHASE_TWO_COOLDOWN_MIN = 2;
-    private static final int WARLORD_PHASE_TWO_COOLDOWN_MAX = 5;
-    private static final int SAMURAI_QUICK_WINDUP_MIN = 2;
-    private static final int SAMURAI_QUICK_WINDUP_MAX = 4;
-    private static final int CLAN_SAMURAI_QUICK_WINDUP_MIN = 1;
-    private static final int CLAN_SAMURAI_QUICK_WINDUP_MAX = 3;
-    private static final int SHINOBI_LORD_QUICK_WINDUP_MIN = 1;
+    private static final int WARLORD_COOLDOWN_MIN = 2;
+    private static final int WARLORD_COOLDOWN_MAX = 4;
+    private static final int WARLORD_PHASE_TWO_COOLDOWN_MIN = 1;
+    private static final int WARLORD_PHASE_TWO_COOLDOWN_MAX = 3;
+    private static final int SAMURAI_QUICK_WINDUP_MIN = 4;
+    private static final int SAMURAI_QUICK_WINDUP_MAX = 7;
+    private static final int CLAN_SAMURAI_QUICK_WINDUP_MIN = 2;
+    private static final int CLAN_SAMURAI_QUICK_WINDUP_MAX = 4;
+    private static final int SHINOBI_LORD_QUICK_WINDUP_MIN = 2;
     private static final int SHINOBI_LORD_QUICK_WINDUP_MAX = 3;
+    private static final int WARLORD_QUICK_WINDUP_MIN = 2;
+    private static final int WARLORD_QUICK_WINDUP_MAX = 3;
     private static final int WARLORD_PHASE_TWO_QUICK_WINDUP_MIN = 1;
-    private static final int WARLORD_PHASE_TWO_QUICK_WINDUP_MAX = 3;
-    private static final int SAMURAI_WINDUP_MIN = 2;
-    private static final int SAMURAI_WINDUP_MAX = 9;
-    private static final int CLAN_SAMURAI_WINDUP_MIN = 1;
+    private static final int WARLORD_PHASE_TWO_QUICK_WINDUP_MAX = 2;
+    private static final int SAMURAI_WINDUP_MIN = 4;
+    private static final int SAMURAI_WINDUP_MAX = 6;
+    private static final int CLAN_SAMURAI_WINDUP_MIN = 3;
     private static final int CLAN_SAMURAI_WINDUP_MAX = 6;
-    private static final int SHINOBI_LORD_WINDUP_MIN = 1;
+    private static final int SHINOBI_LORD_WINDUP_MIN = 3;
     private static final int SHINOBI_LORD_WINDUP_MAX = 7;
-    private static final int WARLORD_PHASE_TWO_WINDUP_MIN = 2;
-    private static final int WARLORD_PHASE_TWO_WINDUP_MAX = 6;
+    private static final int WARLORD_WINDUP_MIN = 3;
+    private static final int WARLORD_WINDUP_MAX = 5;
+    private static final int WARLORD_PHASE_TWO_WINDUP_MIN = 3;
+    private static final int WARLORD_PHASE_TWO_WINDUP_MAX = 4;
     private static final int SAMURAI_CHAIN_WINDUP_MIN = 10;
     private static final int SAMURAI_CHAIN_WINDUP_MAX = 16;
     private static final int CLAN_SAMURAI_CHAIN_WINDUP_MIN = 7;
     private static final int CLAN_SAMURAI_CHAIN_WINDUP_MAX = 11;
     private static final int SHINOBI_LORD_CHAIN_WINDUP_MIN = 8;
     private static final int SHINOBI_LORD_CHAIN_WINDUP_MAX = 12;
-    private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MIN = 5;
-    private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MAX = 10;
+    private static final int WARLORD_CHAIN_WINDUP_MIN = 6;
+    private static final int WARLORD_CHAIN_WINDUP_MAX = 9;
+    private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MIN = 4;
+    private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MAX = 7;
     private static final int SAMURAI_CHAIN_FOLLOWUPS_MIN = 1;
     private static final int SAMURAI_CHAIN_FOLLOWUPS_MAX = 2;
     private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MIN = 2;
     private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MAX = 3;
     private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MIN = 2;
     private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MAX = 2;
-    private static final int WARLORD_CHAIN_FOLLOWUPS_MIN = 2;
-    private static final int WARLORD_CHAIN_FOLLOWUPS_MAX = 3;
+    private static final int WARLORD_CHAIN_FOLLOWUPS_MIN = 3;
+    private static final int WARLORD_CHAIN_FOLLOWUPS_MAX = 5;
     private static final double WARLORD_FINISHER_KNOCKBACK_STRENGTH = 1.2D;
     private static final double WARLORD_FINISHER_VERTICAL_BOOST = 0.18D;
     private static final int SMOKE_BOMB_COOLDOWN_MIN = 90;
@@ -140,6 +149,10 @@ public class AdvancedMeleeAttackGoal extends Goal {
     // Coordination
     private static final double ALLY_SCAN_RADIUS = 5.0D;
     private static final int MAX_SIMULTANEOUS_WINDUPS = 1;
+    // Tracks which mobs are actually mid-windup right now, independent of isAggressive()
+    // (isAggressive() can be forced true by unrelated goals like PatrolCautiousEngagementGoal
+    // based purely on proximity, which would otherwise cause false positives here).
+    private static final java.util.Map<Mob, Boolean> ACTIVE_WINDUPS = new java.util.WeakHashMap<>();
 
     public AdvancedMeleeAttackGoal(Mob mob) {
         this(mob, 1.0D, false);
@@ -206,6 +219,7 @@ public class AdvancedMeleeAttackGoal extends Goal {
     @Override
     public void stop() {
         mob.setAggressive(false);
+        ACTIVE_WINDUPS.remove(mob);
         windupRemaining = 0;
         sweepSoundPlayed = false;
         phase = Phase.GUARD;
@@ -213,9 +227,12 @@ public class AdvancedMeleeAttackGoal extends Goal {
         comboFollowupLimit = 0;
         openingSmokeBombPending = false;
         try {
-                if (mob instanceof RoninEntity ronin) {
+            if (mob instanceof RoninEntity ronin) {
                 ronin.setWindingUp(false);
                 ronin.setWindupTicks(0);
+            }
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(false);
             }
         } catch (Throwable ignored) {}
     }
@@ -262,9 +279,10 @@ public class AdvancedMeleeAttackGoal extends Goal {
                         mob.getLookControl().setLookAt(target, 30.0F, 30.0F);
                         mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
                         mob.doHurtTarget(target);
+                        playComboAttackVoice();
                     }
                 } catch (Throwable ignored) {}
-                attackCooldown = randomRange(COOLDOWN_MIN, COOLDOWN_MAX);
+                attackCooldown = applyEasyCooldownScale(randomRange(COOLDOWN_MIN, COOLDOWN_MAX));
             }
             return; // skip the advanced phased logic
         }
@@ -309,7 +327,7 @@ private void handleGuard(LivingEntity target, double dist) {
         if (nearbyWindups(target) >= MAX_SIMULTANEOUS_WINDUPS) { guardTicks = delayedGuardTicks(); return; }
         if (canStartWindup(dist)) {
             float r = this.mob.getRandom().nextFloat();
-            float quickAttackChance = getQuickAttackChance();
+            float quickAttackChance = applyEasyAggressionScale(getQuickAttackChance());
             if (r < quickAttackChance) startQuickWindup();
             else if (r < quickAttackChance + FEINT_CHANCE) startFeint();
             else startWindup();
@@ -327,11 +345,13 @@ private void handlePressure(LivingEntity target, double dist) {
         }
 
         if (pressureTicks > 0) { pressureTicks--; return; }
-        if (canStartWindup(dist) && nearbyWindups(target) < MAX_SIMULTANEOUS_WINDUPS) {
-            float r = this.mob.getRandom().nextFloat();
-            float quickAttackChance = getQuickAttackChance();
-            if (r < quickAttackChance) startQuickWindup();
-            else if (r < quickAttackChance + FEINT_CHANCE) startFeint();
+        if (isEasyDifficulty() && this.mob.getRandom().nextFloat() < 0.35F) {
+            pressureTicks = randomRange(6, 12);
+            return;
+        }
+        if (canStartWindup(dist) && nearbyWindups(target) < MAX_SIMULTANEOUS_WINDUPS) {            float r = this.mob.getRandom().nextFloat();
+            float quickAttackChance = applyEasyAggressionScale(getQuickAttackChance());
+            if (r < quickAttackChance) startQuickWindup();            else if (r < quickAttackChance + FEINT_CHANCE) startFeint();
             else startWindup();
         } else {
             phase = Phase.GUARD;
@@ -346,6 +366,11 @@ private void handlePressure(LivingEntity target, double dist) {
         }
         if (windupRemaining <= 0) { performStrike(target); return; }
         mob.setAggressive(true);
+        try {
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(true);
+            }
+        } catch (Throwable ignored) {}
         int halfway = windupTotal / 2;
         if (windupRemaining > halfway) {
             // First half: hold position and telegraph
@@ -368,8 +393,18 @@ private void handlePressure(LivingEntity target, double dist) {
         if (feint && windupRemaining <= 0) {
             feint = false;
             mob.setAggressive(false);
+            ACTIVE_WINDUPS.remove(mob);
             phase = Phase.RETREAT;
             retreatTicks = randomRange(6, 10);
+            try {
+                if (mob instanceof RoninEntity ronin) {
+                    ronin.setWindingUp(false);
+                    ronin.setWindupTicks(0);
+                }
+                if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                    windupPose.sengoku$setWindupPose(false);
+                }
+            } catch (Throwable ignored) {}
             return;
         }
     }
@@ -382,6 +417,7 @@ private void handlePressure(LivingEntity target, double dist) {
         windupTotal = getQuickWindupTicks();
         windupRemaining = windupTotal;
         mob.setAggressive(true);
+        ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
         mob.getNavigation().stop();
         sweepSoundPlayed = false;
         playComboAttackVoice();
@@ -389,6 +425,9 @@ private void handlePressure(LivingEntity target, double dist) {
             if (mob instanceof RoninEntity ronin) {
                 ronin.setWindingUp(true);
                 ronin.setWindupTicks(windupTotal);
+            }
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(true);
             }
         } catch (Throwable ignored) {}
         try { WeaponBlockGoal.disableBlockingFor(this.mob, windupTotal + 2); } catch (Throwable ignored) {}
@@ -402,6 +441,7 @@ private void handlePressure(LivingEntity target, double dist) {
         windupTotal = randomRange(3, 6);
         windupRemaining = windupTotal;
         mob.setAggressive(true);
+        ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
         mob.getNavigation().stop();
         playComboAttackVoice();
         playSweepTelegraph();
@@ -410,6 +450,9 @@ private void handlePressure(LivingEntity target, double dist) {
             if (mob instanceof RoninEntity ronin) {
                 ronin.setWindingUp(true);
                 ronin.setWindupTicks(windupTotal);
+            }
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(true);
             }
         } catch (Throwable ignored) {}
         try { WeaponBlockGoal.disableBlockingFor(this.mob, windupTotal + 2); } catch (Throwable ignored) {}
@@ -478,6 +521,7 @@ private void handlePressure(LivingEntity target, double dist) {
         windupTotal = getStandardWindupTicks();
         windupRemaining = windupTotal;
         mob.setAggressive(true);
+        ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
         mob.getNavigation().stop();
         pathUpdateTimer = 0; // allow immediate path calc when closing in second half
         sweepSoundPlayed = false;
@@ -488,6 +532,9 @@ private void handlePressure(LivingEntity target, double dist) {
                 ronin.setWindingUp(true);
                 ronin.setWindupTicks(windupTotal);
             }
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(true);
+            }
         } catch (Throwable ignored) {}
         // Disable weapon-blocking while winding up and for a short window after
         try {
@@ -497,6 +544,7 @@ private void handlePressure(LivingEntity target, double dist) {
 
     private void performStrike(LivingEntity target) {
         mob.setAggressive(false);
+        ACTIVE_WINDUPS.remove(mob);
         boolean landedHit = false;
         try {
             if (canLandStrike(target)) {
@@ -512,7 +560,7 @@ private void handlePressure(LivingEntity target, double dist) {
                 warlord.playPhaseTwoFinisherSound();
             }
         }
-        attackCooldown = randomRange(getAttackCooldownMin(), getAttackCooldownMax());
+        attackCooldown = applyEasyCooldownScale(randomRange(getAttackCooldownMin(), getAttackCooldownMax()));
         // Default to retreat after a strike
         phase = Phase.RETREAT;
         retreatTicks = randomRange(10, 14);
@@ -520,6 +568,9 @@ private void handlePressure(LivingEntity target, double dist) {
             if (mob instanceof RoninEntity ronin) {
                 ronin.setWindingUp(false);
                 ronin.setWindupTicks(0);
+            }
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(false);
             }
         } catch (Throwable ignored) {}
         // Keep blocking disabled for a couple ticks after striking to avoid instant re-block
@@ -546,8 +597,18 @@ private void handlePressure(LivingEntity target, double dist) {
                 windupTotal = getChainWindupTicks();
                 windupRemaining = windupTotal;
                 mob.setAggressive(true);
+                ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
                 mob.getNavigation().stop();
                 playComboAttackVoice();
+                try {
+                    if (mob instanceof RoninEntity roninChain) {
+                        roninChain.setWindingUp(true);
+                        roninChain.setWindupTicks(windupTotal);
+                    }
+                    if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPoseChain) {
+                        windupPoseChain.sengoku$setWindupPose(true);
+                    }
+                } catch (Throwable ignoredChain) {}
                 try { WeaponBlockGoal.disableBlockingFor(this.mob, windupTotal + 2); } catch (Throwable ignored2) {}
                 return;
             }
@@ -599,7 +660,8 @@ private void handlePressure(LivingEntity target, double dist) {
         return mob instanceof GoryoEntity
             || mob instanceof TakedaSamuraiEntity
             || mob instanceof SatomiSamuraiEntity
-            || mob instanceof KobayakawaSamuraiEntity;
+            || mob instanceof KobayakawaSamuraiEntity
+            || mob instanceof net.minecraft.world.entity.monster.Vindicator;
     }
 
     /**
@@ -607,12 +669,27 @@ private void handlePressure(LivingEntity target, double dist) {
      * intentionally left less aggressive than Goryo / the clan samurai.
      */
     private boolean isRoninTier() {
-        return mob instanceof RoninEntity;
+      return mob instanceof RoninEntity;
     }
 
-    private int initialGuardTicks() {
-        if (isPhaseTwoWarlord()) {
-            return randomRange(2, 6);
+    private boolean isElite() {
+        return mob instanceof EliteMob elite && elite.sengoku$isElite();
+    }
+
+    private boolean isEasyDifficulty() {
+        return mob.level().getDifficulty() == net.minecraft.world.Difficulty.EASY;
+    }
+
+        private int initialGuardTicks() {
+         if (isElite()) {
+            return randomRange(0, 2);
+          }
+
+          if (isPhaseTwoWarlord()) {
+            return randomRange(1, 3);
+        }
+        if (isWarlord()) {
+            return randomRange(1, 4);
         }
         if (isUmiNyobo()) {
             return randomRange(1, 4);
@@ -624,14 +701,20 @@ private void handlePressure(LivingEntity target, double dist) {
             return randomRange(1, 5);
         }
         if (isRoninTier()) {
-            return randomRange(3, 8);
+            return randomRange(1, 3);
         }
         return randomRange(5, 12);
     }
 
     private int delayedGuardTicks() {
+        if (isElite()) {
+            return randomRange(1, 3);
+        }
         if (isPhaseTwoWarlord()) {
-            return randomRange(3, 7);
+            return randomRange(2, 5);
+        }
+        if (isWarlord()) {
+            return randomRange(2, 6);
         }
         if (isUmiNyobo()) {
             return randomRange(2, 5);
@@ -643,14 +726,20 @@ private void handlePressure(LivingEntity target, double dist) {
             return randomRange(2, 6);
         }
         if (isRoninTier()) {
-            return randomRange(4, 10);
+            return randomRange(2, 5);
         }
         return randomRange(6, 14);
     }
 
     private int recoveryGuardTicks() {
+        if (isElite()) {
+            return randomRange(2, 5);
+        }
         if (isPhaseTwoWarlord()) {
-            return randomRange(4, 10);
+            return randomRange(3, 6);
+        }
+        if (isWarlord()) {
+            return randomRange(3, 8);
         }
         if (isUmiNyobo()) {
             return randomRange(3, 7);
@@ -662,14 +751,21 @@ private void handlePressure(LivingEntity target, double dist) {
             return randomRange(3, 8);
         }
         if (isRoninTier()) {
-            return randomRange(5, 12);
+            return randomRange(3, 6);
         }
         return randomRange(8, 20);
     }
 
-    private int getAttackCooldownMin() {
-        if (isPhaseTwoWarlord()) {
+private int getAttackCooldownMin() {
+    if (isElite()) {
+        return 1;
+    }
+
+    if (isPhaseTwoWarlord()) {
             return WARLORD_PHASE_TWO_COOLDOWN_MIN;
+        }
+        if (isWarlord()) {
+            return WARLORD_COOLDOWN_MIN;
         }
         if (isUmiNyobo()) {
             return 3;
@@ -686,9 +782,20 @@ private void handlePressure(LivingEntity target, double dist) {
         return COOLDOWN_MIN;
     }
 
-    private int getAttackCooldownMax() {
-        if (isPhaseTwoWarlord()) {
+    private int applyEasyCooldownScale(int ticks) {
+        return isEasyDifficulty() ? Math.round(ticks * 1.6F) : ticks;
+    }
+
+private int getAttackCooldownMax() {
+    if (isElite()) {
+        return 3;
+    }
+
+    if (isPhaseTwoWarlord()) {
             return WARLORD_PHASE_TWO_COOLDOWN_MAX;
+        }
+        if (isWarlord()) {
+            return WARLORD_COOLDOWN_MAX;
         }
         if (isUmiNyobo()) {
             return 7;
@@ -706,8 +813,14 @@ private void handlePressure(LivingEntity target, double dist) {
     }
 
     private int getQuickWindupTicks() {
+        if (isElite()) {
+            return randomRange(1, 2);
+        }
         if (isPhaseTwoWarlord()) {
             return randomRange(WARLORD_PHASE_TWO_QUICK_WINDUP_MIN, WARLORD_PHASE_TWO_QUICK_WINDUP_MAX);
+        }
+        if (isWarlord()) {
+            return randomRange(WARLORD_QUICK_WINDUP_MIN, WARLORD_QUICK_WINDUP_MAX);
         }
         if (isUmiNyobo()) {
             return randomRange(1, 3);
@@ -723,10 +836,16 @@ private void handlePressure(LivingEntity target, double dist) {
         }
         return randomRange(3, 5);
     }
+private int getStandardWindupTicks() {
+    if (isElite()) {
+        return randomRange(1, 3);
+    }
 
-    private int getStandardWindupTicks() {
-        if (isPhaseTwoWarlord()) {
+    if (isPhaseTwoWarlord()) {
             return randomRange(WARLORD_PHASE_TWO_WINDUP_MIN, WARLORD_PHASE_TWO_WINDUP_MAX);
+        }
+        if (isWarlord()) {
+            return randomRange(WARLORD_WINDUP_MIN, WARLORD_WINDUP_MAX);
         }
         if (isUmiNyobo()) {
             return randomRange(2, 6);
@@ -744,11 +863,17 @@ private void handlePressure(LivingEntity target, double dist) {
     }
 
     private int getChainWindupTicks() {
+        if (isElite()) {
+            return randomRange(4, 7);
+        }
         if (isPhaseTwoWarlord()) {
             return randomRange(WARLORD_PHASE_TWO_CHAIN_WINDUP_MIN, WARLORD_PHASE_TWO_CHAIN_WINDUP_MAX);
         }
+        if (isWarlord()) {
+            return randomRange(WARLORD_CHAIN_WINDUP_MIN, WARLORD_CHAIN_WINDUP_MAX);
+        }
         if (isUmiNyobo()) {
-            return randomRange(6, 10);
+            return randomRange(WARLORD_CHAIN_WINDUP_MIN, WARLORD_CHAIN_WINDUP_MAX);
         }
         if (isShinobiLord()) {
             return randomRange(SHINOBI_LORD_CHAIN_WINDUP_MIN, SHINOBI_LORD_CHAIN_WINDUP_MAX);
@@ -762,9 +887,16 @@ private void handlePressure(LivingEntity target, double dist) {
         return randomRange(GENERIC_CHAIN_WINDUP_MIN, GENERIC_CHAIN_WINDUP_MAX);
     }
 
-    private int getPressureTicks() {
-        if (isPhaseTwoWarlord()) {
-            return randomRange(12, 22);
+private int getPressureTicks() {
+    if (isElite()) {
+        return randomRange(4, 8);
+    }
+
+    if (isPhaseTwoWarlord()) {
+            return randomRange(6, 10);
+        }
+        if (isWarlord()) {
+            return randomRange(8, 14);
         }
         if (isUmiNyobo()) {
             return randomRange(8, 16);
@@ -776,14 +908,21 @@ private void handlePressure(LivingEntity target, double dist) {
             return randomRange(10, 18);
         }
         if (isRoninTier()) {
-            return randomRange(18, 32);
+            return randomRange(10, 16);
         }
         return randomRange(30, 55);
     }
 
-    private int getRecoveryTicks() {
-        if (isPhaseTwoWarlord()) {
-            return randomRange(14, 24);
+private int getRecoveryTicks() {
+    if (isElite()) {
+        return randomRange(3, 6);
+    }
+
+    if (isPhaseTwoWarlord()) {
+            return randomRange(3, 7);
+        }
+        if (isWarlord()) {
+            return randomRange(6, 11);
         }
         if (isUmiNyobo()) {
             return randomRange(10, 16);
@@ -795,14 +934,21 @@ private void handlePressure(LivingEntity target, double dist) {
             return randomRange(9, 16);
         }
         if (isRoninTier()) {
-            return randomRange(14, 24);
+            return randomRange(10, 20);
         }
         return randomRange(20, 35);
     }
 
-    private float getQuickAttackChance() {
-        if (isPhaseTwoWarlord()) {
-            return 0.22F;
+private float getQuickAttackChance() {
+    if (isElite()) {
+        return 0.45F;
+    }
+
+    if (isPhaseTwoWarlord()) {
+            return 0.45F;
+        }
+        if (isWarlord()) {
+            return 0.32F;
         }
         if (isUmiNyobo()) {
             return 0.25F;
@@ -814,17 +960,31 @@ private void handlePressure(LivingEntity target, double dist) {
             return 0.28F;
         }
         if (isRoninTier()) {
-            return 0.17F;
+            return 0.20F;
         }
         return QUICK_ATTACK_CHANCE;
     }
 
-    private void primeComboProfile() {
-        if (this.chainCount != 0) {
+    private float applyEasyAggressionScale(float chance) {
+        return isEasyDifficulty() ? chance * 0.55F : chance;
+    }
+
+private void primeComboProfile() {
+    if (this.chainCount != 0) {
+        return;
+    }
+
+    if (isElite()) {
+        this.comboFollowupLimit = randomRange(4, 6);
+        return;
+    }
+
+    if (isWarlord()) {
+            this.comboFollowupLimit = randomRange(WARLORD_CHAIN_FOLLOWUPS_MIN, WARLORD_CHAIN_FOLLOWUPS_MAX);
             return;
         }
 
-        if (isWarlord()) {
+        if (isUmiNyobo()) {
             this.comboFollowupLimit = randomRange(WARLORD_CHAIN_FOLLOWUPS_MIN, WARLORD_CHAIN_FOLLOWUPS_MAX);
             return;
         }
@@ -885,7 +1045,7 @@ private void handlePressure(LivingEntity target, double dist) {
         for (Mob other : allies) {
             if (other == mob) continue;
             LivingEntity ot = other.getTarget();
-            if (ot == target && other.isAggressive()) count++;
+            if (ot == target && Boolean.TRUE.equals(ACTIVE_WINDUPS.get(other))) count++;
         }
         return count;
     }
@@ -901,6 +1061,11 @@ private void handlePressure(LivingEntity target, double dist) {
         mob.playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.15F);
         spawnParticle(ParticleTypes.SWEEP_ATTACK, 1);
         sweepSoundPlayed = true;
+        try {
+            if (mob instanceof com.shioh.sengoku.entity.SengokuWindupPoseEntity windupPose) {
+                windupPose.sengoku$setWindupPose(true);
+            }
+        } catch (Throwable ignored) {}
     }
 
     private void playComboAttackVoice() {
@@ -915,6 +1080,7 @@ private void handlePressure(LivingEntity target, double dist) {
         else if (mob instanceof TakedaSamuraiEntity
                 || mob instanceof SatomiSamuraiEntity
                 || mob instanceof KobayakawaSamuraiEntity) attackSound = SoundRegistry.SAMURAI_ATTACK;
+        else if (mob instanceof net.minecraft.world.entity.monster.Vindicator) attackSound = SoundRegistry.SAMURAI_ATTACK;
         else return;
 
         // Prevent attack sound if it would be identical to the entity's ambient sounds

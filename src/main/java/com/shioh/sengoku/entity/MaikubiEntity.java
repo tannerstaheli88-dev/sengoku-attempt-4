@@ -70,7 +70,7 @@ public class MaikubiEntity extends Monster {
     
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.WITHER_DEATH;
+        return SoundEvents.BLAZE_DEATH;
     }
     
     @Override

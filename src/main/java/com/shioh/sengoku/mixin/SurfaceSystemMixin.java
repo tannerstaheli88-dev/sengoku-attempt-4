@@ -14,4 +14,10 @@ public class SurfaceSystemMixin {
             int x, int z, int height, CallbackInfo ci) {
         ci.cancel();
     }
+
+    @Inject(method = "erodedBadlandsExtension", at = @At("HEAD"), cancellable = true)
+    private void sengoku$disableErodedBadlandsPillars(net.minecraft.world.level.chunk.BlockColumn blockColumn,
+            int x, int z, int height, net.minecraft.world.level.LevelHeightAccessor heightAccessor, CallbackInfo ci) {
+        ci.cancel();
+    }
 }

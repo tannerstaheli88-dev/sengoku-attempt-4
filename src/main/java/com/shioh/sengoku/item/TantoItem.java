@@ -15,6 +15,21 @@ public class TantoItem extends SweeplessItem {
     super(tier, BlockTags.SWORD_EFFICIENT, attackDamage, attackSpeed, reach, properties);
   }
 
+  /**
+   * Stealth one-shot cooldown in ticks, scaled by tier material.
+   * Wooden tantos are meant to be a weak/early option, so they get a much longer cooldown.
+   */
+  public long getStealthOneShotCooldownTicks() {
+    Tier t = this.getTier();
+    if (t == net.minecraft.world.item.Tiers.WOOD) return 600L;      // 30s
+    if (t == net.minecraft.world.item.Tiers.STONE) return 400L;     // 20s
+    if (t == net.minecraft.world.item.Tiers.IRON) return 200L;      // 10s
+    if (t == net.minecraft.world.item.Tiers.GOLD) return 200L;      // 10s
+    if (t == net.minecraft.world.item.Tiers.DIAMOND) return 100L;   // 5s
+    if (t == net.minecraft.world.item.Tiers.NETHERITE) return 80L;  // 4s
+    return 100L; // fallback default
+  }
+
   @Override
   public AllowDenyPass bw$canEnchant(ItemStack itemstack, Holder<Enchantment> enchantment) {
     if (enchantment.is(Enchantments.SWIFT_SNEAK)) {

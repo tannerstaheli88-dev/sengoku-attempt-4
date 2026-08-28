@@ -36,7 +36,7 @@ public class CombatBasicMusicSync {
 
             for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(96.0D))) {
 
-                if (mob == null || mob.isRemoved()) continue;
+                if (mob == null || mob.isRemoved() || !mob.isAlive()) continue;
 
                 boolean isNormal = mob.getType().is(COMBAT_TAG);
                 boolean isElite = mob.getType().is(ELITE_COMBAT_TAG);

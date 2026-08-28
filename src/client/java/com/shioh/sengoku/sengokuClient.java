@@ -1,5 +1,7 @@
 package com.shioh.sengoku;
 
+import com.shioh.sengoku.client.render.MistWallRenderer;
+import com.shioh.sengoku.client.SengokuEMFVariables;
 import com.shioh.sengoku.registry.ParticleRegistry;
 import com.shioh.sengoku.registry.ModDataComponents;
 import com.shioh.sengoku.registry.WeaponRegistry;
@@ -29,6 +31,7 @@ import com.shioh.sengoku.client.model.DragonPartThinModel;
 import com.shioh.sengoku.client.model.DragonTailModel;
 import com.shioh.sengoku.client.model.WarlordModel;
 import com.shioh.sengoku.client.model.RoninModel;
+import com.shioh.sengoku.client.model.SamuraiModel;
 import com.shioh.sengoku.client.model.GoryoModel;
 import com.shioh.sengoku.client.renderer.BanditRenderer;
 import com.shioh.sengoku.client.renderer.MacaqueRenderer;
@@ -160,12 +163,6 @@ public class sengokuClient implements ClientModInitializer {
     private static final java.util.List<String> DEBUG_LINES = new java.util.ArrayList<>();
     private static boolean DEBUG_ENABLED = false;
     private static final boolean SHOW_POISE_WHEN_DAMAGED_ONLY = true;
-    // Sampled entity-load cache used to scale mist weather volumetric fog spawns.
-    private static int cachedMistRenderableEntityCount = 0;
-    private static int cachedMistRenderableEntitySampleTick = -1000;
-    // Motion tracking for mist weather volumetric fog so the cloud keeps up with player movement.
-    private static double mistLastPlayerX = Double.NaN;
-    private static double mistLastPlayerZ = Double.NaN;
 
     private static void registerWeaponPostureTooltips() {
         ItemTooltipCallback.EVENT.register((stack, context, type, tooltip) -> {
@@ -230,7 +227,6 @@ public class sengokuClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         registerWeaponPostureTooltips();
-
         // Register payload codec on client for S2C
         try {
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
@@ -327,6 +323,7 @@ public class sengokuClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(WarlordModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(RoninModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(GoryoModel.LAYER_LOCATION, GoryoModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(SamuraiModel.LAYER_LOCATION, SamuraiModel::createBodyLayer);
         // Simple editable models for Kojin, Ningyo, and Akugyo
         EntityModelLayerRegistry.registerModelLayer(com.shioh.sengoku.client.model.UmiBozuModel.LAYER_LOCATION, com.shioh.sengoku.client.model.UmiBozuModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(com.shioh.sengoku.client.model.KojinModel.LAYER_LOCATION, com.shioh.sengoku.client.model.KojinModel::createBodyLayer);
@@ -421,6 +418,11 @@ public class sengokuClient implements ClientModInitializer {
                     Component.literal("Optimized Leaves"),
                     ResourcePackActivationType.NORMAL);
                 ResourceManagerHelper.registerBuiltinResourcePack(
+                    sengokuFabric.asId("sengoku_old_leaf_color"),
+                    FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
+                    Component.literal("Pre 2.1.5 Leaf Colors"),
+                    ResourcePackActivationType.NORMAL);
+                ResourceManagerHelper.registerBuiltinResourcePack(
                     sengokuFabric.asId("sengoku_glowing_ore"),
                     FabricLoader.getInstance().getModContainer(sengokuFabric.MODID).orElseThrow(),
                     Component.literal("Glowing Ore"),
@@ -463,18 +465,16 @@ public class sengokuClient implements ClientModInitializer {
             ParticleRegistry.BLOCK_PARTICLE,
             BlockClashParticle.Provider::new
         );
-
+        SengokuEMFVariables.register();
+        MistWallRenderer.register();
         // ✅ Register fog particles for warm water
         ParticleFactoryRegistry.getInstance().register(
             ParticleRegistry.FOG,
             FogParticleProvider::new
         );
 
-        // ✅ Register mist weather fog particles (no dithering)
-        ParticleFactoryRegistry.getInstance().register(
-            ParticleRegistry.FOG_MIST,
-            MistWeatherFogParticleProvider::new
-        );
+        // ✅ Register mist weather fog particles (moved to MistWeatherClientHandler)
+        com.shioh.sengoku.client.MistWeatherClientHandler.registerParticleFactory();
 
         // ✅ Register flat fog particles for warm water surface
         ParticleFactoryRegistry.getInstance().register(
@@ -522,7 +522,33 @@ public class sengokuClient implements ClientModInitializer {
                 ParticleRegistry.FLOWING_LEAVES,
                 com.shioh.sengoku.particle.FlowingLeavesParticle.Provider::new
             );
-
+            // ✅ Register butterfly particles (yellow, black, blue)
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.BUTTERFLY_YELLOW,
+                com.shioh.sengoku.particle.ButterflyParticle.Provider::new
+            );
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.MOTH,
+                com.shioh.sengoku.particle.ButterflyParticle.Provider::new
+            );
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.BUTTERFLY_ORANGE,
+                com.shioh.sengoku.particle.ButterflyParticle.Provider::new
+            );
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.BUTTERFLY_BLACK,
+                com.shioh.sengoku.particle.ButterflyParticle.Provider::new
+            );
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.BUTTERFLY_BLUE,
+                com.shioh.sengoku.particle.ButterflyParticle.Provider::new
+            );
+            ParticleFactoryRegistry.getInstance().register(
+    ParticleRegistry.FIREFLY,
+    com.shioh.sengoku.particle.FireflyParticle.Provider::new
+);
+com.shioh.sengoku.particle.FireflyParticleSpawner.init();
+            com.shioh.sengoku.particle.ButterflyParticleSpawner.init();
     // Sengoku particles registered (debug print removed)
 
         // ✅ Blocking property for vanilla swords
@@ -697,7 +723,7 @@ public class sengokuClient implements ClientModInitializer {
         // Register warm water client tick system (client-side particles like vanilla)
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             warmWaterClientTick();
-            mistWeatherClientTick();
+            com.shioh.sengoku.client.MistWeatherClientHandler.clientTick();
             yukiOnnaStalkClientTick();
             concealClientTick();
             
@@ -841,21 +867,21 @@ public class sengokuClient implements ClientModInitializer {
 
         // Hat tinting removed for debugging; color handling moved out for now.
 
-        // Make warm water feel more opaque by tightening fog when the camera is in it
-        WorldRenderEvents.START.register(context -> {
-            LocalPlayer p = Minecraft.getInstance().player;
-            if (p == null) return;
-            
-            // Warm water fog (mist weather fog is handled by MistWeatherFogMixin)
-            if (p.isInWater() && isPlayerInWarmWater()) {
-                // Much shorter fog distance => more opaque, murky hot spring look
-                RenderSystem.setShaderFogStart(0.0f);
-                RenderSystem.setShaderFogEnd(3.0f); // ~3 blocks visibility - very opaque
-                
-                // Set fog color to milky blue-white for hot spring effect
-                RenderSystem.setShaderFogColor(0.91f, 0.96f, 0.97f); // RGB of #E8F4F8
-            }
-        });
+WorldRenderEvents.START.register(context -> {
+    LocalPlayer p = Minecraft.getInstance().player;
+    if (p == null) return;
+    
+    if (p.isInWater() && isPlayerInWarmWater()) {
+        RenderSystem.setShaderFogStart(0.0f);
+        RenderSystem.setShaderFogEnd(3.0f);
+        RenderSystem.setShaderFogColor(0.91f, 0.96f, 0.97f);
+    } else if (com.shioh.sengoku.system.MistWeatherSystem.isMisty(p.level())) {
+        float end = 32.0f;
+        RenderSystem.setShaderFogStart(end * 0.15f);
+        RenderSystem.setShaderFogEnd(end);
+        RenderSystem.setShaderFogColor(0.85f, 0.85f, 0.85f);
+    }
+});
     }
 
     private void registerBlocking(Item item) {
@@ -1073,118 +1099,7 @@ public class sengokuClient implements ClientModInitializer {
         }
     }
 
-    // Mist Weather Fog Particle — same look as FogParticle but no fade-in/out dithering.
-    // Holds constant opacity for the bulk of its lifetime so overlapping particles
-    // appear as solid mist rather than a flickering alpha pattern.
-    // ============================================================
-    public static class MistWeatherFogParticle extends TextureSheetParticle {
-        private final SpriteSet sprites;
-        private float targetOpacity;
-        private static final int FADE_TICKS = 30; // smooth in/out
-        private boolean replacementSpawned = false; // ensures we only backfill once per particle
-
-
-        protected MistWeatherFogParticle(ClientLevel world, double x, double y, double z,
-                                         double velocityX, double velocityY, double velocityZ,
-                                         SpriteSet spriteSet) {
-            super(world, x, y, z, 0, 0, 0);
-            this.sprites = spriteSet;
-
-            this.y = ((int) y) + this.random.nextFloat();
-            this.gravity = -0.005F;
-            this.lifetime = 220 + this.random.nextInt(100);
-
-            // Make mist particles much larger for volumetric feel (8-16 blocks)
-            float size = 8.0F + this.random.nextFloat() * 8.0F;
-            this.quadSize = size;
-
-            this.targetOpacity = 0.55F + this.random.nextFloat() * 0.15F;
-            this.alpha = 0;
-
-            this.setSpriteFromAge(spriteSet);
-
-            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(x, y, z);
-            java.awt.Color color = new java.awt.Color(world.getBiome(pos).value().getFogColor());
-            this.rCol = color.getRed() / 255F;
-            this.gCol = color.getGreen() / 255F;
-            this.bCol = color.getBlue() / 255F;
-
-            this.roll = (float)(Math.PI / 2) * world.random.nextInt(4);
-            this.oRoll = this.roll;
-            // Slight persistent horizontal drift so each particle subtly moves sideways.
-            this.xd = (this.random.nextFloat() - 0.5F) * 0.01F; // ±0.005
-            this.zd = (this.random.nextFloat() - 0.5F) * 0.01F; // ±0.005
-            this.yd = 0.002F;
-        }
-
-    @Override
-    public void tick() {
-        super.tick();
-        if (age < FADE_TICKS) {
-            this.alpha = ((float) age / FADE_TICKS) * targetOpacity;
-        } else if (age > lifetime - FADE_TICKS) {
-            this.alpha = ((float) (lifetime - age) / FADE_TICKS) * targetOpacity;
-        } else {
-            this.alpha = targetOpacity;
-        }
-
-        try {
-            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-            net.minecraft.client.player.LocalPlayer pl = mc.player;
-            if (pl != null) {
-                double dx = this.x - pl.getX();
-                double dy = this.y - pl.getEyeY();
-                double dz = this.z - pl.getZ();
-                double dist2 = dx * dx + dy * dy + dz * dz;
-
-                // Scale with the particle's own quad size, not a fixed radius —
-                // a 16-block-wide sprite needs a much bigger trigger zone.
-                double closeRadius = this.quadSize * 0.6D;
-
-                double horizDist2 = dx * dx + dz * dz;
-                double farRadius = 56.0D;
-
-                boolean tooClose = dist2 < closeRadius * closeRadius;
-                boolean tooFar = horizDist2 > farRadius * farRadius;
-
-                if ((tooClose || tooFar) && this.lifetime - this.age > FADE_TICKS) {
-                    this.lifetime = this.age + FADE_TICKS;
-
-                    // Backfill density: spawn one replacement out near the mist
-                    // range so fading this particle doesn't just thin out the
-                    // cloud. Guarded so it only fires once per particle even
-                    // though this branch keeps being true while it fades.
-                    if (!replacementSpawned) {
-                        replacementSpawned = true;
-                        sengokuClient.spawnReplacementMistParticle((ClientLevel) this.level, pl);
-                    }
-                }
-            }
-        } catch (Throwable ignored) {}
-}
-
-        @Override
-        public ParticleRenderType getRenderType() {
-            return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
-        }
-    }
-
-    public static class MistWeatherFogParticleProvider implements ParticleProvider<SimpleParticleType> {
-        private final SpriteSet spriteSet;
-
-        public MistWeatherFogParticleProvider(SpriteSet spriteSet) {
-            this.spriteSet = spriteSet;
-        }
-
-        @Override
-        public Particle createParticle(SimpleParticleType type, ClientLevel world,
-                                       double x, double y, double z,
-                                       double velocityX, double velocityY, double velocityZ) {
-            return new MistWeatherFogParticle(world, x, y, z, velocityX, velocityY, velocityZ, spriteSet);
-        }
-    }
-
-    // Flat Ground Fog Particle (horizontal fog layer - faces upward to sky)
+// Flat Ground Fog Particle (horizontal fog layer - faces upward to sky)
     // ============================================================
     public static class FogFlatParticle extends TextureSheetParticle {
         private final SpriteSet sprites;
@@ -1772,7 +1687,7 @@ public class sengokuClient implements ClientModInitializer {
     /**
      * Spawn flat fog particles at water surface (client-side) - horizontal layer facing sky
      */
-    private static void createFlatFogAtSurfaceClient(ClientLevel level, BlockPos waterPos) {
+private static void createFlatFogAtSurfaceClient(ClientLevel level, BlockPos waterPos) {
         // Respect client config: allow users to disable weather fog particles
         if (!com.shioh.sengoku.config.SengokuConfig.getInstance().fogParticlesEnabled) return;
         // Get precise surface height using heightmap (ignore leaves) and add random offset to prevent z-fighting
@@ -1791,287 +1706,4 @@ public class sengokuClient implements ClientModInitializer {
         // Use overrideDistance=true (force parameter) to render at extreme distances
         level.addParticle(ParticleRegistry.FOG_FLAT, true, x, y, z, 0.0, 0.0, 0.0);
     }
-    
-    // === Mist Weather Client System ===
-    /**
-        * Client tick handler for mist weather.
-        * Keeps the existing flat layer and adds a distant volumetric layer.
-     */
-    private static void mistWeatherClientTick() {
-        Minecraft client = Minecraft.getInstance();
-        // Allow users to toggle off mist/fog particle rendering in visuals config
-        if (!com.shioh.sengoku.config.SengokuConfig.getInstance().fogParticlesEnabled) return;
-        
-        // Don't spawn particles when game is paused or player is alt-tabbed
-        if (client.isPaused()) return;
-        
-        LocalPlayer player = client.player;
-        if (player == null) return;
-
-        double playerX = player.getX();
-        double playerZ = player.getZ();
-
-        double horizontalSpeed = 0.0D;
-        if (!Double.isNaN(mistLastPlayerX) && !Double.isNaN(mistLastPlayerZ)) {
-            double mdx = playerX - mistLastPlayerX;
-            double mdz = playerZ - mistLastPlayerZ;
-            horizontalSpeed = Math.sqrt(mdx * mdx + mdz * mdz);
-        }
-        mistLastPlayerX = playerX;
-        mistLastPlayerZ = playerZ;
-
-        if (player.level().dimension() != Level.OVERWORLD) {
-            return;
-        }
-        
-        // Check if mist weather is active
-        if (!com.shioh.sengoku.system.MistWeatherSystem.isMisty(player.level())) {
-            return;
-        }
-        
-        ClientLevel level = (ClientLevel) player.level();
-        BlockPos playerPos = player.blockPosition();
-        
-        // Existing flat ground-fog layer (preserved as requested)
-        final int radius = 48; // Reduced from 64 to 48 blocks
-        final int stride = 8; // Increased from 4 to 8 (check every 8 blocks)
-        final int maxParticlesPerTick = 20; // Reduced from 50 to 20
-        
-        int particlesSpawned = 0;
-        
-        for (int dx = -radius; dx <= radius; dx += stride) {
-            for (int dz = -radius; dz <= radius; dz += stride) {
-                if (particlesSpawned >= maxParticlesPerTick) break;
-                
-                // Random chance to spawn (reduced from 20% to 10%)
-                if (level.random.nextFloat() > 0.1f) continue;
-                
-                int x = playerPos.getX() + dx;
-                int z = playerPos.getZ() + dz;
-                
-                // Get surface height
-                int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
-                
-                // Only spawn on solid ground (not in water or air)
-                BlockPos surfacePos = new BlockPos(x, surfaceY - 1, z);
-                net.minecraft.world.level.block.state.BlockState state = level.getBlockState(surfacePos);
-                if (state.isAir() || !state.getFluidState().isEmpty()) {
-                    continue;
-                }
-                
-                // Spawn flat fog particle at surface (skip if leaves present)
-                double px = x + level.random.nextFloat();
-                double py = surfaceY + level.random.nextFloat();
-                double pz = z + level.random.nextFloat();
-                BlockPos centerChk = new BlockPos((int)Math.floor(px), (int)Math.floor(py), (int)Math.floor(pz));
-                try {
-                    boolean foundLeaves = false;
-                    for (int dy = -1; dy <= 3; dy++) {
-                        net.minecraft.world.level.block.state.BlockState bs = level.getBlockState(centerChk.offset(0, dy, 0));
-                        if (bs.is(BlockTags.LEAVES) || bs.getBlock() instanceof LeavesBlock) { foundLeaves = true; break; }
-                    }
-                    if (foundLeaves) continue;
-                } catch (Throwable ignored) {}
-
-                level.addParticle(ParticleRegistry.FOG_FLAT, true, px, py, pz, 0.0, 0.0, 0.0);
-                particlesSpawned++;
-            }
-            if (particlesSpawned >= maxParticlesPerTick) break;
-        }
-
-        // Additional mist volume layer using non-flat fog particles.
-        com.shioh.sengoku.config.SengokuConfig cfg = com.shioh.sengoku.config.SengokuConfig.getInstance();
-        if (!cfg.mistFogParticlesEnabled) {
-            return;
-        }
-
-        final int minRadius = 24;
-        // Config controls the max radius for FOG_MIST only; clamp to stay sensible.
-        int configuredMax = Math.max(8, Math.min(128, cfg.mistFogMaxRange));
-        final int maxRadius = Math.max(minRadius + 2, configuredMax);
-        int fogPerTick = 5;
-
-        try {
-            net.minecraft.client.ParticleStatus p = client.options.particles().get();
-            if (p == net.minecraft.client.ParticleStatus.DECREASED) {
-                fogPerTick = 4;
-            } else if (p == net.minecraft.client.ParticleStatus.MINIMAL) {
-                fogPerTick = 3;
-            }
-        } catch (Throwable ignored) {}
-
-        // Reduce volumetric (non-flat) fog spawn rate when many entities are being rendered.
-        // Flat ground fog remains unchanged.
-        int renderEntityCount = getApproxRenderableEntityCount(client, level, player);
-        float entityScale = 1.0f;
-        if (renderEntityCount >= 220) {
-            entityScale = 0.25f;
-        } else if (renderEntityCount >= 160) {
-            entityScale = 0.40f;
-        } else if (renderEntityCount >= 100) {
-            entityScale = 0.60f;
-        } else if (renderEntityCount >= 60) {
-            entityScale = 0.80f;
-        }
-        fogPerTick = Math.max(1, Math.round(fogPerTick * entityScale));
-
-        // Give mist a small, capped burst while moving so it keeps pace with sprinting.
-        // Keep the cap tight to avoid turning movement into a particle spike.
-        int movementBoost = 0;
-        if (horizontalSpeed > 0.02D) {
-            movementBoost = Math.min(5, (int) Math.floor((horizontalSpeed - 0.02D) * 24.0D));
-        }
-        fogPerTick = Math.min(10, fogPerTick + movementBoost);
-
-        // Keep a minimum distance between mist spawns in this tick so particles don't stack.
-        final double minSeparation = 4.0D;
-        final double minSeparationSq = minSeparation * minSeparation;
-        java.util.List<double[]> chosenSpawns = new java.util.ArrayList<>();
-
-        int fogSpawned = 0;
-        int attempts = 0;
-        int maxAttempts = fogPerTick * 6;
-
-        // Bias the cloud slightly toward movement direction so forward motion stays encapsulated.
-        net.minecraft.world.phys.Vec3 velocity = player.getDeltaMovement();
-        double velLen = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
-        double leadScale = Math.min(10.0D, Math.max(0.0D, velLen * 18.0D));
-        double leadX = velLen > 1.0E-4D ? (velocity.x / velLen) * leadScale : 0.0D;
-        double leadZ = velLen > 1.0E-4D ? (velocity.z / velLen) * leadScale : 0.0D;
-        double centerX = playerX + leadX;
-        double centerZ = playerZ + leadZ;
-
-        // Most spawns are near the player for immediate coverage; some remain distant for atmosphere.
-final double nearMin = 20.0D;
-final double nearMax = Math.max(nearMin + 4.0D, Math.min(maxRadius * 0.6D, 48.0D));
-final double nearChance = 0.65D;
-
-        while (fogSpawned < fogPerTick && attempts < maxAttempts) {
-            attempts++;
-
-            // Uniform ring distribution: sqrt for area-correct radial sampling.
-            boolean nearSample = level.random.nextDouble() < nearChance;
-            double ringMin = nearSample ? nearMin : minRadius;
-            double ringMax = nearSample ? nearMax : maxRadius;
-            double r = ringMin + (ringMax - ringMin) * Math.sqrt(level.random.nextDouble());
-            double a = level.random.nextDouble() * (Math.PI * 2.0);
-            double px = centerX + Math.cos(a) * r;
-            double pz = centerZ + Math.sin(a) * r;
-
-            // Use same heightmap logic as flat fog: only spawn where there's solid ground
-            int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
-                (int)Math.floor(px), (int)Math.floor(pz));
-            BlockPos groundCheck = new BlockPos((int)Math.floor(px), surfaceY - 1, (int)Math.floor(pz));
-            net.minecraft.world.level.block.state.BlockState groundState = level.getBlockState(groundCheck);
-            if (groundState.isAir() || !groundState.getFluidState().isEmpty()) {
-                continue; // Skip if no solid ground
-            }
-
-            // Spawn mist at varied heights above the solid surface
-            double py = surfaceY + level.random.nextDouble() * 4.0; // 0-4 blocks above ground
-
-            boolean tooClose = false;
-            for (double[] other : chosenSpawns) {
-                double dx = px - other[0];
-                double dy = py - other[1];
-                double dz = pz - other[2];
-                if (dx * dx + dy * dy + dz * dz < minSeparationSq) {
-                    tooClose = true;
-                    break;
-                }
-            }
-            if (tooClose) continue;
-
-            chosenSpawns.add(new double[]{px, py, pz});
-            level.addParticle(ParticleRegistry.FOG_MIST, true, px, py, pz, 0.0, 0.0, 0.0);
-            fogSpawned++;
-        }
-    }
-/**
- * Spawns a single replacement mist particle out near the player's mist range,
- * used to backfill density when a particle fades early due to being too
- * close/too far. Keeps mist coverage roughly constant instead of thinning
- * out wherever the player walks.
- */
-private static void spawnReplacementMistParticle(ClientLevel level, LocalPlayer player) {
-    if (level == null || player == null) return;
-
-    com.shioh.sengoku.config.SengokuConfig cfg = com.shioh.sengoku.config.SengokuConfig.getInstance();
-    if (!cfg.mistFogParticlesEnabled || !cfg.fogParticlesEnabled) return;
-    if (!com.shioh.sengoku.system.MistWeatherSystem.isMisty(player.level())) return;
-
-    int configuredMax = Math.max(8, Math.min(128, cfg.mistFogMaxRange));
-    final int minRadius = 24;
-    final int maxRadius = Math.max(minRadius + 2, configuredMax);
-
-    double px = player.getX();
-    double pz = player.getZ();
-
-    // Same forward-lead bias as normal spawning, so replacements land ahead
-    // of the player rather than randomly behind.
-    net.minecraft.world.phys.Vec3 velocity = player.getDeltaMovement();
-    double velLen = Math.sqrt(velocity.x * velocity.x + velocity.z * velocity.z);
-    double leadScale = Math.min(10.0D, Math.max(0.0D, velLen * 18.0D));
-    double leadX = velLen > 1.0E-4D ? (velocity.x / velLen) * leadScale : 0.0D;
-    double leadZ = velLen > 1.0E-4D ? (velocity.z / velLen) * leadScale : 0.0D;
-    double centerX = px + leadX;
-    double centerZ = pz + leadZ;
-
-    final double nearMin = 20.0D;
-    final double nearMax = Math.max(nearMin + 4.0D, Math.min(maxRadius * 0.6D, 48.0D));
-
-    int attempts = 0;
-    int maxAttempts = 6;
-    while (attempts < maxAttempts) {
-        attempts++;
-        double r = nearMin + (nearMax - nearMin) * Math.sqrt(level.random.nextDouble());
-        double a = level.random.nextDouble() * (Math.PI * 2.0);
-        double spawnX = centerX + Math.cos(a) * r;
-        double spawnZ = centerZ + Math.sin(a) * r;
-
-        int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
-            (int) Math.floor(spawnX), (int) Math.floor(spawnZ));
-        BlockPos groundCheck = new BlockPos((int) Math.floor(spawnX), surfaceY - 1, (int) Math.floor(spawnZ));
-        net.minecraft.world.level.block.state.BlockState groundState = level.getBlockState(groundCheck);
-        if (groundState.isAir() || !groundState.getFluidState().isEmpty()) {
-            continue; // no solid ground here, try another point
-        }
-
-        double spawnY = surfaceY + level.random.nextDouble() * 4.0;
-        level.addParticle(ParticleRegistry.FOG_MIST, true, spawnX, spawnY, spawnZ, 0.0, 0.0, 0.0);
-        return;
-    }
-    // All attempts failed to find solid ground — silently skip this cycle,
-    // next fade-triggered call will try again.
 }
-
-    private static int getApproxRenderableEntityCount(Minecraft client, ClientLevel level, LocalPlayer player) {
-        int tickNow = player.tickCount;
-        if (tickNow - cachedMistRenderableEntitySampleTick < 20) {
-            return cachedMistRenderableEntityCount;
-        }
-
-        cachedMistRenderableEntitySampleTick = tickNow;
-        int count = 0;
-
-        double renderRangeBlocks = Math.max(8, client.options.getEffectiveRenderDistance()) * 16.0;
-        double renderRangeSq = renderRangeBlocks * renderRangeBlocks;
-
-        try {
-            for (net.minecraft.world.entity.Entity entity : level.entitiesForRendering()) {
-                if (entity == null || entity.isRemoved() || entity == player) continue;
-                if (player.distanceToSqr(entity) > renderRangeSq) continue;
-                count++;
-                if (count >= 400) break; // cap counting cost in extreme scenarios
-            }
-        } catch (Throwable ignored) {
-        }
-
-        cachedMistRenderableEntityCount = count;
-        return count;
-    }
-}
-
-
-
-

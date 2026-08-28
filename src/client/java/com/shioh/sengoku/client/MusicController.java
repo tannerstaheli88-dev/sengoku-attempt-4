@@ -45,6 +45,8 @@ public class MusicController {
     private static int checkCooldown = 0;
     private static int fadeCooldown = 0;
 private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
+    private static final int DEEP_DARK_EXIT_PADDING = 32;
+    private static final int RUINS_EXIT_PADDING = 32;
     private static final int JUKEBOX_SILENCE_TICKS = 7 * 60 * 20; // 7 minutes
     private static BlockPos trackedJukeboxPos = null;
     private static int jukeboxSilenceTicksRemaining = 0;
@@ -96,6 +98,10 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
     private static int resumeRetryTimer = 0;
     private static final int RESUME_RETRY_INTERVAL = 20; // ticks between attempts
     private static int fadeInTicksRemaining = 0;
+
+    // Crossfade state for same-category track replays (e.g. combat tracks looping/resetting)
+    private static FadingMusicInstance previousMusicInstance = null;
+    private static int previousFadeTicksRemaining = 0;
     
     // Volume fade state
     private static float originalMusicVolume = -1.0f;
@@ -732,8 +738,8 @@ LocalPlayer player = client.player;
                         replayTicks = REPLAY_INTERVAL; break;
                 }
                 double seconds = replayTicks / 20.0;
-                try { sengokuFabric.LOGGER.info("[Music] Replay timer expired after {}s ({} ticks) for category {}; playing next track", seconds, replayTicks, currentCategory); } catch (Throwable ignored) {}
-                playMusicForCategory(client, currentCategory);
+                try { sengokuFabric.LOGGER.info("[Music] Replay timer expired after {}s ({} ticks) for category {}; crossfading into next track", seconds, replayTicks, currentCategory); } catch (Throwable ignored) {}
+                crossfadeReplayCategory(client, currentCategory);
             }
         }
 
@@ -904,6 +910,17 @@ LocalPlayer player = client.player;
             }
         }
 
+        // Crossfade countdown: tick down and stop the outgoing track once its fade completes
+        if (previousMusicInstance != null) {
+            if (previousFadeTicksRemaining > 0) {
+                previousFadeTicksRemaining--;
+            }
+            if (previousFadeTicksRemaining <= 0) {
+                try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
+                previousMusicInstance = null;
+            }
+        }
+
         // Fade-in countdown; once complete, return to normal start volume behaviour
         if (isFadingIn) {
             if (--fadeInTicksRemaining <= 0) {
@@ -942,6 +959,26 @@ private static boolean isWithinJukeboxRadius(BlockPos pos, BlockPos jukeboxPos) 
         return Math.abs(pos.getX() - jukeboxPos.getX()) <= JUKEBOX_DETECT_RADIUS
                 && Math.abs(pos.getY() - jukeboxPos.getY()) <= JUKEBOX_DETECT_RADIUS
                 && Math.abs(pos.getZ() - jukeboxPos.getZ()) <= JUKEBOX_DETECT_RADIUS;
+    }
+
+    private static boolean isNearBiome(Level level, BlockPos pos, java.util.function.Predicate<String> biomePathMatch, int padding) {
+        try {
+            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> here = level.getBiome(pos);
+            String hereLoc = here.unwrapKey().map(k -> k.location().getPath()).orElse(null);
+            if (hereLoc != null && biomePathMatch.test(hereLoc)) return true;
+
+            int[][] offsets = new int[][] {
+                {padding, 0}, {-padding, 0}, {0, padding}, {0, -padding},
+                {padding, padding}, {padding, -padding}, {-padding, padding}, {-padding, -padding}
+            };
+            for (int[] off : offsets) {
+                BlockPos sample = pos.offset(off[0], 0, off[1]);
+                net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> holder = level.getBiome(sample);
+                String loc = holder.unwrapKey().map(k -> k.location().getPath()).orElse(null);
+                if (loc != null && biomePathMatch.test(loc)) return true;
+            }
+        } catch (Throwable ignored) {}
+        return false;
     }
 
     // Scans for a playing jukebox once per second. Starts a 7-minute silence timer on
@@ -1134,31 +1171,13 @@ private static boolean isWithinJukeboxRadius(BlockPos pos, BlockPos jukeboxPos) 
         
 
         
-        // Priority 3: Deep Dark biome (overrides deep underground)
-        try {
-            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biomeHolder = level.getBiome(pos);
-            net.minecraft.resources.ResourceLocation biomeLoc = biomeHolder.unwrapKey()
-                .map(key -> key.location())
-                .orElse(null);
-            if (biomeLoc != null && "deep_dark".equals(biomeLoc.getPath())) {
-                return Category.DEEP_DARK;
-            }
-        } catch (Throwable ignored) {}
+        // Priority 3: Deep Dark biome (overrides deep underground) — with exit hysteresis
+        boolean currentlyDeepDark = currentCategory == Category.DEEP_DARK;
+        if (isNearBiome(level, pos, path -> "deep_dark".equals(path), currentlyDeepDark ? DEEP_DARK_EXIT_PADDING : 0)) {
+            return Category.DEEP_DARK;
+        }
 
-        // Priority 4: Ruins (desert) - night only, surface only (must be able to see sky)
-        // Move this check above the underground checks to ensure surface desert ruins
-        // are detected correctly (requires exposure to sky and night time).
         boolean canSeeSky = level.canSeeSky(pos);
-        try {
-            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biomeHolder3 = level.getBiome(pos);
-            net.minecraft.resources.ResourceLocation biomeLoc3 = biomeHolder3.unwrapKey()
-                .map(key -> key.location())
-                .orElse(null);
-            if (biomeLoc3 != null && biomeLoc3.getPath().toLowerCase().contains("desert")) {
-                try { sengokuFabric.LOGGER.debug("[Music] Ruins detected at biome {} (dayTime={}, isDay={})", biomeLoc3, dayTime, isDay); } catch (Throwable ignored) {}
-                return Category.RUINS;
-            }
-        } catch (Throwable ignored) {}
         
         // Absolute Y-based logic + sky visibility:
         // Y < 0 AND not exposed to sky => deep underground
@@ -1194,16 +1213,11 @@ if (!canSeeSky) {
     }
 }
 
-        // Priority: Ruins (desert) - night only, surface only (must be able to see sky)
-        try {
-            net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biomeHolder3 = level.getBiome(pos);
-            net.minecraft.resources.ResourceLocation biomeLoc3 = biomeHolder3.unwrapKey()
-                .map(key -> key.location())
-                .orElse(null);
-            if (biomeLoc3 != null && biomeLoc3.getPath().toLowerCase().contains("desert") && !isDay) {
-                return Category.RUINS;
-            }
-        } catch (Throwable ignored) {}
+        // Priority: Ruins (desert) - day only, surface only — with exit hysteresis
+        boolean currentlyRuins = currentCategory == Category.RUINS;
+        if (isDay && isNearBiome(level, pos, path -> path.toLowerCase().contains("desert"), currentlyRuins ? RUINS_EXIT_PADDING : 0)) {
+            return Category.RUINS;
+        }
 
         // Priority 5: Castle music (server-synced). Similar to village, prefer daytime; holds briefly.
         if (isDay && !isInRaid) {
@@ -1230,6 +1244,38 @@ if (!canSeeSky) {
             return Category.DAY;
         } else {
             return Category.NIGHT;
+        }
+    }
+
+    // Crossfades from the currently-playing track into a fresh instance of the same category,
+    // instead of hard-cutting. The old track fades out over FADE_OUT_TICKS while the new one
+    // fades in over FADE_IN_TICKS, overlapping ("playing on top of") the old one.
+    private static void crossfadeReplayCategory(Minecraft client, Category category) {
+        if (isYukiSuppressed()) {
+            try { sengokuFabric.LOGGER.info("[Music][DEBUG] Suppressed by Yuki Onna; not crossfading category {}", category); } catch (Throwable ignored) {}
+            return;
+        }
+
+        // Move the current instance into "previous" and start fading it out.
+        if (currentMusicInstance != null && currentMusicInstance.isPlaying()) {
+            // If a prior crossfade-out hadn't finished yet, cut it now to avoid stacking tracks.
+            if (previousMusicInstance != null) {
+                try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
+            }
+            previousMusicInstance = currentMusicInstance;
+            previousMusicInstance.setTargetVolume(0.01f, FADE_OUT_TICKS);
+            previousFadeTicksRemaining = FADE_OUT_TICKS;
+        }
+
+        // Detach so playMusicForCategory() below doesn't stop it via the currentMusicInstance check.
+        currentMusicInstance = null;
+
+        // Start the new instance fading in on top of the outgoing one.
+        isFadingIn = true;
+        fadeInTicksRemaining = FADE_IN_TICKS;
+        playMusicForCategory(client, category);
+        if (currentMusicInstance != null) {
+            currentMusicInstance.setTargetVolume(1.0f, FADE_IN_TICKS);
         }
     }
 
@@ -1417,6 +1463,10 @@ if (!canSeeSky) {
         if (currentMusicInstance != null) {
             try { client.getSoundManager().stop(currentMusicInstance); } catch (Throwable ignored) {}
             currentMusicInstance = null;
+        }
+        if (previousMusicInstance != null) {
+            try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
+            previousMusicInstance = null;
         }
     }
 

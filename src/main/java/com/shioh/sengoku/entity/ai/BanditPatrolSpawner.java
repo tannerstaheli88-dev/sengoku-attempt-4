@@ -152,7 +152,7 @@ public class BanditPatrolSpawner implements CustomSpawner {
     }
     private int spawnPatrol(ServerLevel level, BlockPos pos, RandomSource random, net.minecraft.world.entity.player.Player nearPlayer) {
         // 5% chance for a solo elite ronin patrol once the player has diamond armor
-        if (hasCoverMeUnlockNearby(level, pos, nearPlayer) && random.nextFloat() < 0.05f) {
+        if (hasCoverMeUnlockNearby(level, pos, nearPlayer) && random.nextFloat() < 0.25f) {
             return spawnEliteRoninPatrol(level, pos, random);
         }
 

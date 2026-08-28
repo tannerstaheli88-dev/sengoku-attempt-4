@@ -41,7 +41,7 @@ public class KunaiItem extends Item {
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
         if (entity instanceof Player player) {
             int chargeTime = this.getUseDuration(stack, entity) - timeLeft;
-            if (chargeTime < 10) {
+            if (chargeTime < 3) {
                 return;
             }
             
@@ -53,7 +53,7 @@ public class KunaiItem extends Item {
                 kunai.setOwner(player);
                 
                 // Calculate throw power (1.0 to 2.5 based on charge time)
-                float power = Math.min(chargeTime / 20.0F, 1.0F);
+                float power = Math.min(chargeTime / 80.0F, 1.0F);
                 float velocity = power * 2.5F;
                 
                 // Shoot the kunai

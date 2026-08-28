@@ -36,8 +36,7 @@
     ],
     [
       "minecraft:lake_lava_underground",
-      "minecraft:lake_lava_surface",
-      "shioh:terrain/base_mangrove_swamp_forest"
+      "minecraft:lake_lava_surface"
     ],
     [
       "minecraft:amethyst_geode"
@@ -82,7 +81,6 @@
       "minecraft:disk_clay",
       "minecraft:disk_gravel",
 	  "shioh:terrain/desert_edge",
-      "shioh:terrain/badlands_edge",
       "sengoku:iron_sand_in_river"
     ],
     [],
@@ -104,7 +102,6 @@
 	  "shioh:foliage/trees/transition/maple",
 	  "shioh:misc/mossy_rocks",
 	  "shioh:misc/stone_pillars",
-      "shioh:foliage/grass/patch_tall_grass_2",
       "shioh:foliage/trees/secondary/forest_birch_grove",
       "shioh:foliage/trees/secondary/forest_pine",
       "shioh:foliage/trees/secondary/forest_montane",

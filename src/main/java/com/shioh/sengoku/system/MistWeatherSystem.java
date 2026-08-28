@@ -3,6 +3,10 @@ package com.shioh.sengoku.system;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerPlayer;
+import com.shioh.sengoku.config.SengokuConfig;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -18,9 +22,13 @@ public class MistWeatherSystem {
         int mistDuration = 0;
         boolean isMisty = false;
         boolean wasRaining = false;
+        final java.util.Set<java.util.UUID> mistBlindedPlayers = new java.util.HashSet<>();
     }
 
     private static final Map<String, MistState> STATES = new HashMap<>();
+
+    private static final int BLINDNESS_REFRESH_INTERVAL = 80; // reapply every 4s, well under the 100-tick duration
+    private static int globalTickCounter = 0;
 
     private static String levelKey(ServerLevel level) {
         // Include server identity so one world's state never affects another world loaded later.
@@ -32,14 +40,14 @@ public class MistWeatherSystem {
     private static MistState getOrCreateState(ServerLevel level) {
         return STATES.computeIfAbsent(levelKey(level), key -> new MistState());
     }
-    
+
     /**
      * Server tick - called every tick on server side
      */
     public static void serverTick(ServerLevel level) {
         MistState state = getOrCreateState(level);
         boolean isRaining = level.isRaining();
-        
+
         // Detect rain ending
         if (state.wasRaining && !isRaining && !state.isMisty) {
             // Rain just stopped - start mist immediately 40% of the time
@@ -49,19 +57,50 @@ public class MistWeatherSystem {
                 state.mistDuration = 6000 + random.nextInt(6000); // 5-10 minutes
             }
         }
-        
+
         // Update mist duration
         if (state.isMisty && state.mistDuration > 0) {
             state.mistDuration--;
-            
+
             if (state.mistDuration == 0) {
                 // End mist
                 state.isMisty = false;
             }
         }
-        
+
         // Track rain state for next tick
         state.wasRaining = isRaining;
+
+        // Apply hidden BLINDNESS once per mist event, and only remove the copy
+        // WE applied — never strip blindness a player earned from an Illusioner,
+        // potion, etc. Ownership is tracked per-level via mistBlindedPlayers.
+for (ServerPlayer player : level.players()) {
+    java.util.UUID id = player.getUUID();
+
+    // Only apply hidden blindness when Distant Horizons fog mode is enabled.
+    if (state.isMisty && SengokuConfig.getInstance().mistDistantHorizonsMode) {
+
+        if (!player.hasEffect(MobEffects.BLINDNESS)) {
+            player.addEffect(new MobEffectInstance(
+                MobEffects.BLINDNESS,
+                state.mistDuration + 100,
+                0,
+                false,
+                false,
+                false
+            ));
+
+            state.mistBlindedPlayers.add(id);
+        }
+
+    } else if (state.mistBlindedPlayers.remove(id)) {
+
+        // Remove only the blindness we applied.
+        if (player.hasEffect(MobEffects.BLINDNESS)) {
+            player.removeEffect(MobEffects.BLINDNESS);
+        }
+    }
+}
     }
 
     /**
@@ -80,7 +119,7 @@ public class MistWeatherSystem {
         // Client-side fallback for integrated-server rendering paths.
         return isMisty();
     }
-    
+
     /**
      * Check if mist weather is currently active
      */
@@ -104,7 +143,7 @@ public class MistWeatherSystem {
         }
         return getMistDuration();
     }
-    
+
     /**
      * Get remaining mist duration in ticks
      */
@@ -126,7 +165,7 @@ public class MistWeatherSystem {
         state.isMisty = true;
         state.mistDuration = Math.max(1, duration);
     }
-    
+
     /**
      * Force start mist weather (for testing/commands)
      */
@@ -153,7 +192,7 @@ public class MistWeatherSystem {
         state.isMisty = false;
         state.mistDuration = 0;
     }
-    
+
     /**
      * Force stop mist weather
      */

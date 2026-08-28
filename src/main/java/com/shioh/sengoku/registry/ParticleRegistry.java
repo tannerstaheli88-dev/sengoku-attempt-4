@@ -46,6 +46,33 @@ public class ParticleRegistry {
             "flowing_leaves",
             new SimpleParticleType(false) {}
     );
+    public static final SimpleParticleType BUTTERFLY_YELLOW = register(
+        "butterfly_yellow",
+        new SimpleParticleType(false) {}
+);
+    public static final SimpleParticleType BUTTERFLY_ORANGE = register(
+        "butterfly_orange",
+        new SimpleParticleType(false) {}
+);
+
+public static final SimpleParticleType BUTTERFLY_BLACK = register(
+        "butterfly_black",
+        new SimpleParticleType(false) {}
+);
+public static final SimpleParticleType MOTH = register(
+        "moth",
+        new SimpleParticleType(false) {}
+);
+
+public static final SimpleParticleType BUTTERFLY_BLUE = register(
+        "butterfly_blue",
+        new SimpleParticleType(false) {}
+);
+
+public static final SimpleParticleType FIREFLY = register(
+        "firefly", 
+        new SimpleParticleType(false) {}
+);
 
 private static <T extends ParticleType<?>> T register(String name, T type) {
     return Registry.register(
@@ -54,6 +81,7 @@ private static <T extends ParticleType<?>> T register(String name, T type) {
             type
     );
 }
+
 
 
     public static void init() {
