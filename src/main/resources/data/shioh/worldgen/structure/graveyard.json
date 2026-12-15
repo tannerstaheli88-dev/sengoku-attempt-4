@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "biomes": "#shioh:has_structure/shrine",
   "spawn_overrides": {},
-  "start_pool": "shioh:cemetery/shrine/graveyard",
+  "start_pool": "shioh:cemetery/cemetery",
   "size": 3,
   "step": "surface_structures",
   "terrain_adaptation": "beard_box",

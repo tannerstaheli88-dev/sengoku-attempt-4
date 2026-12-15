@@ -11,6 +11,8 @@
     "minecraft:sparse_jungle",
     "minecraft:beach",
     "minecraft:meadow",
+	"sengoku:serotinal_plains",
+	"sengoku:prevernal_meadow",
     {
       "id": "sengoku:kerria_field",
       "required": false

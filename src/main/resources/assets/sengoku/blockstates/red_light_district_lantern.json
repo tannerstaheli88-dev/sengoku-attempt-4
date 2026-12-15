@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "sengoku:block/red_light_district_lantern", "x": 90, "y": 90 },
+    "axis=y": { "model": "sengoku:block/red_light_district_lantern" },
+    "axis=z": { "model": "sengoku:block/red_light_district_lantern", "x": 90 }
+  }
+}

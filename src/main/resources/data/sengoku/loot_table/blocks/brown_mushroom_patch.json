@@ -1,0 +1,104 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:brown_mushroom",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "north": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "east": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "south": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "west": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "up": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "down": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "count": "2" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 2.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "count": "3" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 3.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:brown_mushroom_patch", "properties": { "count": "4" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": -1.0
+            },
+            {
+              "function": "minecraft:limit_count",
+              "limit": { "min": 1.0 }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sengoku:blocks/brown_mushroom_patch"
+}

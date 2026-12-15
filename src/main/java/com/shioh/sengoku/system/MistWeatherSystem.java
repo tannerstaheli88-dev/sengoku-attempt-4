@@ -5,6 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerPlayer;
 import com.shioh.sengoku.config.SengokuConfig;
+import com.shioh.sengoku.registry.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
@@ -76,6 +77,16 @@ public class MistWeatherSystem {
         // potion, etc. Ownership is tracked per-level via mistBlindedPlayers.
 for (ServerPlayer player : level.players()) {
     java.util.UUID id = player.getUUID();
+
+    // Hidden marker effect that the Nuit mist skybox checks for
+    if (state.isMisty) {
+        MobEffectInstance mist = player.getEffect(ModEffects.MIST);
+        if (mist == null || mist.getDuration() < 40) {
+            player.addEffect(new MobEffectInstance(ModEffects.MIST, 100, 0, false, false, false));
+        }
+    } else if (player.hasEffect(ModEffects.MIST)) {
+        player.removeEffect(ModEffects.MIST);
+    }
 
     // Only apply hidden blindness when Distant Horizons fog mode is enabled.
     if (state.isMisty && SengokuConfig.getInstance().mistDistantHorizonsMode) {

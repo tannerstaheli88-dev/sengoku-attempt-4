@@ -10,6 +10,7 @@ import com.shioh.sengoku.block.TatamiMatBlock;
 import com.shioh.sengoku.block.ShojiTripleDoorBlock;
 import com.shioh.sengoku.block.VoidAirBlock;
 import com.shioh.sengoku.block.CoarseFarmlandBlock;
+import com.shioh.sengoku.block.BambooLeavesBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -19,6 +20,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.GlowLichenBlock;
+import net.minecraft.world.level.material.PushReaction;
+import com.shioh.sengoku.block.YakoTakeBlock;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.SoundType;
@@ -65,6 +69,12 @@ public class SengokuBlocks {
     public static Block WEEPING_BLOSSOM_LEAVES;
     public static Block GINKGO_LEAVES;
     public static Block MAPLE_LEAVES;
+    public static Block BAMBOO_LEAVES;
+    public static Block AUTUMNAL_BAMBOO_LEAVES;
+    // Petals (pink petals copies)
+    public static Block WHITE_PETALS;
+    public static Block RED_PETALS;
+    public static Block YELLOW_PETALS;
     // Vines
     public static Block WEEPING_WILLOW_VINES;
     public static Block MANGROVE_VINES;
@@ -110,9 +120,26 @@ public class SengokuBlocks {
     public static Block SHIDE;
     // Straw ornament (wall-mounted decoration placed by wheat)
     public static Block STRAW_ORNAMENT;
+    // Shimekazari (wall-mounted straw rope decoration, has its own item)
+    public static Block SHIMEKAZARI;
+    // Shinkyo (sacred mirror, single thin block)
+    public static Block SHINKYO;
     
     // Void Air (behaves like air but treated as structure void in world gen)
     public static Block VOID_AIR;
+
+    // Yako Take cap block (huge-mushroom-style, glowing)
+    public static Block YAKO_TAKE_BLOCK;
+
+    // Red Light District Lantern (froglight clone)
+    public static Block RED_LIGHT_DISTRICT_LANTERN;
+
+    // Vanilla-mushroom multiface patches (no item; use the vanilla mushroom items)
+    public static Block RED_MUSHROOM_PATCH;
+    public static Block BROWN_MUSHROOM_PATCH;
+
+    // Glow Shroom (multiface, spreads/bonemeals like glow lichen)
+    public static Block YAKO_TAKE;
 
     public static void init() {
         // Register Shoji sets per wood in the order: panels -> single doors -> double doors
@@ -297,6 +324,18 @@ AUTUMNAL_MANGROVE_LEAVES = register("autumnal_mangrove_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.TERRACOTTA_YELLOW)));
         MAPLE_LEAVES = register("maple_leaves",
             new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_RED)));
+        BAMBOO_LEAVES = register("bamboo_leaves",
+            new BambooLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.PLANT)));
+        AUTUMNAL_BAMBOO_LEAVES = register("autumnal_bamboo_leaves",
+            new BambooLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES).mapColor(MapColor.COLOR_ORANGE)));
+
+        // Petals (behave like vanilla pink petals)
+        WHITE_PETALS = register("white_petals",
+            new net.minecraft.world.level.block.PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).mapColor(MapColor.WARPED_WART_BLOCK)));
+        RED_PETALS = register("red_petals",
+            new net.minecraft.world.level.block.PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).mapColor(MapColor.COLOR_RED)));
+        YELLOW_PETALS = register("yellow_petals",
+            new net.minecraft.world.level.block.PinkPetalsBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.PINK_PETALS).mapColor(MapColor.GOLD)));
 
         // Weeping Willow Vines (behaves like vanilla vines)
         WEEPING_WILLOW_VINES = register("weeping_willow_vines",
@@ -484,6 +523,51 @@ AUTUMNAL_MANGROVE_LEAVES = register("autumnal_mangrove_leaves",
             .lightLevel(state -> state.getValue(com.shioh.sengoku.block.StoneLanternBlock.LIT) ? 15 : 0)
             .sound(SoundType.STONE)));
 
+    // Glow Shroom (glow lichen behavior via vanilla GlowLichenBlock, mushroom sounds)
+    YAKO_TAKE = register("yako_take",
+        new com.shioh.sengoku.block.YakoTakeBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_CYAN)
+            .replaceable()
+            .noCollission()
+            .strength(0.2F)
+            .sound(SoundType.FUNGUS)
+            .lightLevel(com.shioh.sengoku.block.YakoTakeBlock::lightLevel)
+            .emissiveRendering((state, level, pos) -> true)
+            .pushReaction(PushReaction.DESTROY)));
+
+    // Yako Take cap block (HugeMushroomBlock: six face booleans, cap vs pores)
+    YAKO_TAKE_BLOCK = register("yako_take_block",
+        new net.minecraft.world.level.block.HugeMushroomBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.RED_MUSHROOM_BLOCK)
+            .mapColor(MapColor.COLOR_CYAN)
+            .lightLevel(state -> 15)
+            .emissiveRendering((state, level, pos) -> true)));
+
+    // Red Light District Lantern (copy of the froglights, red map color)
+    RED_LIGHT_DISTRICT_LANTERN = register("red_light_district_lantern",
+        new net.minecraft.world.level.block.RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OCHRE_FROGLIGHT)
+            .mapColor(MapColor.COLOR_RED)));
+
+    // Red / brown mushroom patches (multiface, stack to 4, no glow, no item of their own)
+    RED_MUSHROOM_PATCH = registerBlockOnly("red_mushroom_patch",
+        new com.shioh.sengoku.block.MushroomPatchBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_RED)
+            .replaceable()
+            .noCollission()
+            .strength(0.2F)
+            .sound(SoundType.GRASS)
+            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY),
+            net.minecraft.world.item.Items.RED_MUSHROOM));
+    BROWN_MUSHROOM_PATCH = registerBlockOnly("brown_mushroom_patch",
+        new com.shioh.sengoku.block.MushroomPatchBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_BROWN)
+            .replaceable()
+            .noCollission()
+            .strength(0.2F)
+            .sound(SoundType.GRASS)
+            .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY),
+            net.minecraft.world.item.Items.BROWN_MUSHROOM));
+    com.shioh.sengoku.block.MushroomPatchBlock.registerStacking();
+
     // Shide (wall-mounted paper streamer decoration, placed by rabbit's foot)
     SHIDE = registerBlockOnly("shide",
         new com.shioh.sengoku.block.ShideBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_BANNER)
@@ -497,6 +581,37 @@ AUTUMNAL_MANGROVE_LEAVES = register("autumnal_mangrove_leaves",
             .strength(0.1F)
             .noCollission()
             .sound(paperSound)));
+
+    // Shinkyo (sacred mirror) - thin glass-like plate, own item
+    SHINKYO = register("shinkyo",
+        new com.shioh.sengoku.block.ShinkyoBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+            .strength(0.3F)
+            .noOcclusion()
+            .sound(SoundType.COPPER)));
+
+    // Shimekazari (wall-mounted straw rope decoration) - uses register() so it gets its own BlockItem
+    SHIMEKAZARI = register("shimekazari",
+        new com.shioh.sengoku.block.ShimekazariBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HAY_BLOCK)
+            .strength(0.1F)
+            .noCollission()
+            .sound(SoundType.GRASS)
+            .pushReaction(PushReaction.DESTROY)));
+
+    // === Compostables (added once registration is finished) ===
+    net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> {
+        var compost = net.fabricmc.fabric.api.registry.CompostingChanceRegistry.INSTANCE;
+        for (Block plant : new Block[] {
+                WHITE_PETALS, RED_PETALS, YELLOW_PETALS,
+                BLOODGOOD_LEAVES, WEEPING_WILLOW_LEAVES, WEEPING_BLOSSOM_LEAVES,
+                GINKGO_LEAVES, MAPLE_LEAVES, BAMBOO_LEAVES, AUTUMNAL_BAMBOO_LEAVES,
+                AUTUMNAL_OAK_LEAVES, AUTUMNAL_BIRCH_LEAVES, AUTUMNAL_BLACK_PINE_LEAVES,
+                AUTUMNAL_DARK_CEDAR_LEAVES, AUTUMNAL_KEYAKI_LEAVES, AUTUMNAL_KISO_LEAVES,
+                AUTUMNAL_MANGROVE_LEAVES }) {
+            compost.add(plant.asItem(), 0.3F);
+        }
+        compost.add(YAKO_TAKE.asItem(), 0.65F);
+        compost.add(YAKO_TAKE_BLOCK.asItem(), 0.85F);
+    });
 
     // Void Air (behaves like air but treated as structure void during world generation)
     // No item - cannot be obtained or placed by players, intended for WorldEdit use

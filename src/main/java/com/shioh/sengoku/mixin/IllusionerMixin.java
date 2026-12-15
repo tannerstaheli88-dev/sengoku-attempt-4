@@ -153,8 +153,16 @@ if (!self.level().isClientSide && !this.sengoku$eliteInitialized) {
         this.sengoku$wasCastingLastTick = castingNow;
     }
 
-    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true, require = 0)
-    private void sengoku$ambientOnlyInCombat(CallbackInfoReturnable<SoundEvent> cir) {
+    @Inject(method = "performSpellCasting", at = @At("HEAD"), cancellable = true, require = 0)
+    private void sengoku$maybeSkipMirrorSpell(CallbackInfo ci) {
+        Illusioner self = (Illusioner)(Object)this;
+        if (self.getRandom().nextFloat() >= 0.10F) {
+            // Fizzle: skip the actual mirror/blindness effect this cast
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "getAmbientSound", at = @At("HEAD"), cancellable = true, require = 0)    private void sengoku$ambientOnlyInCombat(CallbackInfoReturnable<SoundEvent> cir) {
         Illusioner self = (Illusioner)(Object)this;
         var target = self.getTarget();
         if (target == null || !target.isAlive()) {

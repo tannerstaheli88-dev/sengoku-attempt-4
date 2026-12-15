@@ -21,7 +21,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.jungle"
     },
-    "sky_color": 7842047,
+    "sky_color": 7907327,
 	"foliage_color": 4812847,
 	"grass_color": 10337357,
     "water_color": 2459040,
@@ -30,11 +30,11 @@
   "features": [
     [],
     [
-      "shioh:terrain/replace_stone_to_deepslate",
 	  "shioh:terrain/replace_grass_to_podzol",
       "shioh:misc/boulders"
     ],
     [
+      "shioh:misc/mossyboulders",
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
     ],
@@ -84,13 +84,23 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
 	  "shioh:foliage/trees/transition/yellow_giant",
 	  "shioh:foliage/trees/transition/grove"
     ],
     [
+	  "shioh:foliage/grass/patch_mushroom",
+	  "shioh:misc/yako_take_patch",
+	  "shioh:misc/yako_take_log",
+      "shioh:misc/lichen",
+      "shioh:misc/lichen_log",
+	  "shioh:foliage/bushes/bushes_forest",
       "minecraft:glow_lichen",
+	  "shioh:misc/mossy_stone_pillars",
 	  "shioh:foliage/trees/bamboo/bamboo_patches",
 	  "shioh:foliage/grass/patch_silver_grass_jungle",
+	  "shioh:foliage/trees/transition/swamp",
       "minecraft:bamboo_light",
 	  "minecraft:small_azalea",
       "shioh:foliage/trees/jungle/jungle",
@@ -102,12 +112,18 @@
       "minecraft:patch_grass_jungle",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
+	  "shioh:misc/shiitake_patch_large",
+	  "shioh:misc/red_take_patch_large",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_melon"
     ],
     [
+	  "shioh:foliage/misc/mushroom_disks",
       "minecraft:freeze_top_layer",
+      "shioh:foliage/grass/grass_forest",
 	  "shioh:misc/snowy/layer/lite/first",
       "shioh:misc/snowy/layer/lite/second",
       "shioh:misc/snowy/layer/lite/third"

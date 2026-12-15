@@ -706,6 +706,7 @@ public class sengokuFabric implements ModInitializer {
         LOGGER.info("✓ Baby zombie mount optimizer registered (expected +5-10 FPS)");
 
         // --- Custom Structure Types ---
+        com.shioh.sengoku.worldgen.ModDensityFunctionTypes.init();
         com.shioh.sengoku.worldgen.ModStructureTypes.init();
 
         // --- Custom Structure Pool Elements ---

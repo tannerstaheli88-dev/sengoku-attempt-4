@@ -23,7 +23,7 @@
     },
     "foliage_color": 12355897,
     "grass_color": 16765810,
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "water_color": 1864032,
     "water_fog_color": 1864032
   },
@@ -82,6 +82,7 @@
     [
 	  "shioh:foliage/grass/suzuki_field_transition",
       "minecraft:glow_lichen",
+	  "shioh:foliage/trees/transition/swamp",
       "shioh:foliage/grass/flower_red",
       "minecraft:patch_grass_plain",
       "minecraft:brown_mushroom_normal",

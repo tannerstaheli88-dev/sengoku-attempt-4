@@ -84,6 +84,11 @@ public final class ButterflyParticleSpawner {
     }
 
     private static void trySpawn(ClientLevel level, LocalPlayer player) {
+        // no new butterflies or moths during rain or thunderstorms
+        if (level.isRaining()) {
+            return;
+        }
+
         if (!isButterflyDayActive(level)) {
             return;
         }

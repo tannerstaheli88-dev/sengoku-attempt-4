@@ -22,7 +22,7 @@
     },
     "argument2": {
       "type": "minecraft:add",
-      "argument1": "shioh:overworld/depth",
+      "argument1": { "type": "minecraft:add", "argument1": "shioh:overworld/depth", "argument2": "shioh:overworld/peak_relief" },
       "argument2": {
         "type": "minecraft:mul",
         "argument1": "minecraft:overworld/jaggedness",

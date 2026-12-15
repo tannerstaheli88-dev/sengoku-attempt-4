@@ -13,7 +13,7 @@
           {
             "if_true": {
               "type": "minecraft:matching_blocks",
-              "blocks": "minecraft:smooth_basalt"
+              "blocks": "minecraft:stone"
             },
             "then": {
               "type": "minecraft:simple_state_provider",
@@ -47,7 +47,7 @@
             "then": {
               "type": "minecraft:simple_state_provider",
               "state": {
-                "Name": "minecraft:smooth_basalt"
+                "Name": "minecraft:stone"
               }
             }
           }
@@ -82,7 +82,7 @@
             "predicates": [
               {
                 "type": "minecraft:matching_blocks",
-                "blocks": "minecraft:smooth_basalt"
+                "blocks": "minecraft:stone"
               },
               {
                 "type": "minecraft:any_of",
@@ -129,7 +129,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -140,7 +140,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -151,7 +151,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -162,7 +162,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -173,7 +173,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -184,7 +184,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -195,7 +195,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -206,7 +206,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   },
                   {
@@ -217,7 +217,7 @@
                       0
                     ],
                     "blocks": [
-                      "minecraft:smooth_basalt"
+                      "minecraft:stone"
                     ]
                   }
                 ]

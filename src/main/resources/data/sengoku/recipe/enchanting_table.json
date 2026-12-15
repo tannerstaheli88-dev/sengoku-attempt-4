@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tutorial",
+  "key": {
+    "#": {
+      "item": "minecraft:obsidian"
+    },
+    "B": {
+      "item": "minecraft:book"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "pattern": [
+    " B ",
+    "D#D",
+    "###"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "pages": [
+          "{\"text\":\"Recipe is now Wooden Planks instead of Obsidian and Echo Beads instead of Diamonds. I did this to encourage enchanting items earlier in the game.\"}",
+          "{\"text\":\"Echo Beads can be found in the Ancient Monastary structure in the Deep Dark.\"}",
+		  "{\"text\":\"If you're scared of that biome they can also be dug up from suspicious gravel from the Kofun Tombs (Small stone pagodas on the surface that go underground) .\"}",
+		  "{\"text\":\"Also reminder that Shinto Decorative blocks such as Shides, Bells, Potted Plants, Saisen Boxes and Candles can be used to power enchanting tables rather than just bookshelves.\"}",
+          "{\"text\":\"Thx for the two diamonds lol.\"}"
+        ],
+        "title": "This recipe has been changed.",
+        "author": "qwik",
+        "generation": 0
+      }
+    }
+  }
+}

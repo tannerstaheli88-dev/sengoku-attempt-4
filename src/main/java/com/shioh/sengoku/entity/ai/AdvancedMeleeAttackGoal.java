@@ -53,11 +53,11 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private int windupTotal = 0;
     // Keep at least a 1-tick lead so the sweep telegraph can precede the hit consistently.
     private static final int WINDUP_MIN = 1;
-    private static final int WINDUP_MAX = 14;
+    private static final int WINDUP_MAX = 8;
     private static final int SWEEP_LEAD_TICKS = 6;
     // Randomized attack behavior
     private boolean feint = false;
-    private static final float QUICK_ATTACK_CHANCE = 0.12F; // small chance for fast strike
+    private static final float QUICK_ATTACK_CHANCE = 0.22F; // small chance for fast strike
     private static final float FEINT_CHANCE = 0.0F; // chance to feint instead of committing, probably a stupid idea and may remove it
 
     private int retreatTicks = 0;
@@ -75,24 +75,24 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private boolean openingSmokeBombPending = false;
     private static final int MAX_CHAIN = 3; // up to 3 attacks in a chain
     private static final int GENERIC_COMBO_FOLLOWUPS_MIN = 1;
-    private static final int GENERIC_COMBO_FOLLOWUPS_MAX = 4;
-    private static final int GENERIC_CHAIN_WINDUP_MIN = 14;
-    private static final int GENERIC_CHAIN_WINDUP_MAX = 20;
+    private static final int GENERIC_COMBO_FOLLOWUPS_MAX = 2;
+    private static final int GENERIC_CHAIN_WINDUP_MIN = 3;
+    private static final int GENERIC_CHAIN_WINDUP_MAX = 8;
     private static final double MIN_STRIKE_REACH = 2.25D;
     private static final double STRIKE_REACH_PADDING = 0.75D;
-    private static final int COOLDOWN_MIN = 5;
-    private static final int COOLDOWN_MAX = 10;
+    private static final int COOLDOWN_MIN = 4;
+    private static final int COOLDOWN_MAX = 8;
     // Increased cooldown to reduce overlap with ambient/aggro ambient sounds
     private static final int ATTACK_VOICE_COOLDOWN_MIN = 20;
     private static final int ATTACK_VOICE_COOLDOWN_MAX = 100;
     // Ronin baseline (low tier) — kept exactly as originally tuned
     private static final int SAMURAI_COOLDOWN_MIN = 4;
-    private static final int SAMURAI_COOLDOWN_MAX = 8;
+    private static final int SAMURAI_COOLDOWN_MAX = 7;
     // Elevated samurai (Goryo, Takeda, Satomi, Kobayakawa) — more aggressive than Ronin
     private static final int CLAN_SAMURAI_COOLDOWN_MIN = 3;
     private static final int CLAN_SAMURAI_COOLDOWN_MAX = 6;
-    private static final int SHINOBI_LORD_COOLDOWN_MIN = 5;
-    private static final int SHINOBI_LORD_COOLDOWN_MAX = 10;
+    private static final int SHINOBI_LORD_COOLDOWN_MIN = 2;
+    private static final int SHINOBI_LORD_COOLDOWN_MAX = 5;
     private static final int WARLORD_COOLDOWN_MIN = 2;
     private static final int WARLORD_COOLDOWN_MAX = 4;
     private static final int WARLORD_PHASE_TWO_COOLDOWN_MIN = 1;
@@ -112,7 +112,7 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private static final int CLAN_SAMURAI_WINDUP_MIN = 3;
     private static final int CLAN_SAMURAI_WINDUP_MAX = 6;
     private static final int SHINOBI_LORD_WINDUP_MIN = 3;
-    private static final int SHINOBI_LORD_WINDUP_MAX = 7;
+    private static final int SHINOBI_LORD_WINDUP_MAX = 5;
     private static final int WARLORD_WINDUP_MIN = 3;
     private static final int WARLORD_WINDUP_MAX = 5;
     private static final int WARLORD_PHASE_TWO_WINDUP_MIN = 3;
@@ -121,8 +121,8 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private static final int SAMURAI_CHAIN_WINDUP_MAX = 16;
     private static final int CLAN_SAMURAI_CHAIN_WINDUP_MIN = 7;
     private static final int CLAN_SAMURAI_CHAIN_WINDUP_MAX = 11;
-    private static final int SHINOBI_LORD_CHAIN_WINDUP_MIN = 8;
-    private static final int SHINOBI_LORD_CHAIN_WINDUP_MAX = 12;
+    private static final int SHINOBI_LORD_CHAIN_WINDUP_MIN = 6;
+    private static final int SHINOBI_LORD_CHAIN_WINDUP_MAX = 9;
     private static final int WARLORD_CHAIN_WINDUP_MIN = 6;
     private static final int WARLORD_CHAIN_WINDUP_MAX = 9;
     private static final int WARLORD_PHASE_TWO_CHAIN_WINDUP_MIN = 4;
@@ -132,7 +132,7 @@ public class AdvancedMeleeAttackGoal extends Goal {
     private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MIN = 2;
     private static final int CLAN_SAMURAI_CHAIN_FOLLOWUPS_MAX = 3;
     private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MIN = 2;
-    private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MAX = 2;
+    private static final int SHINOBI_LORD_CHAIN_FOLLOWUPS_MAX = 4;
     private static final int WARLORD_CHAIN_FOLLOWUPS_MIN = 3;
     private static final int WARLORD_CHAIN_FOLLOWUPS_MAX = 5;
     private static final double WARLORD_FINISHER_KNOCKBACK_STRENGTH = 1.2D;
@@ -669,7 +669,8 @@ private void handlePressure(LivingEntity target, double dist) {
      * intentionally left less aggressive than Goryo / the clan samurai.
      */
     private boolean isRoninTier() {
-      return mob instanceof RoninEntity;
+      return mob instanceof RoninEntity
+          || (mob instanceof net.minecraft.world.entity.monster.Illusioner && !(mob instanceof ShinobiLordEntity));
     }
 
     private boolean isElite() {
@@ -768,7 +769,7 @@ private int getAttackCooldownMin() {
             return WARLORD_COOLDOWN_MIN;
         }
         if (isUmiNyobo()) {
-            return 3;
+            return WARLORD_COOLDOWN_MIN;
         }
         if (isShinobiLord()) {
             return SHINOBI_LORD_COOLDOWN_MIN;
@@ -798,7 +799,7 @@ private int getAttackCooldownMax() {
             return WARLORD_COOLDOWN_MAX;
         }
         if (isUmiNyobo()) {
-            return 7;
+            return WARLORD_COOLDOWN_MAX;
         }
         if (isShinobiLord()) {
             return SHINOBI_LORD_COOLDOWN_MAX;
@@ -848,7 +849,7 @@ private int getStandardWindupTicks() {
             return randomRange(WARLORD_WINDUP_MIN, WARLORD_WINDUP_MAX);
         }
         if (isUmiNyobo()) {
-            return randomRange(2, 6);
+            return randomRange(WARLORD_WINDUP_MIN, WARLORD_WINDUP_MAX);
         }
         if (isShinobiLord()) {
             return randomRange(SHINOBI_LORD_WINDUP_MIN, SHINOBI_LORD_WINDUP_MAX);
@@ -899,7 +900,7 @@ private int getPressureTicks() {
             return randomRange(8, 14);
         }
         if (isUmiNyobo()) {
-            return randomRange(8, 16);
+            return randomRange(8, 14);
         }
         if (isShinobiLord()) {
             return randomRange(10, 20);
@@ -925,7 +926,7 @@ private int getRecoveryTicks() {
             return randomRange(6, 11);
         }
         if (isUmiNyobo()) {
-            return randomRange(10, 16);
+            return randomRange(6, 11);
         }
         if (isShinobiLord()) {
             return randomRange(12, 20);
@@ -951,7 +952,7 @@ private float getQuickAttackChance() {
             return 0.32F;
         }
         if (isUmiNyobo()) {
-            return 0.25F;
+            return 0.32F;
         }
         if (isShinobiLord()) {
             return 0.20F;
@@ -1075,7 +1076,8 @@ private void primeComboProfile() {
         // Choose the attack sound for this mob
         net.minecraft.sounds.SoundEvent attackSound = null;
         if (mob instanceof ShinobiLordEntity) attackSound = SoundRegistry.SHINOBI_LORD_ATTACK;
-        else if (mob instanceof RoninEntity) attackSound = SoundRegistry.RONIN_ATTACK;
+        else if (mob instanceof net.minecraft.world.entity.monster.Illusioner) attackSound = SoundRegistry.SHINOBI_LORD_ATTACK;
+        else if (mob instanceof RoninEntity) attackSound = SoundRegistry.RONIN_ATTACK;        
         else if (mob instanceof GoryoEntity) attackSound = SoundRegistry.GORYO_ATTACK;
         else if (mob instanceof TakedaSamuraiEntity
                 || mob instanceof SatomiSamuraiEntity

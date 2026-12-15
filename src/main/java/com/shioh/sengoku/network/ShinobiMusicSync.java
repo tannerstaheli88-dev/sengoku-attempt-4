@@ -60,9 +60,9 @@ public class ShinobiMusicSync {
         if ((tickCounter = (tickCounter + 1) % INTERVAL) != 0) return;
         try {
             for (ServerPlayer player : level.players()) {
-                boolean illusionerFound = false;
                 int illusionerTargetingCount = 0;
                 int shinobiLordPhaseFound = 0;
+                boolean illusionerFound;
 
                 try {
                     for (Illusioner illusioner : level.getEntitiesOfClass(Illusioner.class, player.getBoundingBox().inflate(RADIUS))) {
@@ -74,10 +74,7 @@ if (targetingPlayer) {
     illusionerTargetingCount++;
 }
                         } catch (Throwable ignored) {}
-                    }
-                    illusionerFound = illusionerTargetingCount >= 2;
-
-                    for (ShinobiLordEntity shinobiLord : level.getEntitiesOfClass(ShinobiLordEntity.class, player.getBoundingBox().inflate(RADIUS))) {
+                    }                    for (ShinobiLordEntity shinobiLord : level.getEntitiesOfClass(ShinobiLordEntity.class, player.getBoundingBox().inflate(RADIUS))) {
                         if (shinobiLord.isRemoved()) continue;
                         try {
                             LivingEntity target = shinobiLord.getTarget();
@@ -91,8 +88,17 @@ if (targetingPlayer) {
 
                 UUID id = player.getUUID();
 
-                // Illusioner: no grace period — tied directly to mirror spell state
+                // Illusioner: needs 2 to trigger, but only drops to 0 when count hits zero
                 Boolean last = LAST_SENT.get(id);
+                boolean wasActive = last != null && last;
+                if (illusionerTargetingCount >= 2) {
+                    illusionerFound = true;
+                } else if (illusionerTargetingCount == 0) {
+                    illusionerFound = false;
+                } else {
+                    illusionerFound = wasActive;
+                }
+
                 if (last == null || last != illusionerFound) {
                     LAST_SENT.put(id, illusionerFound);
                     ServerPlayNetworking.send(player, new ShinobiMusicPayload(illusionerFound));

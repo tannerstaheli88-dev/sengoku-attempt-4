@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "shioh:overworld/massif/width",
+        "points": [
+          { "location": 0.0, "value": 0.6, "derivative": 0 },
+          { "location": 0.35, "value": 0.8, "derivative": 0 },
+          { "location": 0.7, "value": 1.0, "derivative": 0 }
+        ]
+      }
+    }
+  }
+}

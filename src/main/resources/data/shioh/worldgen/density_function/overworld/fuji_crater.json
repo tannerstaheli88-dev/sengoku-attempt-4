@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "sengoku:volcano_cone",
+      "noise": "shioh:fuji/rarity",
+      "cell_size": 2000.0,
+      "radius_min": 420.0,
+      "radius_max": 520.0,
+      "chance": 1.0,
+      "strength_min": 0.8,
+      "strength_max": 0.8,
+      "inland": "shioh:overworld/continents",
+      "min_inland": 0.1,
+      "coast_margin": 1.15,
+      "weather_noise": "shioh:fuji/weather",
+      "weather_amount": 0.03,
+      "weather_ridges": 3.0,
+      "crater_u": 0.05,
+      "crater_depth": 0.02,
+      "crater_mask": true
+    }
+  }
+}

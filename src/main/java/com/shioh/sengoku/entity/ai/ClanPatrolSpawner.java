@@ -172,6 +172,7 @@ public class ClanPatrolSpawner implements CustomSpawner {
     }
     
     private Clan lastSpawnedClan = null;
+    private BlockPos lastPatrolLeaderTarget = null;
     
     private Clan getLastSpawnedClan() {
         return lastSpawnedClan;
@@ -285,6 +286,12 @@ public class ClanPatrolSpawner implements CustomSpawner {
         
         // Give leader clan's banner
         leader.setItemSlot(EquipmentSlot.HEAD, new ItemStack(clan.getBanner()));
+
+        this.lastPatrolLeaderTarget = null;
+        if (leader instanceof net.minecraft.world.entity.monster.PatrollingMonster patrollingLeader) {
+            patrollingLeader.setPatrolLeader(true);
+            this.lastPatrolLeaderTarget = patrollingLeader.getPatrolTarget();
+        }
         
         // Only spawn a horse for the leader if the spawn biome allows cavalry
         boolean canSpawnHorse = false;
@@ -350,6 +357,10 @@ public class ClanPatrolSpawner implements CustomSpawner {
 
         member.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
         member.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.PATROL, null);
+        
+        if (member instanceof net.minecraft.world.entity.monster.PatrollingMonster patrollingMember && this.lastPatrolLeaderTarget != null) {
+            patrollingMember.setPatrolTarget(this.lastPatrolLeaderTarget);
+        }
         
         // 40% chance to spawn mounted samurai (not ashigaru - they're foot soldiers)
         // Only allow member mounts in calvery spawnable biomes

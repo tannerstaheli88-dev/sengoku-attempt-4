@@ -20,6 +20,9 @@
     },
     "salt": 5342123,
     "spacing": 60,
+	"frequency_reduction_method": "default",
+	"frequency": 0.6,
+	"spread_type": "triangular",
     "separation": 35,
     "type": "minecraft:random_spread"
   }

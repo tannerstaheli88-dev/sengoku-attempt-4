@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "shinto",
+  "key": {
+    "S": { "item": "minecraft:golden_apple" },
+	"G": { "item": "minecraft:rabbit_foot" },
+    "T": { "item": "minecraft:fern" },
+	"B": { "item": "minecraft:book" }
+  },
+  "pattern": [
+    "TST",
+    "GTG",
+    "GBG"
+  ],
+  "result": { "count": 1, "id": "sengoku:shimekazari" },
+  "show_notification": true
+}

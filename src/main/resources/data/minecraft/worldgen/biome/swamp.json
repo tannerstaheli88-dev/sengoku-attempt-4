@@ -126,7 +126,6 @@
   "features": [
     [],
     [
-      "shioh:terrain/replace_stone_to_deepslate",
       "shioh:misc/mossyboulders",
       "minecraft:lake_lava_underground",
       "minecraft:lake_lava_surface"
@@ -208,6 +207,7 @@
       "minecraft:red_mushroom_swamp",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
       "minecraft:patch_sugar_cane_swamp",
       "minecraft:patch_pumpkin",
       "minecraft:seagrass_swamp"

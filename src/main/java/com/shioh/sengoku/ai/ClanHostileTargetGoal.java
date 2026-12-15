@@ -128,29 +128,6 @@ public class ClanHostileTargetGoal extends TargetGoal {
      * Check if the player is currently in a samurai_will_guard structure.
      */
     private boolean playerInClanGuardStructure(Player player) {
-        if (!(this.mob.level() instanceof ServerLevel serverLevel)) {
-            return false;
-        }
-
-        try {
-            var structureRegistry = serverLevel.registryAccess().registryOrThrow(Registries.STRUCTURE);
-            StructureManager structureManager = serverLevel.structureManager();
-
-            // Check all structures in the samurai_will_guard tag
-            for (Holder<Structure> holder : structureRegistry.getTagOrEmpty(this.structureTag)) {
-                Structure structure = holder.value();
-                StructureStart start = structureManager.getStructureAt(player.blockPosition(), structure);
-                
-                // Must be valid structure AND player must be inside its bounding box
-                if (start != null && start.isValid() && start.getBoundingBox().isInside(player.blockPosition())) {
-                    return true;
-                }
-            }
-        } catch (Throwable e) {
-            // Fail-safe: if structure check throws, assume not in structure
-            return false;
-        }
-
-        return false;
+        return StructureGuardUtil.isInsideGuardStructure(player);
     }
 }

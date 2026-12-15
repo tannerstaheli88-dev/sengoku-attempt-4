@@ -23,7 +23,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.badlands"
     },
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "grass_color": 9325345,
     "foliage_color": 16748288,
     "water_color": 1864032,
@@ -89,10 +89,12 @@
     ],
     [
       "shioh:foliage/grass/patch_mushroom",
+	  "shioh:foliage/trees/dark_forest/autumnal_thin_trees",
       "shioh:foliage/grass/dark_forest_grass",
 	  "shioh:foliage/trees/dark_forest/fallen_tree",
       "shioh:foliage/trees/dark_forest/autumnal_trees",
-	  "shioh:foliage/trees/dark_forest/autumnal_thin_trees",
+	  "shioh:misc/yako_take_patch",
+	  "shioh:misc/yako_take_log",
       "shioh:misc/lichen",
       "shioh:misc/lichen_log",
       "minecraft:glow_lichen",
@@ -103,6 +105,10 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
+	  "shioh:misc/shiitake_patch_large",
+	  "shioh:misc/red_take_patch_large",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common"

@@ -4,12 +4,15 @@
   "key": {
     "#": {
       "item": "minecraft:paper"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
     }
   },
   "pattern": [
-    "#  ",
-	" # ",
-	"#  "
+    "#L ",
+    "L# ",
+    "#L "
   ],
   "result": {
     "count": 1,

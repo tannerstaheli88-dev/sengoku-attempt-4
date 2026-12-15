@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:cache_2d",
+    "argument": {
+      "type": "minecraft:spline",
+      "spline": {
+        "coordinate": "shioh:overworld/fuji_crater",
+        "points": [
+          { "location": 0.45, "value": 0.0, "derivative": 0 },
+          { "location": 0.55, "value": 1.0, "derivative": 0 }
+        ]
+      }
+    }
+  }
+}

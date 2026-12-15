@@ -1,0 +1,146 @@
+{
+    "argument": {
+        "argument": {
+            "argument1": {
+                "argument1": {
+                    "spline": {
+                        "coordinate": 1.0,
+                        "points": [{
+                                "derivative": 0,
+                                "location": 0.25,
+                                "value": 0.0
+                            }, {
+                                "derivative": 0,
+                                "location": 0.6,
+                                "value": 1.0
+                            }
+                        ]
+                    },
+                    "type": "minecraft:spline"
+                },
+                "argument2": {
+                    "spline": {
+                        "coordinate": {
+                            "noise": "shioh:fuji/rarity",
+                            "type": "minecraft:noise",
+                            "xz_scale": 1.0,
+                            "y_scale": 0
+                        },
+                        "points": [{
+                                "derivative": 0,
+                                "location": -1.0,
+                                "value": 0.0
+                            }, {
+                                "derivative": 0,
+                                "location": -0.9,
+                                "value": 1.0
+                            }
+                        ]
+                    },
+                    "type": "minecraft:spline"
+                },
+                "type": "minecraft:mul"
+            },
+            "argument2": {
+                "argument1": {
+                    "spline": {
+                        "coordinate": {
+                            "cell_size": 2000.0,
+                            "chance": 1.0,
+                            "coast_margin": 1.15,
+                            "crater_depth": 0.004,
+                            "crater_u": 0.05,
+                            "inland": "shioh:overworld/continents",
+                            "min_inland": 0.1,
+                            "noise": "shioh:fuji/rarity",
+                            "radius_max": 520.0,
+                            "radius_min": 420.0,
+                            "strength_max": 0.8,
+                            "strength_min": 0.8,
+                            "type": "sengoku:volcano_cone",
+                            "weather_amount": 0.03,
+                            "weather_noise": "shioh:fuji/weather",
+                            "weather_ridges": 3.0
+                        },
+                        "points": [{
+                                "derivative": 0,
+                                "location": 0.0,
+                                "value": 0.0
+                            }, {
+                                "derivative": 0.31,
+                                "location": 0.1251,
+                                "value": 0.03
+                            }, {
+                                "derivative": 0.52,
+                                "location": 0.2472,
+                                "value": 0.08
+                            }, {
+                                "derivative": 0.83,
+                                "location": 0.3632,
+                                "value": 0.157
+                            }, {
+                                "derivative": 1.28,
+                                "location": 0.4702,
+                                "value": 0.268
+                            }, {
+                                "derivative": 1.93,
+                                "location": 0.5657,
+                                "value": 0.419
+                            }, {
+                                "derivative": 2.95,
+                                "location": 0.6472,
+                                "value": 0.613
+                            }, {
+                                "derivative": 4.69,
+                                "location": 0.7128,
+                                "value": 0.856
+                            }, {
+                                "derivative": 7.3,
+                                "location": 0.7527,
+                                "value": 1.087
+                            }, {
+                                "derivative": 11.01,
+                                "location": 0.7749,
+                                "value": 1.283
+                            }, {
+                                "derivative": 15.59,
+                                "location": 0.7858,
+                                "value": 1.426
+                            }, {
+                                "derivative": 21.73,
+                                "location": 0.792,
+                                "value": 1.538
+                            }, {
+                                "derivative": 28.77,
+                                "location": 0.7952,
+                                "value": 1.616
+                            }, {
+                                "derivative": 37.42,
+                                "location": 0.797,
+                                "value": 1.677
+                            }, {
+                                "derivative": 46.4,
+                                "location": 0.798,
+                                "value": 1.718
+                            }, {
+                                "derivative": 55.51,
+                                "location": 0.7986,
+                                "value": 1.747
+                            }, {
+                                "derivative": 71.12,
+                                "location": 0.7991,
+                                "value": 1.78
+                            }
+                        ]
+                    },
+                    "type": "minecraft:spline"
+                },
+                "argument2": 1.78,
+                "type": "minecraft:min"
+            },
+            "type": "minecraft:mul"
+        },
+        "type": "minecraft:cache_2d"
+    },
+    "type": "minecraft:flat_cache"
+}

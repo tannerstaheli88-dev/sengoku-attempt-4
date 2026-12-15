@@ -24,6 +24,7 @@ execute as @e[type=cave_spider,tag=!shioh.checked,tag=!global.ignore] run functi
 
 
 execute as @e[type=vex,tag=!shioh.checked,tag=!global.ignore] run function shioh:sizes/tag
+execute as @e[type=wither,tag=!shioh.checked,tag=!global.ignore] run function shioh:sizes/tag
 execute as @e[type=warden,tag=!shioh.checked,tag=!global.ignore] run function shioh:sizes/tag
 execute as @e[type=armadillo,tag=!shioh.checked,tag=!global.ignore] run function shioh:sizes/tag
 execute as @e[type=iron_golem,tag=!shioh.checked,tag=!global.ignore] run function shioh:sizes/tag

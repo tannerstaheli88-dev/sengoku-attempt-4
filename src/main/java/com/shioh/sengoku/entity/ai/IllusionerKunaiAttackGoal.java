@@ -197,8 +197,7 @@ public class IllusionerKunaiAttackGoal extends Goal {
         
         // Set velocity - faster than normal kunai throws
         float velocity = 2.5F;
-        kunai.shoot(deltaX, deltaY + horizontalDistance * 0.20000000298023224D, deltaZ, velocity, 1.0F);
-        
+        kunai.shoot(deltaX, deltaY + horizontalDistance * 0.10000000149011612D, deltaZ, velocity, 1.0F);        
         // Set damage
         kunai.setBaseDamage(3.0D);
         

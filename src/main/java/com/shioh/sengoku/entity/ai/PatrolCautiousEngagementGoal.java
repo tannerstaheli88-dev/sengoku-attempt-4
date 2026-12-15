@@ -91,16 +91,24 @@ public class PatrolCautiousEngagementGoal extends Goal {
             // Walk toward player slowly to maintain watch distance
             double idealDist = (WATCH_DISTANCE + ENGAGE_DISTANCE) * 0.5D;
             double currentDist = Math.sqrt(distSqr);
-            
+
             if (currentDist < idealDist * 0.7D) {
-                // Too close; back away slightly
-                mob.getNavigation().stop();
+                // Too close; back away slightly, but only if not already idle
+                if (!mob.getNavigation().isDone()) {
+                    mob.getNavigation().stop();
+                }
             } else if (currentDist > idealDist * 1.3D) {
-                // Too far; move closer slowly
-                mob.getNavigation().moveTo(target, 0.6D);
+                // Too far; move closer slowly. Only (re)issue a path if we're not
+                // already mid-path — recomputing every tick is what causes the
+                // step > freeze > repeat stutter.
+                if (mob.getNavigation().isDone()) {
+                    mob.getNavigation().moveTo(target, 0.6D);
+                }
             } else {
                 // Ideal distance; just watch
-                mob.getNavigation().stop();
+                if (!mob.getNavigation().isDone()) {
+                    mob.getNavigation().stop();
+                }
             }
         } else {
             // Out of watch range; stop engaging

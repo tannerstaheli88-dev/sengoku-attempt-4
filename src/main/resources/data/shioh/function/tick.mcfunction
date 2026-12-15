@@ -141,7 +141,7 @@ execute at @e[type=sengoku:umi_bozu] if entity @a[distance=..35] run weather rai
 execute at @e[tag=horseman] run effect give @e[type=minecraft:skeleton_horse,distance=..1] minecraft:speed 3 4 true
 
 # These commands are now handled efficiently by the mod for better performance
-# effect give @e[type=minecraft:panda] minecraft:speed 2 3 true
+effect give @e[type=minecraft:panda] minecraft:speed 2 3 true
 # effect give @e[type=minecraft:llama] minecraft:speed 4 5 true
 
 # effect give @e[type=minecraft:skeleton_horse] minecraft:speed 3 4 true
@@ -161,7 +161,6 @@ function shioh:tick2
 execute as @e[type=minecraft:villager,tag=!shioh.checked,tag=!global.ignore] at @s if predicate shioh:percentages/50percent run function shioh:villager/tag
 
 execute as @e[tag=female] run data merge entity @s {Silent:1b}
-
 # Only play sound for Silent:1 villagers with shioh:1percent=1
 execute as @e[type=minecraft:villager,nbt={Silent:1b},tag=female1,predicate=!shioh:dimension/nether] at @s if predicate shioh:women_voice run playsound minecraft:entity.villager.ambient2 neutral @a[distance=..16] ~ ~ ~ 1 1
 execute as @e[type=minecraft:villager,nbt={Silent:1b},tag=female2,predicate=!shioh:dimension/nether] at @s if predicate shioh:women_voice run playsound minecraft:entity.villager.ambient3 neutral @a[distance=..16] ~ ~ ~ 1 1

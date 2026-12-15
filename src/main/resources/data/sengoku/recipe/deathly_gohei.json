@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    " # ",
+    " / "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:rabbit_foot"
+    },
+    "/": {
+      "item": "sengoku:rotting_bone"
+    }
+  },
+  "result": {
+    "id": "sengoku:deathly_gohei",
+    "count": 1
+  }
+}

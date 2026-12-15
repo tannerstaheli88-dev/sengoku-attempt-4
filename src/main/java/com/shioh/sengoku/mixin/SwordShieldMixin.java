@@ -80,18 +80,6 @@ private boolean offhandWantsPriority(ItemStack offHand) {
                 return;
             }
 
-            // Better Combat gates right-click item-use behind its attack-speed/upswing
-            // state, which makes blocking feel unusably clunky right after a slow
-            // weapon's swing. Better Combat exposes a stable public API for this exact
-            // situation: adding its vanilla entity command tag temporarily disables its
-            // combat gating for this player, and it self-removes a moment later. This
-            // avoids mixin-ing into any Better Combat internal class entirely.
-            try {
-                player.addTag("bettercombat_disabled");
-            } catch (Throwable ignored) {
-                // Better Combat not present — safe to no-op.
-            }
-
             player.startUsingItem(hand);
             cir.setReturnValue(InteractionResultHolder.consume(stack));
         }

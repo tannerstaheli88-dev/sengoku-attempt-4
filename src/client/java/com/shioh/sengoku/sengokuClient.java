@@ -1,7 +1,6 @@
 package com.shioh.sengoku;
 
 import com.shioh.sengoku.client.render.MistWallRenderer;
-import com.shioh.sengoku.client.SengokuEMFVariables;
 import com.shioh.sengoku.registry.ParticleRegistry;
 import com.shioh.sengoku.registry.ModDataComponents;
 import com.shioh.sengoku.registry.WeaponRegistry;
@@ -226,6 +225,7 @@ public class sengokuClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.shioh.sengoku.client.PetalsClient.init();
         registerWeaponPostureTooltips();
         // Register payload codec on client for S2C
         try {
@@ -465,7 +465,6 @@ public class sengokuClient implements ClientModInitializer {
             ParticleRegistry.BLOCK_PARTICLE,
             BlockClashParticle.Provider::new
         );
-        SengokuEMFVariables.register();
         MistWallRenderer.register();
         // ✅ Register fog particles for warm water
         ParticleFactoryRegistry.getInstance().register(
@@ -517,6 +516,14 @@ public class sengokuClient implements ClientModInitializer {
                 );
             } catch (Throwable ignored) {}
 
+            ParticleFactoryRegistry.getInstance().register(
+                ParticleRegistry.TATARIGAMI_SMOKE,
+                com.shioh.sengoku.particle.TatarigamiSmokeParticle.Provider::new
+            );
+            ClientTickEvents.END_CLIENT_TICK.register(
+                com.shioh.sengoku.particle.TatarigamiSmokeParticle::spawnAround
+            );
+
             // ✅ Register flowing leaves particle (fast fixed wind direction)
             ParticleFactoryRegistry.getInstance().register(
                 ParticleRegistry.FLOWING_LEAVES,
@@ -546,6 +553,10 @@ public class sengokuClient implements ClientModInitializer {
             ParticleFactoryRegistry.getInstance().register(
     ParticleRegistry.FIREFLY,
     com.shioh.sengoku.particle.FireflyParticle.Provider::new
+);
+ParticleFactoryRegistry.getInstance().register(
+    ParticleRegistry.YAKO_SPORE,
+    com.shioh.sengoku.particle.YakoSporeParticle.Provider::new
 );
 com.shioh.sengoku.particle.FireflyParticleSpawner.init();
             com.shioh.sengoku.particle.ButterflyParticleSpawner.init();
@@ -620,6 +631,17 @@ com.shioh.sengoku.particle.FireflyParticleSpawner.init();
         } catch (Throwable t) {
             // Failed to register SakeBreweryScreen - ignore on client to avoid noisy logs
         }
+
+        // Glow shroom: cutout render layer (direct call, not reflective)
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
+            com.shioh.sengoku.registry.SengokuBlocks.YAKO_TAKE,
+            net.minecraft.client.renderer.RenderType.cutout());
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
+            com.shioh.sengoku.registry.SengokuBlocks.RED_MUSHROOM_PATCH,
+            net.minecraft.client.renderer.RenderType.cutout());
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
+            com.shioh.sengoku.registry.SengokuBlocks.BROWN_MUSHROOM_PATCH,
+            net.minecraft.client.renderer.RenderType.cutout());
 
         // Make shoji frames translucent like stained glass (exclude covered shoji frames)
         // Use reflection so compilation doesn't require a specific Fabric API client-rendering class.

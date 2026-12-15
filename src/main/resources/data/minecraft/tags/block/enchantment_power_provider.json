@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:bookshelf",
+	"#minecraft:candles",
+	"#minecraft:flower_pots",
+	"#sengoku:straw_blocks",
+	"minecraft:emerald_block",
+	"minecraft:gold_block",
+	"minecraft:decorated_pot",
+	"minecraft:brewing_stand",
+	"sengoku:shide",
+	"sengoku:straw_ornament"
+  ]
+}

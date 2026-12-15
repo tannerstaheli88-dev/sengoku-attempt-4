@@ -1,0 +1,118 @@
+{
+  "multipart": [
+    {
+      "apply": { "model": "sengoku:block/red_mushroom" },
+      "when": { "north": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor" },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom", "uvlock": false, "y": 90 },
+      "when": { "east": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "y": 90 },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom", "uvlock": false, "y": 180 },
+      "when": { "south": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "y": 180 },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom", "uvlock": false, "y": 270 },
+      "when": { "west": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "y": 270 },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "x": 270 },
+      "when": { "up": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "x": 270 },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "x": 90 },
+      "when": { "down": "true" }
+    },
+    {
+      "apply": { "model": "sengoku:block/red_mushroom_floor", "uvlock": false, "x": 90 },
+      "when": {
+        "down": "false",
+        "east": "false",
+        "north": "false",
+        "south": "false",
+        "up": "false",
+        "west": "false"
+      }
+    },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_2", "uvlock": false, "x": 90 }, "when": { "down": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_3", "uvlock": false, "x": 90 }, "when": { "down": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_4", "uvlock": false, "x": 90 }, "when": { "down": "true", "count": "4" } },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_2", "uvlock": false, "x": 270 }, "when": { "up": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_3", "uvlock": false, "x": 270 }, "when": { "up": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_floor_stack_4", "uvlock": false, "x": 270 }, "when": { "up": "true", "count": "4" } },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_2", "uvlock": false }, "when": { "north": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_3", "uvlock": false }, "when": { "north": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_4", "uvlock": false }, "when": { "north": "true", "count": "4" } },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_2", "uvlock": false, "y": 90 }, "when": { "east": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_3", "uvlock": false, "y": 90 }, "when": { "east": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_4", "uvlock": false, "y": 90 }, "when": { "east": "true", "count": "4" } },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_2", "uvlock": false, "y": 180 }, "when": { "south": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_3", "uvlock": false, "y": 180 }, "when": { "south": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_4", "uvlock": false, "y": 180 }, "when": { "south": "true", "count": "4" } },
+
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_2", "uvlock": false, "y": 270 }, "when": { "west": "true", "count": "2|3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_3", "uvlock": false, "y": 270 }, "when": { "west": "true", "count": "3|4" } },
+    { "apply": { "model": "sengoku:block/red_mushroom_wall_stack_4", "uvlock": false, "y": 270 }, "when": { "west": "true", "count": "4" } }
+  ]
+}

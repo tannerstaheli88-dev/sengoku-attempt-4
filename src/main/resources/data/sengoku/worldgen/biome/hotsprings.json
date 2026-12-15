@@ -10,7 +10,6 @@
   "effects": {
     "fog_color": 12638463,
     "foliage_color": 8237378,
-    "grass_color": 9481816,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -23,8 +22,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.badlands"
     },
-    "sky_color": 7842047,
-	"grass_color": 12240167,
+    "sky_color": 7907327,
     "water_color": 7795675,
     "water_fog_color": 7795675
   },

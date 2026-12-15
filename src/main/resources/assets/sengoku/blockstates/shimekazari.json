@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sengoku:block/shimekazari" },
+    "facing=east":  { "model": "sengoku:block/shimekazari", "y": 90 },
+    "facing=south": { "model": "sengoku:block/shimekazari", "y": 180 },
+    "facing=west":  { "model": "sengoku:block/shimekazari", "y": 270 }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "type": "lithostitched:set_structure_spawn_condition",
   "priority": 10,
-  "structures": "#minecraft:village_music",
+  "structures": "#minecraft:avoid_war",
   "spawn_condition": {
     "type": "lithostitched:grid",
     "radius": 60,

@@ -21,18 +21,54 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 1,
       "element": {
-        "location": "shioh:outcast_villager/inn1",
+        "location": "shioh:outcast_villager/inn1_dc",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
       }
     },
     {
-      "weight": 3,
+      "weight": 1,
       "element": {
-        "location": "shioh:outcast_villager/inn2",
+        "location": "shioh:outcast_villager/inn1_oak",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn1_bp",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn2_dc",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn2_oak",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn2_bp",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"
@@ -48,9 +84,27 @@
       }
     },
     {
-      "weight": 3,
+      "weight": 1,
       "element": {
-        "location": "shioh:outcast_villager/inn4",
+        "location": "shioh:outcast_villager/inn4_dc",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn4_oak",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "location": "shioh:outcast_villager/inn4_bp",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

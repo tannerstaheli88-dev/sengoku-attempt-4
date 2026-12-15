@@ -2,6 +2,7 @@
   "replace": true,
   "values": [
     "minecraft:pillager",
+	"minecraft:vex",
   	"sengoku:bandit",
     "sengoku:kobayakawa_ashigaru",
     "sengoku:satomi_ashigaru",

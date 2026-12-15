@@ -225,6 +225,22 @@
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "lithostitched:condition",
+      "condition": {
+        "type": "lithostitched:grid",
+        "radius": 40,
+        "distance_between_points": 6,
+        "condition": {
+          "type": "lithostitched:in_biome",
+          "biomes": [
+            "minecraft:taiga",
+            "minecraft:old_growth_pine_taiga"
+          ]
+        },
+        "allowed_count": 0
+      }
     }
   ]
 }

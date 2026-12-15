@@ -21,7 +21,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.flower_forest"
     },
-    "sky_color": 7972607,
+    "sky_color": 7907327,
     "water_color": 2459040,
     "water_fog_color": 2459040
   },
@@ -79,13 +79,15 @@
     [],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura"
     ],
     [
       "minecraft:glow_lichen",
 	  "shioh:foliage/trees/bamboo/bamboo_low",
       "minecraft:flower_forest_flowers",
       "shioh:foliage/trees/flower/trees_flower_forest",
+	  "shioh:foliage/grass/white_petals",
       "minecraft:flower_flower_forest",
       "minecraft:patch_grass_badlands",
       "minecraft:brown_mushroom_normal",

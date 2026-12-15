@@ -88,6 +88,7 @@
     "#minecraft:bamboo_blocks",
     "minecraft:chiseled_bookshelf",
 	"#minecraft:sengoku_blocks",
+	"sengoku:yako_take_block",
 	"#minecraft:shoji_frames"
   ]
 }

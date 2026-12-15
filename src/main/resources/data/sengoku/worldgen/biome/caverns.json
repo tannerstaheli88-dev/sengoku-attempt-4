@@ -77,6 +77,7 @@
     ],
     [
       "shioh:foliage/grass/patch_mushroom",
+	  "shioh:misc/yako_take_on_mushroom",
       "shioh:misc/lichen",
       "shioh:misc/lichen_log",
       "minecraft:glow_lichen",

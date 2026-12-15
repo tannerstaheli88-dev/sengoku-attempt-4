@@ -231,6 +231,9 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
                                        MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
         this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
         this.populateDefaultEquipmentEnchantments(level, level.getRandom(), difficulty);
+        if (!this.isPatrolling() && reason == MobSpawnType.PATROL) {
+            this.findPatrolTarget();
+        }
         return super.finalizeSpawn(level, difficulty, reason, spawnData);
     }
     

@@ -2,7 +2,7 @@
   "structures": [
     {
       "structure": "shioh:shrine",
-      "weight": 9
+      "weight": 15
     },
     {
       "structure": "shioh:decayed_house",
@@ -18,7 +18,7 @@
     },
     {
       "structure": "shioh:graveyard",
-      "weight": 10
+      "weight": 7
     },
     {
       "structure": "shioh:outcast_villager",
@@ -38,11 +38,11 @@
     },
     {
       "structure": "minecraft:mineshaft_mesa",
-      "weight": 3
+      "weight": 5
     },
     {
       "structure": "shioh:mineshaft_large",
-      "weight": 2
+      "weight": 4
     },
     {
       "structure": "minecraft:trail_ruins",
@@ -67,6 +67,9 @@
       "chunk_count": 8
     },
     "salt": 520,
+	"frequency_reduction_method": "default",
+	"frequency": 0.9,
+	"spread_type": "triangular",
     "spacing": 20,
     "separation": 8,
     "type": "minecraft:random_spread"

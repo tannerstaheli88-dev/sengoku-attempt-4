@@ -81,7 +81,12 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
-	  "shioh:foliage/trees/transition/grove"
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
+	  "shioh:foliage/trees/transition/lite/trees_taiga",
+	  "shioh:foliage/trees/transition/lite/trees_birch",
+	  "shioh:foliage/trees/transition/grove",
+	  "shioh:foliage/trees/transition/dark_forest_edge"
     ],
     [
       "minecraft:glow_lichen",
@@ -92,6 +97,7 @@
     ],
     [
       "minecraft:freeze_top_layer",
+	  "shioh:terrain/snow_patches_jagged_edges",
 	  "shioh:misc/dense_steam_forest",
 	  "shioh:misc/snowy/layer/lite/first",
       "shioh:misc/snowy/layer/lite/second",

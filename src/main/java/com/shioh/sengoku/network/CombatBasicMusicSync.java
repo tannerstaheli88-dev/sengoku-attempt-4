@@ -23,6 +23,12 @@ public class CombatBasicMusicSync {
 
     private static final Map<UUID, Boolean> LAST_SENT = new HashMap<>();
 
+    // Game time (per player) when combat was last confirmed, for the end-of-combat grace period
+    private static final Map<UUID, Long> LAST_AGGRO_TIME = new HashMap<>();
+
+    // How long to keep the music going after the last aggro mob drops out (ticks)
+    private static final long GRACE_TICKS = 100L;
+
     private static int tickCounter = 0;
 
     public static void serverTick(ServerLevel level) {
@@ -33,6 +39,10 @@ public class CombatBasicMusicSync {
 
             int aggroCount = 0;
             boolean eliteTriggered = false;
+
+            // Line of sight is only needed to START combat music. Once it's playing,
+            // a mob that still has the player targeted keeps it going (trees, hills, etc.)
+            boolean wasActive = Boolean.TRUE.equals(LAST_SENT.get(player.getUUID()));
 
             for (Mob mob : level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(96.0D))) {
 
@@ -50,7 +60,7 @@ public class CombatBasicMusicSync {
                         mob.getTarget().getUUID().equals(player.getUUID())) {
 
                         try {
-                            if (!mob.getSensing().hasLineOfSight(player)) continue;
+                            if (!wasActive && !mob.getSensing().hasLineOfSight(player)) continue;
                         } catch (Throwable ignored) {}
 
                         isAggro = true;
@@ -91,7 +101,16 @@ public class CombatBasicMusicSync {
             } else if (aggroCount >= 3) {
                 active = true;
             } else if (aggroCount == 0) {
-                active = false;
+                long now = level.getGameTime();
+                long lastAggro = LAST_AGGRO_TIME.getOrDefault(player.getUUID(), 0L);
+                // Only end combat after the grace period so brief breaks don't reset the track
+                if (now - lastAggro >= GRACE_TICKS) {
+                    active = false;
+                }
+            }
+
+            if (eliteTriggered || aggroCount > 0) {
+                LAST_AGGRO_TIME.put(player.getUUID(), level.getGameTime());
             }
 
             if (last == null || last != active) {
@@ -101,6 +120,8 @@ public class CombatBasicMusicSync {
         }
 
         LAST_SENT.keySet().removeIf(uuid ->
+                level.getServer().getPlayerList().getPlayer(uuid) == null);
+        LAST_AGGRO_TIME.keySet().removeIf(uuid ->
                 level.getServer().getPlayerList().getPlayer(uuid) == null);
     }
 }

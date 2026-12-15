@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "tutorial",
+  "key": {
+    "#": {
+      "tag": "minecraft:stone_crafting_materials"
+    }
+  },
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "pages": [
+          "{\"text\":\"Regular Furnaces now require clay blocks and a campfire.\"}",
+          "{\"text\":\"Blast/Tatara Furnaces now require Terracotta/Shirasu- Kabe (Smelted from Clay Blocks) in place of Smooth Stone.\"}",
+		  "{\"text\":\"Please look at the vanilla recipe book for further details.\"}"
+        ],
+        "title": "This also been changed.",
+        "author": "qwik",
+        "generation": 0
+      }
+    }
+  }
+}

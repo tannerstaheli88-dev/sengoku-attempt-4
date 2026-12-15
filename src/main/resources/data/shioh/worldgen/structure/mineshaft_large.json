@@ -2,7 +2,7 @@
   "type": "minecraft:jigsaw",
   "biomes": "#shioh:collections/surface_mineshaft",
   "spawn_overrides": {},
-  "start_pool": "minecraft:mineshaft/surface_entry",
+  "start_pool": "minecraft:mineshaft/surface_entry_big_anchor",
   "size": 20,
   "step": "raw_generation",
   "terrain_adaptation": "none",

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves_2",
+  "textures": {
+    "all": "sengoku:block/bamboo_leaves1",
+    "bushy": "sengoku:block/bushy_bamboo_leaves_distance_6"
+  }
+}

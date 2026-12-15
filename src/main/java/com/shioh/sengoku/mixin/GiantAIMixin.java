@@ -1,6 +1,6 @@
 package com.shioh.sengoku.mixin;
 
-import com.shioh.sengoku.entity.ai.GiantChasePlayerGoal;
+import com.shioh.sengoku.entity.ai.GiantSummonMinionsGoal;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Giant;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -15,10 +15,21 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import com.shioh.sengoku.mixin.MobAccessor;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 
 @Mixin(Giant.class)
 public class GiantAIMixin {
+
+    // Applied to the Giant's default attributes instead of mutating each instance.
+    @Inject(method = "createAttributes", at = @At("RETURN"))
+    private static void sengoku$buffAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
+        cir.getReturnValue()
+            .add(Attributes.ATTACK_DAMAGE, 16.0D)
+            .add(Attributes.MOVEMENT_SPEED, 0.35D)
+            .add(Attributes.FOLLOW_RANGE, 60.0D) // extended aggro range
+            .add(Attributes.STEP_HEIGHT, 2.0D); // default 0.6; lets the Giant climb terrain
+    }
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void addBuffedAI(EntityType<? extends Giant> entityType, net.minecraft.world.level.Level world, CallbackInfo ci) {
@@ -31,7 +42,7 @@ public class GiantAIMixin {
 
         // Combat + chasing AI
         accessor.getGoalSelector().addGoal(1, new MeleeAttackGoal(giant, 1.2D, false));
-        accessor.getGoalSelector().addGoal(2, new GiantChasePlayerGoal(giant)); // custom long-range chase
+        accessor.getGoalSelector().addGoal(2, new GiantSummonMinionsGoal(giant)); // summons skeletons when it can't reach the player
         accessor.getGoalSelector().addGoal(3, new WaterAvoidingRandomStrollGoal(giant, 1.0D));
         accessor.getGoalSelector().addGoal(4, new LookAtPlayerGoal(giant, Player.class, 8.0F));
         accessor.getGoalSelector().addGoal(5, new RandomLookAroundGoal(giant));
@@ -47,10 +58,6 @@ public class GiantAIMixin {
         ));
         accessor.getTargetSelector().addGoal(2, new HurtByTargetGoal(giant));
 
-        // Buff attributes
-        giant.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(16.0D);
-        giant.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.35D);
-        giant.getAttribute(Attributes.FOLLOW_RANGE).setBaseValue(60.0D); // extended aggro range
 
     }
 }

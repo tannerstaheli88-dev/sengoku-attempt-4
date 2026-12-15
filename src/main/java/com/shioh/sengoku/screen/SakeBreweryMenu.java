@@ -17,8 +17,8 @@ import net.minecraft.world.item.Items;
  * Standalone menu for the Sake Brewery. Slot layout (server+client):
  * - slots 0..2: ingredient slots (top row)
  * - slot 3: bottle-input slot (stackable bottles)
- * - slot 4: output slot (results)
- * - slot 5: fuel slot
+ * - slot 4: fuel slot
+ * - slot 5: output slot (results)
  */
 public class SakeBreweryMenu extends AbstractContainerMenu {
     public static final int INGREDIENT_SLOT_0 = 0;
@@ -174,25 +174,7 @@ public class SakeBreweryMenu extends AbstractContainerMenu {
             int playerEnd = blockEnd + 36;
 
             if (index < blockEnd) {
-                // from block to player (including output)
-                // Special handling for fermented sake from output slot - only move 1 at a time
-                if (index == OUTPUT_SLOT && itemstack1.getItem() instanceof com.shioh.sengoku.item.FermentedSakeItem) {
-                    // Create a single-item stack to transfer
-                    ItemStack single = itemstack1.copy();
-                    single.setCount(1);
-                    
-                    if (this.moveItemStackTo(single, playerStart, playerEnd, true)) {
-                        // Successfully moved one, reduce the original stack
-                        itemstack1.shrink(1);
-                        if (itemstack1.isEmpty()) {
-                            slot.set(ItemStack.EMPTY);
-                        }
-                        slot.setChanged();
-                        return single;
-                    }
-                    return ItemStack.EMPTY;
-                }
-                
+                // from block to player (including output) - move the whole stack normally
                 if (!this.moveItemStackTo(itemstack1, playerStart, playerEnd, true)) {
                     return ItemStack.EMPTY;
                 }
@@ -208,6 +190,9 @@ public class SakeBreweryMenu extends AbstractContainerMenu {
                     moved = this.moveItemStackTo(itemstack1, FUEL_SLOT, FUEL_SLOT + 1, false);
                 } else if (itemstack1.is(Items.POTION) || itemstack1.is(Items.SPLASH_POTION) || itemstack1.is(Items.LINGERING_POTION)) {
                     moved = this.moveItemStackTo(itemstack1, BOTTLE_INPUT_SLOT, BOTTLE_INPUT_SLOT + 1, false);
+                } else {
+                    // Fallback: slot 2 accepts any ingredient
+                    moved = this.moveItemStackTo(itemstack1, INGREDIENT_SLOT_2, INGREDIENT_SLOT_2 + 1, false);
                 }
                 
                 // If nothing moved, return empty to cancel the shift-click

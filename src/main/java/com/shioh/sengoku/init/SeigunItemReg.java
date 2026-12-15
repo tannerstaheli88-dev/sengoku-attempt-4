@@ -1,10 +1,13 @@
 package com.shioh.sengoku.init;
 
+import com.shioh.sengoku.item.DeathlyGoheiItem;
 import com.shioh.sengoku.item.RepairHintItem;
+import com.shioh.sengoku.item.TooltipItem;
 import com.shioh.sengoku.sengokuFabric;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -41,6 +44,17 @@ public final class SeigunItemReg {
         new Item.Properties().rarity(Rarity.RARE),
         "item.sengoku.broken_hilt_piece.tooltip"
     );
+    
+public static final Item ROTTING_BONE = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath("sengoku", "rotting_bone"),
+        new TooltipItem(new Item.Properties()));
+
+public static final Item DEATHLY_GOHEI = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath("sengoku", "deathly_gohei"),
+        new DeathlyGoheiItem(new Item.Properties().durability(64).stacksTo(1)));
+
 
     public static void registerItems() {
         Registry.register(BuiltInRegistries.ITEM, sengokuFabric.asId("seigun_upgrade_smithing_template"), SEIGUN_UPGRADE_SMITHING_TEMPLATE);

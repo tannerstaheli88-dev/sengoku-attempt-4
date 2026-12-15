@@ -158,7 +158,13 @@
         "minecraft:acacia_leaves",
         "minecraft:dark_oak_leaves",
         "minecraft:mangrove_leaves",
-        "minecraft:beacon"
+        "minecraft:beacon",
+		"minecraft:wither_skeleton_skull",
+	"minecraft:creeper_head",
+	"minecraft:piglin_head",
+	"minecraft:dragon_head",
+	"minecraft:dragon_wall_head",
+	"sengoku:shimekazari"
     ],
     "render_type": "cutout"
 }

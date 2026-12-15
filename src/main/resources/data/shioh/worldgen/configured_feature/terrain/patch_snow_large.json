@@ -12,7 +12,7 @@
     },
     "replaceable": "#shioh:soil_stone",
     "surface": "floor",
-    "vegetation_chance": 0.3,
+    "vegetation_chance": 1,
     "vegetation_feature": {
       "feature": "shioh:misc/snowy/layer/third",
       "placement": []

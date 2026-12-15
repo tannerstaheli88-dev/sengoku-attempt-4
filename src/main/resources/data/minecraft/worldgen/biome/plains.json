@@ -80,6 +80,8 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
 	  "shioh:foliage/trees/transition/grove"
     ],
     [
@@ -90,6 +92,7 @@
 	  "shioh:foliage/grass/pampas_patch",
 	  "shioh:terrain/dirt_patches_edge",
       "minecraft:patch_tall_grass_2",
+	  "shioh:foliage/trees/transition/swamp",
 	  "shioh:misc/mossy_rocks",
 	  "shioh:foliage/trees/secondary/plains_tree",
 	  "shioh:foliage/trees/secondary/plains_birch_tree",
@@ -103,6 +106,7 @@
     ],
     [
       "minecraft:freeze_top_layer",
+	  "shioh:terrain/snow_patches_jagged_edges",
 	  "shioh:misc/dense_steam",
       "shioh:terrain/volcanic_extinction",
       "shioh:terrain/replace_basalt_to_tuff",

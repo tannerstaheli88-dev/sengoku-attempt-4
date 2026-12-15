@@ -1,0 +1,675 @@
+{
+    "argument": {
+        "argument": {
+            "argument1": {
+                "argument1": {
+                    "argument1": {
+                        "argument1": {
+                            "argument1": {
+                                "spline": {
+                                    "coordinate": {
+                                        "noise": "minecraft:continentalness",
+                                        "shift_x": "minecraft:shift_x",
+                                        "shift_y": 0,
+                                        "shift_z": "minecraft:shift_z",
+                                        "type": "minecraft:shifted_noise",
+                                        "xz_scale": 0.25,
+                                        "y_scale": 0
+                                    },
+                                    "points": [{
+                                            "derivative": 0,
+                                            "location": 0.3,
+                                            "value": 0.0
+                                        }, {
+                                            "derivative": 0,
+                                            "location": 0.5,
+                                            "value": 1.0
+                                        }
+                                    ]
+                                },
+                                "type": "minecraft:spline"
+                            },
+                            "argument2": {
+                                "spline": {
+                                    "coordinate": {
+                                        "noise": "minecraft:continentalness",
+                                        "shift_x": {
+                                            "argument1": "minecraft:shift_x",
+                                            "argument2": 160.0,
+                                            "type": "minecraft:add"
+                                        },
+                                        "shift_y": 0,
+                                        "shift_z": "minecraft:shift_z",
+                                        "type": "minecraft:shifted_noise",
+                                        "xz_scale": 0.25,
+                                        "y_scale": 0
+                                    },
+                                    "points": [{
+                                            "derivative": 0,
+                                            "location": 0.3,
+                                            "value": 0.0
+                                        }, {
+                                            "derivative": 0,
+                                            "location": 0.5,
+                                            "value": 1.0
+                                        }
+                                    ]
+                                },
+                                "type": "minecraft:spline"
+                            },
+                            "type": "minecraft:min"
+                        },
+                        "argument2": {
+                            "spline": {
+                                "coordinate": {
+                                    "noise": "minecraft:continentalness",
+                                    "shift_x": {
+                                        "argument1": "minecraft:shift_x",
+                                        "argument2": -160.0,
+                                        "type": "minecraft:add"
+                                    },
+                                    "shift_y": 0,
+                                    "shift_z": "minecraft:shift_z",
+                                    "type": "minecraft:shifted_noise",
+                                    "xz_scale": 0.25,
+                                    "y_scale": 0
+                                },
+                                "points": [{
+                                        "derivative": 0,
+                                        "location": 0.3,
+                                        "value": 0.0
+                                    }, {
+                                        "derivative": 0,
+                                        "location": 0.5,
+                                        "value": 1.0
+                                    }
+                                ]
+                            },
+                            "type": "minecraft:spline"
+                        },
+                        "type": "minecraft:min"
+                    },
+                    "argument2": {
+                        "spline": {
+                            "coordinate": {
+                                "noise": "minecraft:continentalness",
+                                "shift_x": "minecraft:shift_x",
+                                "shift_y": 0,
+                                "shift_z": {
+                                    "argument1": "minecraft:shift_z",
+                                    "argument2": 160.0,
+                                    "type": "minecraft:add"
+                                },
+                                "type": "minecraft:shifted_noise",
+                                "xz_scale": 0.25,
+                                "y_scale": 0
+                            },
+                            "points": [{
+                                    "derivative": 0,
+                                    "location": 0.3,
+                                    "value": 0.0
+                                }, {
+                                    "derivative": 0,
+                                    "location": 0.5,
+                                    "value": 1.0
+                                }
+                            ]
+                        },
+                        "type": "minecraft:spline"
+                    },
+                    "type": "minecraft:min"
+                },
+                "argument2": {
+                    "spline": {
+                        "coordinate": {
+                            "noise": "minecraft:continentalness",
+                            "shift_x": "minecraft:shift_x",
+                            "shift_y": 0,
+                            "shift_z": {
+                                "argument1": "minecraft:shift_z",
+                                "argument2": -160.0,
+                                "type": "minecraft:add"
+                            },
+                            "type": "minecraft:shifted_noise",
+                            "xz_scale": 0.25,
+                            "y_scale": 0
+                        },
+                        "points": [{
+                                "derivative": 0,
+                                "location": 0.3,
+                                "value": 0.0
+                            }, {
+                                "derivative": 0,
+                                "location": 0.5,
+                                "value": 1.0
+                            }
+                        ]
+                    },
+                    "type": "minecraft:spline"
+                },
+                "type": "minecraft:min"
+            },
+            "argument2": {
+                "spline": {
+                    "coordinate": {
+                        "argument1": {
+                            "argument1": {
+                                "argument1": {
+                                    "argument1": {
+                                        "argument1": {
+                                            "argument1": {
+                                                "argument1": {
+                                                    "argument1": {
+                                                        "argument1": {
+                                                            "argument1": {
+                                                                "argument1": {
+                                                                    "argument1": {
+                                                                        "spline": {
+                                                                            "coordinate": {
+                                                                                "argument": {
+                                                                                    "noise": "minecraft:erosion",
+                                                                                    "shift_x": "minecraft:shift_x",
+                                                                                    "shift_y": 0,
+                                                                                    "shift_z": "minecraft:shift_z",
+                                                                                    "type": "minecraft:shifted_noise",
+                                                                                    "xz_scale": 0.25,
+                                                                                    "y_scale": 0
+                                                                                },
+                                                                                "type": "minecraft:abs"
+                                                                            },
+                                                                            "points": [{
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.0,
+                                                                                    "value": 1.0
+                                                                                }, {
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.12,
+                                                                                    "value": 0.5
+                                                                                }, {
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.3,
+                                                                                    "value": 0.0
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "type": "minecraft:spline"
+                                                                    },
+                                                                    "argument2": {
+                                                                        "spline": {
+                                                                            "coordinate": {
+                                                                                "argument": {
+                                                                                    "noise": "minecraft:erosion",
+                                                                                    "shift_x": {
+                                                                                        "argument1": "minecraft:shift_x",
+                                                                                        "argument2": 200.0,
+                                                                                        "type": "minecraft:add"
+                                                                                    },
+                                                                                    "shift_y": 0,
+                                                                                    "shift_z": "minecraft:shift_z",
+                                                                                    "type": "minecraft:shifted_noise",
+                                                                                    "xz_scale": 0.25,
+                                                                                    "y_scale": 0
+                                                                                },
+                                                                                "type": "minecraft:abs"
+                                                                            },
+                                                                            "points": [{
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.0,
+                                                                                    "value": 1.0
+                                                                                }, {
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.12,
+                                                                                    "value": 0.5
+                                                                                }, {
+                                                                                    "derivative": 0,
+                                                                                    "location": 0.3,
+                                                                                    "value": 0.0
+                                                                                }
+                                                                            ]
+                                                                        },
+                                                                        "type": "minecraft:spline"
+                                                                    },
+                                                                    "type": "minecraft:max"
+                                                                },
+                                                                "argument2": {
+                                                                    "spline": {
+                                                                        "coordinate": {
+                                                                            "argument": {
+                                                                                "noise": "minecraft:erosion",
+                                                                                "shift_x": {
+                                                                                    "argument1": "minecraft:shift_x",
+                                                                                    "argument2": -200.0,
+                                                                                    "type": "minecraft:add"
+                                                                                },
+                                                                                "shift_y": 0,
+                                                                                "shift_z": "minecraft:shift_z",
+                                                                                "type": "minecraft:shifted_noise",
+                                                                                "xz_scale": 0.25,
+                                                                                "y_scale": 0
+                                                                            },
+                                                                            "type": "minecraft:abs"
+                                                                        },
+                                                                        "points": [{
+                                                                                "derivative": 0,
+                                                                                "location": 0.0,
+                                                                                "value": 1.0
+                                                                            }, {
+                                                                                "derivative": 0,
+                                                                                "location": 0.12,
+                                                                                "value": 0.5
+                                                                            }, {
+                                                                                "derivative": 0,
+                                                                                "location": 0.3,
+                                                                                "value": 0.0
+                                                                            }
+                                                                        ]
+                                                                    },
+                                                                    "type": "minecraft:spline"
+                                                                },
+                                                                "type": "minecraft:max"
+                                                            },
+                                                            "argument2": {
+                                                                "spline": {
+                                                                    "coordinate": {
+                                                                        "argument": {
+                                                                            "noise": "minecraft:erosion",
+                                                                            "shift_x": "minecraft:shift_x",
+                                                                            "shift_y": 0,
+                                                                            "shift_z": {
+                                                                                "argument1": "minecraft:shift_z",
+                                                                                "argument2": 200.0,
+                                                                                "type": "minecraft:add"
+                                                                            },
+                                                                            "type": "minecraft:shifted_noise",
+                                                                            "xz_scale": 0.25,
+                                                                            "y_scale": 0
+                                                                        },
+                                                                        "type": "minecraft:abs"
+                                                                    },
+                                                                    "points": [{
+                                                                            "derivative": 0,
+                                                                            "location": 0.0,
+                                                                            "value": 1.0
+                                                                        }, {
+                                                                            "derivative": 0,
+                                                                            "location": 0.12,
+                                                                            "value": 0.5
+                                                                        }, {
+                                                                            "derivative": 0,
+                                                                            "location": 0.3,
+                                                                            "value": 0.0
+                                                                        }
+                                                                    ]
+                                                                },
+                                                                "type": "minecraft:spline"
+                                                            },
+                                                            "type": "minecraft:max"
+                                                        },
+                                                        "argument2": {
+                                                            "spline": {
+                                                                "coordinate": {
+                                                                    "argument": {
+                                                                        "noise": "minecraft:erosion",
+                                                                        "shift_x": "minecraft:shift_x",
+                                                                        "shift_y": 0,
+                                                                        "shift_z": {
+                                                                            "argument1": "minecraft:shift_z",
+                                                                            "argument2": -200.0,
+                                                                            "type": "minecraft:add"
+                                                                        },
+                                                                        "type": "minecraft:shifted_noise",
+                                                                        "xz_scale": 0.25,
+                                                                        "y_scale": 0
+                                                                    },
+                                                                    "type": "minecraft:abs"
+                                                                },
+                                                                "points": [{
+                                                                        "derivative": 0,
+                                                                        "location": 0.0,
+                                                                        "value": 1.0
+                                                                    }, {
+                                                                        "derivative": 0,
+                                                                        "location": 0.12,
+                                                                        "value": 0.5
+                                                                    }, {
+                                                                        "derivative": 0,
+                                                                        "location": 0.3,
+                                                                        "value": 0.0
+                                                                    }
+                                                                ]
+                                                            },
+                                                            "type": "minecraft:spline"
+                                                        },
+                                                        "type": "minecraft:max"
+                                                    },
+                                                    "argument2": {
+                                                        "spline": {
+                                                            "coordinate": {
+                                                                "argument": {
+                                                                    "noise": "minecraft:erosion",
+                                                                    "shift_x": {
+                                                                        "argument1": "minecraft:shift_x",
+                                                                        "argument2": 141.0,
+                                                                        "type": "minecraft:add"
+                                                                    },
+                                                                    "shift_y": 0,
+                                                                    "shift_z": {
+                                                                        "argument1": "minecraft:shift_z",
+                                                                        "argument2": 141.0,
+                                                                        "type": "minecraft:add"
+                                                                    },
+                                                                    "type": "minecraft:shifted_noise",
+                                                                    "xz_scale": 0.25,
+                                                                    "y_scale": 0
+                                                                },
+                                                                "type": "minecraft:abs"
+                                                            },
+                                                            "points": [{
+                                                                    "derivative": 0,
+                                                                    "location": 0.0,
+                                                                    "value": 1.0
+                                                                }, {
+                                                                    "derivative": 0,
+                                                                    "location": 0.12,
+                                                                    "value": 0.5
+                                                                }, {
+                                                                    "derivative": 0,
+                                                                    "location": 0.3,
+                                                                    "value": 0.0
+                                                                }
+                                                            ]
+                                                        },
+                                                        "type": "minecraft:spline"
+                                                    },
+                                                    "type": "minecraft:max"
+                                                },
+                                                "argument2": {
+                                                    "spline": {
+                                                        "coordinate": {
+                                                            "argument": {
+                                                                "noise": "minecraft:erosion",
+                                                                "shift_x": {
+                                                                    "argument1": "minecraft:shift_x",
+                                                                    "argument2": 141.0,
+                                                                    "type": "minecraft:add"
+                                                                },
+                                                                "shift_y": 0,
+                                                                "shift_z": {
+                                                                    "argument1": "minecraft:shift_z",
+                                                                    "argument2": -141.0,
+                                                                    "type": "minecraft:add"
+                                                                },
+                                                                "type": "minecraft:shifted_noise",
+                                                                "xz_scale": 0.25,
+                                                                "y_scale": 0
+                                                            },
+                                                            "type": "minecraft:abs"
+                                                        },
+                                                        "points": [{
+                                                                "derivative": 0,
+                                                                "location": 0.0,
+                                                                "value": 1.0
+                                                            }, {
+                                                                "derivative": 0,
+                                                                "location": 0.12,
+                                                                "value": 0.5
+                                                            }, {
+                                                                "derivative": 0,
+                                                                "location": 0.3,
+                                                                "value": 0.0
+                                                            }
+                                                        ]
+                                                    },
+                                                    "type": "minecraft:spline"
+                                                },
+                                                "type": "minecraft:max"
+                                            },
+                                            "argument2": {
+                                                "spline": {
+                                                    "coordinate": {
+                                                        "argument": {
+                                                            "noise": "minecraft:erosion",
+                                                            "shift_x": {
+                                                                "argument1": "minecraft:shift_x",
+                                                                "argument2": -141.0,
+                                                                "type": "minecraft:add"
+                                                            },
+                                                            "shift_y": 0,
+                                                            "shift_z": {
+                                                                "argument1": "minecraft:shift_z",
+                                                                "argument2": 141.0,
+                                                                "type": "minecraft:add"
+                                                            },
+                                                            "type": "minecraft:shifted_noise",
+                                                            "xz_scale": 0.25,
+                                                            "y_scale": 0
+                                                        },
+                                                        "type": "minecraft:abs"
+                                                    },
+                                                    "points": [{
+                                                            "derivative": 0,
+                                                            "location": 0.0,
+                                                            "value": 1.0
+                                                        }, {
+                                                            "derivative": 0,
+                                                            "location": 0.12,
+                                                            "value": 0.5
+                                                        }, {
+                                                            "derivative": 0,
+                                                            "location": 0.3,
+                                                            "value": 0.0
+                                                        }
+                                                    ]
+                                                },
+                                                "type": "minecraft:spline"
+                                            },
+                                            "type": "minecraft:max"
+                                        },
+                                        "argument2": {
+                                            "spline": {
+                                                "coordinate": {
+                                                    "argument": {
+                                                        "noise": "minecraft:erosion",
+                                                        "shift_x": {
+                                                            "argument1": "minecraft:shift_x",
+                                                            "argument2": -141.0,
+                                                            "type": "minecraft:add"
+                                                        },
+                                                        "shift_y": 0,
+                                                        "shift_z": {
+                                                            "argument1": "minecraft:shift_z",
+                                                            "argument2": -141.0,
+                                                            "type": "minecraft:add"
+                                                        },
+                                                        "type": "minecraft:shifted_noise",
+                                                        "xz_scale": 0.25,
+                                                        "y_scale": 0
+                                                    },
+                                                    "type": "minecraft:abs"
+                                                },
+                                                "points": [{
+                                                        "derivative": 0,
+                                                        "location": 0.0,
+                                                        "value": 1.0
+                                                    }, {
+                                                        "derivative": 0,
+                                                        "location": 0.12,
+                                                        "value": 0.5
+                                                    }, {
+                                                        "derivative": 0,
+                                                        "location": 0.3,
+                                                        "value": 0.0
+                                                    }
+                                                ]
+                                            },
+                                            "type": "minecraft:spline"
+                                        },
+                                        "type": "minecraft:max"
+                                    },
+                                    "argument2": {
+                                        "spline": {
+                                            "coordinate": {
+                                                "argument": {
+                                                    "noise": "minecraft:erosion",
+                                                    "shift_x": {
+                                                        "argument1": "minecraft:shift_x",
+                                                        "argument2": 100.0,
+                                                        "type": "minecraft:add"
+                                                    },
+                                                    "shift_y": 0,
+                                                    "shift_z": "minecraft:shift_z",
+                                                    "type": "minecraft:shifted_noise",
+                                                    "xz_scale": 0.25,
+                                                    "y_scale": 0
+                                                },
+                                                "type": "minecraft:abs"
+                                            },
+                                            "points": [{
+                                                    "derivative": 0,
+                                                    "location": 0.0,
+                                                    "value": 1.0
+                                                }, {
+                                                    "derivative": 0,
+                                                    "location": 0.12,
+                                                    "value": 0.5
+                                                }, {
+                                                    "derivative": 0,
+                                                    "location": 0.3,
+                                                    "value": 0.0
+                                                }
+                                            ]
+                                        },
+                                        "type": "minecraft:spline"
+                                    },
+                                    "type": "minecraft:max"
+                                },
+                                "argument2": {
+                                    "spline": {
+                                        "coordinate": {
+                                            "argument": {
+                                                "noise": "minecraft:erosion",
+                                                "shift_x": {
+                                                    "argument1": "minecraft:shift_x",
+                                                    "argument2": -100.0,
+                                                    "type": "minecraft:add"
+                                                },
+                                                "shift_y": 0,
+                                                "shift_z": "minecraft:shift_z",
+                                                "type": "minecraft:shifted_noise",
+                                                "xz_scale": 0.25,
+                                                "y_scale": 0
+                                            },
+                                            "type": "minecraft:abs"
+                                        },
+                                        "points": [{
+                                                "derivative": 0,
+                                                "location": 0.0,
+                                                "value": 1.0
+                                            }, {
+                                                "derivative": 0,
+                                                "location": 0.12,
+                                                "value": 0.5
+                                            }, {
+                                                "derivative": 0,
+                                                "location": 0.3,
+                                                "value": 0.0
+                                            }
+                                        ]
+                                    },
+                                    "type": "minecraft:spline"
+                                },
+                                "type": "minecraft:max"
+                            },
+                            "argument2": {
+                                "spline": {
+                                    "coordinate": {
+                                        "argument": {
+                                            "noise": "minecraft:erosion",
+                                            "shift_x": "minecraft:shift_x",
+                                            "shift_y": 0,
+                                            "shift_z": {
+                                                "argument1": "minecraft:shift_z",
+                                                "argument2": 100.0,
+                                                "type": "minecraft:add"
+                                            },
+                                            "type": "minecraft:shifted_noise",
+                                            "xz_scale": 0.25,
+                                            "y_scale": 0
+                                        },
+                                        "type": "minecraft:abs"
+                                    },
+                                    "points": [{
+                                            "derivative": 0,
+                                            "location": 0.0,
+                                            "value": 1.0
+                                        }, {
+                                            "derivative": 0,
+                                            "location": 0.12,
+                                            "value": 0.5
+                                        }, {
+                                            "derivative": 0,
+                                            "location": 0.3,
+                                            "value": 0.0
+                                        }
+                                    ]
+                                },
+                                "type": "minecraft:spline"
+                            },
+                            "type": "minecraft:max"
+                        },
+                        "argument2": {
+                            "spline": {
+                                "coordinate": {
+                                    "argument": {
+                                        "noise": "minecraft:erosion",
+                                        "shift_x": "minecraft:shift_x",
+                                        "shift_y": 0,
+                                        "shift_z": {
+                                            "argument1": "minecraft:shift_z",
+                                            "argument2": -100.0,
+                                            "type": "minecraft:add"
+                                        },
+                                        "type": "minecraft:shifted_noise",
+                                        "xz_scale": 0.25,
+                                        "y_scale": 0
+                                    },
+                                    "type": "minecraft:abs"
+                                },
+                                "points": [{
+                                        "derivative": 0,
+                                        "location": 0.0,
+                                        "value": 1.0
+                                    }, {
+                                        "derivative": 0,
+                                        "location": 0.12,
+                                        "value": 0.5
+                                    }, {
+                                        "derivative": 0,
+                                        "location": 0.3,
+                                        "value": 0.0
+                                    }
+                                ]
+                            },
+                            "type": "minecraft:spline"
+                        },
+                        "type": "minecraft:max"
+                    },
+                    "points": [{
+                            "derivative": 0,
+                            "location": 0.45,
+                            "value": 1.0
+                        }, {
+                            "derivative": 0,
+                            "location": 0.6,
+                            "value": 0.0
+                        }
+                    ]
+                },
+                "type": "minecraft:spline"
+            },
+            "type": "minecraft:min"
+        },
+        "type": "minecraft:cache_2d"
+    },
+    "type": "minecraft:flat_cache"
+}

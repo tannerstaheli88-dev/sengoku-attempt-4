@@ -3,6 +3,7 @@ package com.shioh.sengoku.ai;
 import com.shioh.sengoku.registry.SengokuBlocks;
 import com.shioh.sengoku.config.SengokuConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
@@ -68,6 +69,12 @@ public class AvoidShideGoal extends Goal {
         return this.isShideNearby();
     }
 
+    // Blocks that repel yokai
+    private boolean isRepellent(BlockPos pos) {
+        Block block = this.mob.level().getBlockState(pos).getBlock();
+        return block == SengokuBlocks.SHIDE || block == SengokuBlocks.SHIMEKAZARI;
+    }
+
     // Randomly sample nearby positions instead of scanning the whole area.
     private boolean isShideNearby() {
         BlockPos mobPos = this.mob.blockPosition();
@@ -77,7 +84,7 @@ public class AvoidShideGoal extends Goal {
         BlockPos to = mobPos.offset(immediateRadius, DETECTION_Y_RANGE, immediateRadius);
 
         for (BlockPos pos : BlockPos.betweenClosed(from, to)) {
-            if (this.mob.level().getBlockState(pos).getBlock() == SengokuBlocks.SHIDE) {
+            if (isRepellent(pos)) {
                 Vec3 awayPos = findFleePosition(pos);
                 if (awayPos != null) {
                     this.wantedPos = awayPos;
@@ -102,7 +109,7 @@ public class AvoidShideGoal extends Goal {
             int ry = this.mob.getRandom().nextInt(DETECTION_Y_RANGE * 2 + 1) - DETECTION_Y_RANGE;
 
             BlockPos samplePos = mobPos.offset(rx, ry, rz);
-            if (this.mob.level().getBlockState(samplePos).getBlock() == SengokuBlocks.SHIDE) {
+            if (isRepellent(samplePos)) {
                 Vec3 awayPos = findFleePosition(samplePos);
                 if (awayPos != null) {
                     this.wantedPos = awayPos;

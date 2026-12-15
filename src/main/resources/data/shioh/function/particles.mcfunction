@@ -25,7 +25,7 @@ execute as @a run scoreboard players operation @s prevDeaths = @s deaths
 
 execute as @e[type=sengoku:maikubi] at @s run particle minecraft:trial_spawner_detection_ominous ~ ~0.55 ~ 0.2 0.3 0.6 0 3 normal
 
-execute as @e[type=wither] at @s run particle minecraft:large_smoke ~ ~1.55 ~ 0.5 0.3 0.5 0 5 normal
+execute as @e[type=wither] at @s run particle minecraft:large_smoke ~ ~4.55 ~ 1.5 0.3 0.5 0 5 normal
 
 
 execute as @e[type=sengoku:umi_bozu] at @s run particle sengoku:dragon_splash ~ ~0 ~ 1.1 0.3 1.1 0 1 normal

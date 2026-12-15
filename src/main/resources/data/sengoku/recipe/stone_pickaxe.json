@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "category": "tutorial",
   "key": {
     "#": { "item": "minecraft:stick" },
     "X": { "tag": "minecraft:stone_tool_materials" }

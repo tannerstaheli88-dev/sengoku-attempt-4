@@ -17,7 +17,7 @@
     },
     "foliage_color": 11983713,
     "grass_color": 11983713,
-    "sky_color": 7254527,
+    "sky_color": 7907327,
     "water_color": 2459040,
     "water_fog_color": 2459040
   },
@@ -71,11 +71,14 @@
     [],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower"
     ],
     [
       "minecraft:glow_lichen",
       "minecraft:patch_tall_grass_2",
+	  "shioh:foliage/trees/transition/swamp",
       "minecraft:flower_plains",
       "shioh:foliage/grass/patch_pampas_grass_short",
       "shioh:foliage/grass/patch_pampas_grass",

@@ -1,0 +1,104 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "sengoku:yako_take",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "north": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "east": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "south": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "west": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "up": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "down": "true" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 1.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "count": "2" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 2.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "count": "3" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": 3.0,
+              "conditions": [
+                { "condition": "minecraft:block_state_property", "block": "sengoku:yako_take", "properties": { "count": "4" } }
+              ]
+            },
+            {
+              "function": "minecraft:set_count",
+              "add": true,
+              "count": -1.0
+            },
+            {
+              "function": "minecraft:limit_count",
+              "limit": { "min": 1.0 }
+            }
+          ]
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "sengoku:blocks/yako_take"
+}

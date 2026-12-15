@@ -21,7 +21,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.old_growth_taiga"
     },
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "water_color": 1864032,
     "water_fog_color": 1864032
   },
@@ -80,7 +80,8 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
-	  "shioh:foliage/trees/transition/grove"
+	  "shioh:foliage/trees/transition/grove",
+	  "shioh:foliage/trees/transition/dark_forest_edge"
     ],
     [
 	  "shioh:foliage/trees/transition/ginkgo",
@@ -89,7 +90,7 @@
       "minecraft:patch_large_fern",
       "shioh:foliage/trees/taiga/trees_new",
       "shioh:foliage/trees/taiga/trees_new_orange",
-      "shioh:foliage/trees/taiga/trees_new_orange_oak",
+      "shioh:foliage/trees/taiga/trees_new_oak",
       "minecraft:trees_old_growth_pine_taiga",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga",
@@ -98,6 +99,8 @@
       "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common"
@@ -232,5 +235,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.3
+  "temperature": 0.7
 }

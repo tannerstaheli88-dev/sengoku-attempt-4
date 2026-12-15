@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "yako_take_block",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "sengoku:yako_take"
+    }
+  },
+  "result": {
+    "id": "sengoku:yako_take_block",
+    "count": 1
+  }
+}

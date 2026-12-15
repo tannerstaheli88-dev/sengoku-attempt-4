@@ -56,20 +56,24 @@
 					"right_leg2.rz": "if(!is_on_ground&&is_in_water, torad( 10), 0) +torad(var.hy)/8*clamp(1-limb_speed*2, 0, 1)",
 					"left_arm2.rz": "if(!is_on_ground&&is_in_water, torad(-10), 0) -torad(var.hy)/8*clamp(1-limb_speed*2, 0, 1)",
 					"right_arm2.rz": "if(!is_on_ground&&is_in_water, torad( 10), 0) -torad(var.hy)/8*clamp(1-limb_speed*2, 0, 1)",
-					"left_leg2.tx": "( 0 +if(!is_on_ground&&is_in_water,  1, 0) +if(is_sitting, 3  , 0) ) * var.child_scale",
-					"right_leg2.tx": "(0 +if(!is_on_ground&&is_in_water, -1, 0) +if(is_sitting,-3  , 0) ) * var.child_scale",
-					"left_arm2.tx": "( 0 +if(!is_on_ground&&is_in_water,  1, 0) +if(is_sitting,-0.5, 0) ) * var.child_scale",
-					"right_arm2.tx": "(0 +if(!is_on_ground&&is_in_water, -1, 0) +if(is_sitting, 0.5, 0) ) * var.child_scale",
+					"left_leg2.tx": "( -4 +if(!is_on_ground&&is_in_water,  1, 0) +if(is_sitting, 3  , 0) ) * var.child_scale",
+					"right_leg2.tx": "(4 +if(!is_on_ground&&is_in_water, -1, 0) +if(is_sitting,-3  , 0) ) * var.child_scale",
+					"left_arm2.tx": "( -4 +if(!is_on_ground&&is_in_water,  1, 0) +if(is_sitting,-0.5, 0) ) * var.child_scale",
+					"right_arm2.tx": "(4 +if(!is_on_ground&&is_in_water, -1, 0) +if(is_sitting, 0.5, 0) ) * var.child_scale",
 					"left_leg2.ty": "-5+(  +if(!is_on_ground&&is_in_water,  1   +cos(var.swim)*1.5, clamp( (-2 +sin(torad( 90-22.5   )+var.ls/1.5)*2)*limb_speed*var.run +(sin(torad( 0  +20)+var.ls)*1.8)*clamp(limb_speed*6, 0, 1)*var.walk, -6, (-1+sin(torad( 0  +20)+var.ls))/2*clamp(limb_speed*6, 0, 1)*var.walk) ) +if(is_sitting,-2.7, 0) ) * var.child_scale +if(is_child, 0, 0)",
 					"right_leg2.ty": "-5+(  +if(!is_on_ground&&is_in_water,  1   -cos(var.swim)*1.5, clamp( (-2 +sin(torad( 0         )+var.ls/1.5)*2)*limb_speed*var.run +(sin(torad(180 +20)+var.ls)*1.8)*clamp(limb_speed*6, 0, 1)*var.walk, -6, (-1+sin(torad(180 +20)+var.ls))/2*clamp(limb_speed*6, 0, 1)*var.walk) ) +if(is_sitting,-2.7, 0) ) * var.child_scale +if(is_child, 0, 0)",
 					"left_arm2.ty": "-4+(  +if(!is_on_ground&&is_in_water, -1.5 +sin(var.swim)*1.5, clamp( (-2 +sin(torad(180     -45)+var.ls/1.5)*2)*limb_speed*var.run +(sin(torad(-90    )+var.ls)*1.8)*clamp(limb_speed*6, 0, 1)*var.walk, -6, (-1+sin(torad(-90    )+var.ls))/2*clamp(limb_speed*6, 0, 1)*var.walk) ) +if(is_sitting,-1  , 0) ) * var.child_scale +if(is_child, 0, 0)",
 					"right_arm2.ty": "-4+(  +if(!is_on_ground&&is_in_water, -1.5 -sin(var.swim)*1.5, clamp( (-2 +sin(torad(-90-22.5-45)+var.ls/1.5)*2)*limb_speed*var.run +(sin(torad( 90    )+var.ls)*1.8)*clamp(limb_speed*6, 0, 1)*var.walk, -6, (-1+sin(torad( 90    )+var.ls))/2*clamp(limb_speed*6, 0, 1)*var.walk) ) +if(is_sitting,-1  , 0) ) * var.child_scale +if(is_child, 0, 0)",
-					"left_leg2.tz": "(  +if(!is_on_ground&&is_in_water,  sin(var.swim)*4, (sin(torad( 0 -22.5   )+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad(-90 +20)+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting,-7, 0) ) * var.child_scale",
-					"right_leg2.tz": "(  +if(!is_on_ground&&is_in_water, -sin(var.swim)*4, (sin(torad(-90        )+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad( 90 +20)+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting,-7, 0) ) * var.child_scale",
-					"left_arm2.tz": "( +if(!is_on_ground&&is_in_water, -cos(var.swim)*4, (sin(torad( 90     -45)+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad(180    )+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting, 1, 0) ) * var.child_scale",
-					"right_arm2.tz": "( +if(!is_on_ground&&is_in_water,  cos(var.swim)*4, (sin(torad(180-22.5-45)+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad( 0     )+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting, 1, 0) ) * var.child_scale"
+					"left_leg2.tz": "3+(  +if(!is_on_ground&&is_in_water,  sin(var.swim)*4, (sin(torad( 0 -22.5   )+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad(-90 +20)+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting,-7, 0) ) * var.child_scale",
+					"right_leg2.tz": "3+(  +if(!is_on_ground&&is_in_water, -sin(var.swim)*4, (sin(torad(-90        )+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad( 90 +20)+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting,-7, 0) ) * var.child_scale",
+					"left_arm2.tz": "-4+( +if(!is_on_ground&&is_in_water, -cos(var.swim)*4, (sin(torad( 90     -45)+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad(180    )+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting, 1, 0) ) * var.child_scale",
+					"right_arm2.tz": "-4+( +if(!is_on_ground&&is_in_water,  cos(var.swim)*4, (sin(torad(180-22.5-45)+var.ls/1.5)*6)*limb_speed*var.run +(asin(sin(torad( 0     )+var.ls))*2.5 )*clamp(limb_speed*6, if(is_sitting, 0, 0.4), 1)*var.walk ) +if(is_sitting, 1, 0) ) * var.child_scale"
 				},
 				{
+					"tail2.rx": "if(!is_on_ground&&is_in_water, -cos(var.swim    )/8 , (-sin(var.ls-pi/4)/5 *limb_speed)*var.run +(-cos(     var.ls*2)/12*var.walk_speed)*var.walk -torad(15)) +tail.rx -body.rx +cos(var.b)/30",
+					"tail2.ry": "if(!is_on_ground&&is_in_water, -sin(var.swim/1.2)/12, (-cos(var.ls/1.2 )/12*limb_speed)*var.run +(-cos(pi/4+var.ls  )/12*var.walk_speed)*var.walk           )",
+					"tail2.rz": "-body.rz +sin(limb_swing+var.k/2 +var.r)*clamp(sin(limb_swing+(var.k/30) +var.r)/30, 0, 1) +(-cos(var.ls)/12*var.walk_speed)*var.walk",
+					"tail2.ty": "(cos(var.ls)/2*limb_speed )*var.run",
 					"var.y": "var.y2",
 					"var.y2": "var.y3",
 					"var.y3": "var.y4",
@@ -97,8 +101,24 @@
 					"translate": [0, 9.33333, 3.16667],
 					"boxes": [
 						{"coordinates": [-4.5, -4.83333, -7.66667, 9, 8, 11], "textureOffset": [0, 0]},
-						{"coordinates": [-4, -4.33333, -7.16667, 8, 7, 10], "textureOffset": [0, 19]},
-						{"coordinates": [-1, 0.66667, 2.83333, 2, 2, 3], "textureOffset": [52, 14]}
+						{"coordinates": [-4, -4.33333, -7.16667, 8, 7, 10], "textureOffset": [0, 19]}
+					],
+					"submodels": [
+						{
+							"id": "tail",
+							"invertAxis": "xy",
+							"translate": [0, 1.66667, 4.33333],
+							"submodels": [
+								{
+									"id": "tail2",
+									"invertAxis": "xy",
+									"translate": [0, 0, 0],
+									"boxes": [
+										{"coordinates": [-1, -1, -1.5, 2, 2, 3], "textureOffset": [52, 14]}
+									]
+								}
+							]
+						}
 					]
 				}
 			]
@@ -112,20 +132,20 @@
 				{
 					"id": "right_leg2",
 					"invertAxis": "xy",
-					"translate": [-3.75, 4, -0.25],
+					"translate": [4, 4.5, 3.5],
 					"boxes": [
-						{"coordinates": [2.25, -5, 2.25, 3, 10, 3], "textureOffset": [44, 31]},
-						{"coordinates": [1.75, -4, 1.75, 4, 10, 4], "textureOffset": [28, 36]}
+						{"coordinates": [-1.5, -5.5, -1.5, 3, 10, 3], "textureOffset": [44, 31]},
+						{"coordinates": [-2, -4.5, -2, 4, 10, 4], "textureOffset": [28, 36]}
 					]
 				},
 				{
 					"id": "left_leg2",
 					"invertAxis": "xy",
 					"mirrorTexture": "u",
-					"translate": [3.75, 4, -0.25],
+					"translate": [-4, 4.5, 3.5],
 					"boxes": [
-						{"coordinates": [-5.25, -5, 2.25, 3, 10, 3], "textureOffset": [44, 31]},
-						{"coordinates": [-5.75, -4, 1.75, 4, 10, 4], "textureOffset": [28, 36]}
+						{"coordinates": [-1.5, -5.5, -1.5, 3, 10, 3], "textureOffset": [44, 31]},
+						{"coordinates": [-2, -4.5, -2, 4, 10, 4], "textureOffset": [28, 36]}
 					]
 				}
 			]
@@ -139,20 +159,20 @@
 				{
 					"id": "right_arm2",
 					"invertAxis": "xy",
-					"translate": [-4, 4, 1],
+					"translate": [4, 4.75, -4],
 					"boxes": [
-						{"coordinates": [3, -5, -6, 2, 11, 2], "textureOffset": [24, 50]},
-						{"coordinates": [2.5, -4, -6.5, 3, 10, 3], "textureOffset": [44, 44]}
+						{"coordinates": [-1, -5.75, -1, 2, 11, 2], "textureOffset": [24, 50]},
+						{"coordinates": [-1.5, -4.75, -1.5, 3, 10, 3], "textureOffset": [44, 44]}
 					]
 				},
 				{
 					"id": "left_arm2",
 					"invertAxis": "xy",
 					"mirrorTexture": "u",
-					"translate": [4, 4, 1],
+					"translate": [-4, 4.75, -4],
 					"boxes": [
-						{"coordinates": [-5, -5, -6, 2, 11, 2], "textureOffset": [24, 50]},
-						{"coordinates": [-5.5, -4, -6.5, 3, 10, 3], "textureOffset": [44, 44]}
+						{"coordinates": [-1, -5.75, -1, 2, 11, 2], "textureOffset": [24, 50]},
+						{"coordinates": [-1.5, -4.75, -1.5, 3, 10, 3], "textureOffset": [44, 44]}
 					]
 				}
 			]

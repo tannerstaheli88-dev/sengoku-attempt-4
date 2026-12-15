@@ -177,9 +177,6 @@
             }, {
                 "name": "sengoku:shinobi_lord/attack2",
                 "stream": false
-            }, {
-                "name": "sengoku:shinobi_lord/attack3",
-                "stream": false
             }
         ],
         "subtitle": "subtitles.entity.shinobi_lord.attack"

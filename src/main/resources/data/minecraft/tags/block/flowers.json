@@ -7,6 +7,9 @@
     "minecraft:mangrove_propagule",
     "minecraft:cherry_leaves",
     "minecraft:pink_petals",
+	"sengoku:yellow_petals",
+	"sengoku:red_petals",
+	"sengoku:white_petals",
     "minecraft:chorus_flower",
     "minecraft:spore_blossom"
   ]

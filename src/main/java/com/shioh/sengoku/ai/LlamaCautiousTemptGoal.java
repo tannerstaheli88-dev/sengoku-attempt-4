@@ -135,8 +135,8 @@ public boolean canContinueToUse() {
                     dz /= length;
                     
                     // Move away from player
-                    double fleeX = this.llama.getX() + dx * 12.0;
-                    double fleeZ = this.llama.getZ() + dz * 12.0;
+                    double fleeX = this.llama.getX() + dx * 32.0;
+                    double fleeZ = this.llama.getZ() + dz * 32.0;
                     
                     this.llama.getNavigation().moveTo(fleeX, this.llama.getY(), fleeZ, this.fleeSpeed);
                 }

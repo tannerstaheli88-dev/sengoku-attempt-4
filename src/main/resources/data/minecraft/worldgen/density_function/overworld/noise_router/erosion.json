@@ -1,5 +1,21 @@
 {
   "type": "minecraft:add",
-  "argument1": "minecraft:overworld/erosion",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": "minecraft:overworld/erosion",
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1,
+        "argument2": { "type": "minecraft:mul", "argument1": -1, "argument2": "shioh:overworld/fuji_slope" }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": { "type": "minecraft:mul", "argument1": "shioh:overworld/fuji_slope", "argument2": -0.5 },
+      "argument2": { "type": "minecraft:mul", "argument1": "shioh:overworld/fuji_peak", "argument2": -0.4 }
+    }
+  },
   "argument2": 0
 }

@@ -1,0 +1,6 @@
+{
+    "parent": "block/template_single_face",
+    "textures": {
+        "texture": "sengoku:block/yako_take_block_inside"
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "yako_take",
+  "ingredients": [
+    {
+      "item": "sengoku:yako_take_block"
+    }
+  ],
+  "result": {
+    "id": "sengoku:yako_take",
+    "count": 9
+  }
+}

@@ -15,7 +15,7 @@
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 8233983,
+    "sky_color": 7907327,
     "water_color": 2459040,
     "foliage_color": 4425295,
     "water_fog_color": 2459040
@@ -81,24 +81,32 @@
     [],
     [
       "minecraft:spring_water",
-      "minecraft:spring_lava"
+      "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
+	  "shioh:foliage/trees/transition/lite/trees_birch",
+	  "shioh:foliage/trees/transition/taiga_birch",
+	  "shioh:foliage/trees/transition/taiga_jungle"
     ],
     [
       "minecraft:glow_lichen",
       "minecraft:patch_large_fern",
-	  "shioh:foliage/trees/taiga/conifer_trees_giant",
+	  "shioh:foliage/trees/taiga/sugi_trees",
       "shioh:foliage/trees/secondary/forest_oak",
       "minecraft:trees_taiga",
       "minecraft:flower_default",
       "minecraft:patch_grass_taiga",
       "minecraft:brown_mushroom_taiga",
       "minecraft:red_mushroom_taiga",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common"
     ],
     [
       "minecraft:freeze_top_layer",
+	  "shioh:terrain/snow_patches_jagged_edges",
 	  "shioh:misc/dense_steam",
 	  "shioh:misc/snowy/layer/lite/first",
       "shioh:misc/snowy/layer/lite/second",
@@ -229,5 +237,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": 0.5
+  "temperature": 0.6
 }

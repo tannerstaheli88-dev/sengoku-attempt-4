@@ -53,7 +53,7 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
     private static int jukeboxScanCooldown = 0;
     private static final int CHECK_INTERVAL = 20; // check once per second
     private static final int FADE_OUT_TICKS = 40; // 2 seconds fade out
-    private static final int FADE_IN_DELAY = 10; // 0.5 second pause before fade in
+    private static final int CROSSFADE_TICKS = 30; // 1.5 seconds, old and new tracks overlap
     private static final int FADE_IN_TICKS = 20; // 1 second fade in
     private static final int REPLAY_INTERVAL = 9600; // 8 minutes (480 seconds) before playing next track
     private static final int RAID_REPLAY_INTERVAL = 6000; // 5 minutes (300 seconds) for raid music
@@ -63,7 +63,7 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
     private static final int DRAGON_PHASE_2_REPLAY_INTERVAL = 3000;
     private static final int SHINOBI_LORD_PHASE_1_REPLAY_INTERVAL = 2100; // 1:45 (105s)
     private static final int SHINOBI_LORD_PHASE_2_REPLAY_INTERVAL = 3540; // 3:40 (220s)
-    private static final int TATARIGAMI_REPLAY_INTERVAL = 3900; // 3:15 (ticks)
+    private static final int TATARIGAMI_REPLAY_INTERVAL = 3850; // 3:15 (ticks)
     private static final int RYUGU_REPLAY_INTERVAL = 3760; // 3:08 (188s -> 3760 ticks)
     private static final int COMBAT_RYUGU_REPLAY_INTERVAL = 1800; // 1:30 (90s -> 1800 ticks)
     private static final int DAY_REPLAY_INTERVAL = 4400; // 3:40 (220s)
@@ -430,6 +430,10 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
         } catch (Throwable ignored) {}
     }
 
+    public static boolean isTatarigamiActive() {
+        return tatarigamiServerActiveFlag_client;
+    }
+
     // Called by server packet receiver when server reports a nearby Wither (Tatarigami) is aggro.
     public static void setTatarigamiServerActive(boolean active) {
         Minecraft client = Minecraft.getInstance();
@@ -694,8 +698,7 @@ LocalPlayer player = client.player;
         // If Yuki Onna suppression is active (local overlay OR server aggro), ensure no music plays and skip all music logic.
         if (isYukiSuppressed()) {
             try { client.getMusicManager().stopPlaying(); } catch (Throwable ignored) {}
-            try { if (currentMusicInstance != null) client.getSoundManager().stop(currentMusicInstance); } catch (Throwable ignored) {}
-            currentMusicInstance = null;
+            stopCurrentMusic(client);
             try { if (victoryMusicInstance != null) client.getSoundManager().stop(victoryMusicInstance); } catch (Throwable ignored) {}
             victoryMusicInstance = null;
             // Clear transient flags that would otherwise start new tracks
@@ -709,6 +712,17 @@ LocalPlayer player = client.player;
         }
 
         if (justQueuedTicks > 0) justQueuedTicks--; // countdown queue grace
+
+        // Crossfade countdown: tick down and stop the outgoing track once its fade completes
+        if (previousMusicInstance != null) {
+            if (previousFadeTicksRemaining > 0) {
+                previousFadeTicksRemaining--;
+            }
+            if (previousFadeTicksRemaining <= 0) {
+                try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
+                previousMusicInstance = null;
+            }
+        }
         boolean justExpired = false;
         if (victoryCooldownTicks > 0) {
             victoryCooldownTicks--; // global cooldown after victory
@@ -854,25 +868,13 @@ LocalPlayer player = client.player;
             }
         }
 
-        // Handle fade transitions
+        // Handle category transitions: old and new tracks overlap
         if (targetCategory != currentCategory && !isFading) {
             // Reset replay timer when switching categories
             replayTicksRemaining = 0;
-            
-            // Start fade out if music is playing
-            if (currentMusicInstance != null && currentMusicInstance.isPlaying()) {
-                try { sengokuFabric.LOGGER.info("[Music] Switching {} -> {} (start fade out)", currentCategory, targetCategory); } catch (Throwable ignored) {}
-                isFading = true;
-                fadeCooldown = FADE_OUT_TICKS;
-                // Tell instance to fade out
-                currentMusicInstance.setTargetVolume(0.01f, FADE_OUT_TICKS);
-                fadeTicksRemaining = FADE_OUT_TICKS;
-            } else {
-                // No music playing, switch immediately
-                try { sengokuFabric.LOGGER.info("[Music] Switching {} -> {} (no current music; play immediately)", currentCategory, targetCategory); } catch (Throwable ignored) {}
-                currentCategory = targetCategory;
-                playMusicForCategory(client, currentCategory);
-            }
+            try { sengokuFabric.LOGGER.info("[Music] Switching {} -> {} (crossfade)", currentCategory, targetCategory); } catch (Throwable ignored) {}
+            currentCategory = targetCategory;
+            crossfadeReplayCategory(client, currentCategory);
         }
 
         // Fade-out countdown
@@ -910,16 +912,6 @@ LocalPlayer player = client.player;
             }
         }
 
-        // Crossfade countdown: tick down and stop the outgoing track once its fade completes
-        if (previousMusicInstance != null) {
-            if (previousFadeTicksRemaining > 0) {
-                previousFadeTicksRemaining--;
-            }
-            if (previousFadeTicksRemaining <= 0) {
-                try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
-                previousMusicInstance = null;
-            }
-        }
 
         // Fade-in countdown; once complete, return to normal start volume behaviour
         if (isFadingIn) {
@@ -1257,14 +1249,15 @@ if (!canSeeSky) {
         }
 
         // Move the current instance into "previous" and start fading it out.
-        if (currentMusicInstance != null && currentMusicInstance.isPlaying()) {
+        // No isPlaying() check: a just-queued track must not be orphaned.
+        if (currentMusicInstance != null) {
             // If a prior crossfade-out hadn't finished yet, cut it now to avoid stacking tracks.
             if (previousMusicInstance != null) {
                 try { client.getSoundManager().stop(previousMusicInstance); } catch (Throwable ignored) {}
             }
             previousMusicInstance = currentMusicInstance;
-            previousMusicInstance.setTargetVolume(0.01f, FADE_OUT_TICKS);
-            previousFadeTicksRemaining = FADE_OUT_TICKS;
+            previousMusicInstance.setTargetVolume(0.01f, CROSSFADE_TICKS);
+            previousFadeTicksRemaining = CROSSFADE_TICKS;
         }
 
         // Detach so playMusicForCategory() below doesn't stop it via the currentMusicInstance check.
@@ -1272,10 +1265,10 @@ if (!canSeeSky) {
 
         // Start the new instance fading in on top of the outgoing one.
         isFadingIn = true;
-        fadeInTicksRemaining = FADE_IN_TICKS;
+        fadeInTicksRemaining = CROSSFADE_TICKS;
         playMusicForCategory(client, category);
         if (currentMusicInstance != null) {
-            currentMusicInstance.setTargetVolume(1.0f, FADE_IN_TICKS);
+            currentMusicInstance.setTargetVolume(1.0f, CROSSFADE_TICKS);
         }
     }
 

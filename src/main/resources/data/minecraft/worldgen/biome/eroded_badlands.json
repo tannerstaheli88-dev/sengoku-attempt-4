@@ -3,7 +3,7 @@
   "downfall": 0.2,
   "has_precipitation": true,
   "effects": {
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "fog_color": 14017791,
     "water_color": 3829036,
     "water_fog_color": 3829036,
@@ -127,8 +127,7 @@
   "features": [
     [
       "shioh:terrain/onsen_deepslate2",
-      "shioh:terrain/onsen_small",
-      "shioh:terrain/base_mangrove_swamp"
+      "shioh:terrain/onsen_small"
     ],
     [
       "shioh:misc/mossyboulders",

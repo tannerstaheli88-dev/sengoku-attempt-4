@@ -3,6 +3,7 @@
   "values": [
     "minecraft:grass_block",
     "minecraft:dirt",
+	"minecraft:cobbled_deepslate",
     "minecraft:coarse_dirt",
     "#minecraft:base_stone_overworld"
   ]

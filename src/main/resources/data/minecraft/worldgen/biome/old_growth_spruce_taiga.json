@@ -22,7 +22,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.old_growth_taiga"
     },
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "grass_color": 11579457,
     "water_color": 1864032,
     "water_fog_color": 1864032
@@ -99,6 +99,8 @@
       "minecraft:red_mushroom_old_growth",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common"

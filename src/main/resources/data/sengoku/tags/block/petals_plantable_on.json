@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:gravel",
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:end_stone",
+    "minecraft:end_stone_bricks",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:base_stone_nether",
+    "#minecraft:base_stone_end",
+	"minecraft:mossy_cobblestone",
+	"minecraft:sandstone",
+	"minecraft:sand",
+	"minecraft:smooth_sandstone",
+    "minecraft:cobblestone",
+	"minecraft:cobbled_deepslate",
+    "minecraft:andesite",
+    "minecraft:diorite",
+    "minecraft:granite"
+  ]
+}

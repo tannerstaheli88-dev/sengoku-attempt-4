@@ -22,7 +22,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 7972607,
+    "sky_color": 7907327,
     "water_color": 2459040,
     "water_fog_color": 2459040
   },
@@ -100,9 +100,13 @@
       "shioh:foliage/trees/secondary/forest_pine",
       "shioh:foliage/trees/serotinal/forest_montane",
       "shioh:foliage/trees/serotinal/conifer_trees",
-      "minecraft:flower_default",
+      "shioh:foliage/grass/flower_serotinal",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
+	  "shioh:misc/shiitake_patch_large",
+	  "shioh:misc/red_take_patch_large",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin"
     ],

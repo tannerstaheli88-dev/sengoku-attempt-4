@@ -1,13 +1,12 @@
 {
-	"credit": "Made with Blockbench",
+	"credit": "Created by FreshLX for Fresh Animations",
 	"textureSize": [128, 128],
-	"texture": "panda.png",
 	"models": [
 		{
 			"part": "head",
 			"id": "head",
 			"invertAxis": "xy",
-			"translate": [-2, -21, 14],
+			"translate": [0, 0, 0],
 			"submodels": [
 				{
 					"id": "Created_by_FreshLX_for_Fresh_Animations",
@@ -17,102 +16,206 @@
 			],
 			"animations": [
 				{
-					"var.r": "random(id)*pi*4",
-					"var.b": "var.r+age/if(is_child, 5, 10)",
-					"var.ls": "limb_swing/if(is_child, 1.5, 1)",
-					"var.swim": "var.r +age/if(is_child, 1.4, 2.1)",
-					"var.run": "clamp(if(limb_speed>=if(is_child, 0.4, 0.85), min(20, var.run +0.1 *frame_time*20), max(0, var.run -0.1 *frame_time*20)), 0, if(is_child, 1.2, 1))",
-					"var.walk": "clamp(1-var.run, 0, 1)",
-					"var.sleep": " if(body.rz!=0  , 1, 0)",
-					"var.pounce": "if(body.rx>pi/2, 1, 0)"
+					"varb.pfc": "frame_counter == var.pre_frame_counter",
+					"var.bodyrx": "if( varb.pfc, var.bodyrx, body.rx )",
+					"var.headrx": "if( varb.pfc, var.headrx, head.rx-torad(head_pitch) )",
+					"var.headrz": "if( varb.pfc, var.headrz, head.rz )",
+					"var.leg1rz": "if( varb.pfc, var.leg1rz, leg1.rz )",
+					"var.leg1rx": "if( varb.pfc, var.leg1rx, leg1.rx )",
+					"var.leg2rx": "if( varb.pfc, var.leg2rx, leg2.rx )",
+					"var.leg3rx": "if( varb.pfc, var.leg3rx, leg3.rx )",
+					"var.leg4rx": "if( varb.pfc, var.leg4rx, leg4.rx )",
+					"var.leg_check_buffer": " if( (var.leg1rx+var.leg3rx)!=0, 1, max( 0, var.leg_check_buffer  -frame_time*10 ) )",
+					"var.head_check_buffer": "if(  var.headrz!=0, 1, max( 0, var.head_check_buffer -frame_time*10 ) )",
+					"varb.sat": "var.leg1rz>0",
+					"var.sitting": "if( varb.pfc, var.sitting, if( varb.sat  , clamp((var.bodyrx-1.5707964)/0.16999996,1,1), 0 )*min(1,frame_time*8) +var.sitting*max(0,1-frame_time*8) )",
+					"var.eating": " if( varb.pfc,  var.eating, if( varb.sat && between( var.leg3rx +var.leg4rx,-1.2,-0.4 ), 1, 0 )*min(1,frame_time*8) +var.eating *max(0,1-frame_time*8) )",
+					"var.upset": "  if( varb.pfc, var.upset, if( var.head_check_buffer>0  , 1, 0 )*min(1,frame_time*4) +var.upset  *max(0,1-frame_time*4) )",
+					"var.hide": " if( varb.pfc,  var.hide, if( var.sitting>0.9 && var.leg3rx==-0.9  , 1, 0 )*min(1,frame_time*4) +var.hide *max(0,1-frame_time*4) )",
+					"var.lying": "  if( varb.pfc, var.lying, if( !varb.sat && var.leg_check_buffer>0 && var.headrx>0, var.headrx/1.5707964, 0 )*min(1,frame_time*4) +var.lying  *max(0,1-frame_time*4) )",
+					"var.rolling": "if( varb.pfc, var.rolling, if( !varb.sat && (leg1.rx+leg3.rx)==0 && var.headrx>0, var.headrx/15.0561945, 0 )*min(1,frame_time*8) +var.rolling*max(0,1-frame_time*8) )",
+					"var.panda_poses": "max( 0, 1 -var.sitting -var.lying -var.rolling )",
+					"var.sneeze": " if( varb.pfc,  var.sneeze, if( is_child && var.panda_poses>0.99 && var.headrx<0, var.headrx, 0 )*min(1,frame_time*6) +var.sneeze *max(0,1-frame_time*6) )",
+					"var.eat_swing": " if( varb.pfc, var.eat_swing, (( var.headrx )-1.57)*5*var.sitting*min(1,frame_time*32) +var.eat_swing *max(0,1-frame_time*32) )",
+					"var.eat_follow": "if( varb.pfc, var.eat_follow,  var.eat_swing*min(1,frame_time*8 ) +var.eat_follow*max(0,1-frame_time*8 ) )",
+					"var.id": "random(id)*pi*4",
+					"var.ls_offset": "if( varb.pfc, var.ls_offset, limb_speed>=if( varb.baby_model && !is_on_ground, 0.2, is_child && !varb.baby_model, 0.7, 0.55 ), var.ls_offset + frame_time*4 * limb_speed, var.ls_offset )",
+					"var.ls": "limb_swing * if(varb.baby_model, 0.7, is_child, 0.5, 1) -var.ls_offset*if( varb.baby_model, 4, 1 )",
+					"var.position": "if( varb.pfc, var.position, is_riding || !equals(pos_y,var.pre_posy,2), pos_y, pos_y*min(1,frame_time*16) +var.position*max(0,1-frame_time*16) )",
+					"var.vs": "if( varb.pfc, var.vs, !equals(pos_y,var.pre_posy,2), 0, (var.position-pos_y) )",
+					"var.Bt": "var.id +age/if(is_child, 50, 70)*pi*2",
+					"var.St": "var.id +age/if(is_child, 9, 12)*pi +limb_swing/if(is_in_water, 1.5, 4) -pos_y/4",
+					"var.Ct": "var.id +age/if(is_child, 1.2, 1.8) -cos( var.id +age/if(is_child, 1.2, 1.8) )/3",
+					"var.It": "( var.id +age*if(is_child, 1.3, 1)*(0.7+0.3*random(id)) )/21",
+					"var.idl2": "max( 0, 1-limb_speed*var.panda_poses * 2 )*max(0, 1 -var.swim -var.lying )",
+					"var.idle": "max( 0, 1-limb_speed*var.panda_poses * if( is_in_water, 8, 6 ) )",
+					"var.move": "min( 1, limb_speed*var.panda_poses * if( is_in_water, 8, 6 ) )",
+					"var.air": "clamp( if( varb.pfc, var.air, age>60 && !is_riding && !is_on_ground && !is_in_water, var.air +if(var.vs<0, 0.4, 6)*frame_time, var.air -6 *frame_time ), 0, 1 )",
+					"var.run": "clamp( if( varb.pfc, var.run, limb_speed>=if( is_child, 0.6, 0.55 ), var.run +6 *frame_time, var.run -3 *frame_time ), 0, max(0, var.panda_poses -var.swim -var.air ) )",
+					"var.walk": "clamp(1-var.run-var.air, 0, (1-var.swim) )*if(is_child, 1.3, 0.8)",
+					"var.swiA": "clamp(if(varb.pfc, var.swiA, !is_riding&&!is_on_ground&&is_in_water, var.swiA +0.8 *frame_time, var.swiA -2 *frame_time ), 0, 1 )",
+					"var.swim": "clamp(-0.5 +var.swiA*2, 0, var.panda_poses )",
+					"var.hurt": "(hurt_time/10)*(hurt_time/10)*max(0, (1-hurt_time/10)*8 )",
+					"varb.jumping": "!is_on_ground && !is_in_water && pos_y > var.pre_posy && age>9 || var.t_jump!=0",
+					"varb.falling": "!is_on_ground && !is_in_water && pos_y < var.pre_posy",
+					"var.t_land": "clamp( if( varb.pfc, var.t_land, (var.t_land==0 || var.t_land==1) && varb.falling, 0, var.t_land + frame_time*0.7 * if(varb.falling,4,2) ), 0, 1)",
+					"var.t_jump": "clamp( if( varb.pfc, var.t_jump, (var.t_jump==1 && is_on_ground) || !varb.jumping, 0, var.t_jump + frame_time*0.7 * 2  ), 0, 1)",
+					"var.t_fall": "clamp( if( varb.pfc, var.t_fall, var.air>0.4, var.t_fall +6 *frame_time, var.t_fall -6 *frame_time ), 0, 1)",
+					"var.fall_amp": "if( varb.pfc, var.fall_amp, max(0, var.fall_amp - frame_time * var.fall_amp * if(var.t_land<0.7, 3, 6) +if( !is_on_ground, var.vs/if(is_child, 2, 4)*frame_time*60, 0 ) ) )",
+					"var.jump": "sin( ( var.t_jump -pow( var.t_jump, 2 )/2 )*2*pi )*if(is_child, 1.5, 1.3)*(1-var.rolling)",
+					"var.land": "sin( ( clamp(-0.2 +var.t_land*1.2, 0, 1) -pow(clamp(-0.2 +var.t_land*1.2, 0, 1 ),2 )/2 )*2*pi )*sqrt( clamp(var.fall_amp*2, 0, if(is_alive, 3, 0)) )*(1-var.rolling)",
+					"var.fall": "clamp( if(age>9, var.vs, 0 ), -1.5, 1.5 )*(1-var.rolling)",
+					"var.tr": "if( varb.pfc, var.tr, !equals(rot_y,var.pre_roty,1), rot_y, ( age>9 && var.tp> 0 && var.idle>0.98 || abs(rot_y-var.pre_roty)>0 ) && var.lying<=0.01, var.tr, rot_y )",
+					"var.tp": "if( varb.pfc, var.tp, ( age>9 && var.tp==0 && var.idle>0.98 && abs(rot_y-var.pre_roty)>0 ) && var.lying<=0.01, 1, max(0, var.tp -1.5 *frame_time ) )",
+					"var.tq": "todeg( clamp( rot_y -var.tr, -pi/2, pi/2 ) )",
+					"var.turnR": "if( !is_riding && var.tq>0, 1, 0 )*var.idle*max(0, 1 -var.swim -var.lying )*0",
+					"var.turnL": "if( !is_riding && var.tq<0, 1, 0 )*var.idle*max(0, 1 -var.swim -var.lying )*0",
+					"var.rr": "if( varb.pfc, var.rr, !equals(rot_y,var.pre_roty,1), rot_y, ( age>9 && !is_riding && var.idle>0.98 && var.tp>0 ) || var.lying>0.01, var.rr, rot_y )",
+					"var.chew": "clamp( if( varb.pfc, var.chew, var.eating>0.5, var.chew +4 *frame_time, var.chew -0.08 *frame_time ), 0, 1)",
+					"var.NAlook": " clamp( if( varb.pfc, var.NAlook, head_pitch==0 && is_on_ground && (  -1 +sin(var.id +(age+limb_swing)/88 )*3  )>0  , var.NAlook  +0.8 *frame_time, var.NAlook  -0.8 *frame_time ), 0, max(0, var.panda_poses -var.run ) )",
+					"var.NAshake": "clamp( if( varb.pfc, var.NAshake, is_on_ground && (-398.7 +sin(var.id +(age+limb_swing)/250)*400)>0.9, var.NAshake +1.6 *frame_time, var.NAshake -0.8 *frame_time ), var.upset, var.panda_poses )",
+					"var.Nlook": "0.5-0.5*cos( var.NAlook*pi )",
+					"var.Nshake": "0.5-0.5*cos( pow( var.NAshake, 3)*pi )",
+					"var.Nhappy": "if( is_aggressive, 0, 0.5-0.5*cos( clamp( -7*(1-var.sitting-var.lying/2) +sin(var.id +(age+limb_swing)/180)*8, 0.15*var.lying, 1 )*pi ) )*max(0, 1 -var.upset -var.hide )",
+					"var.hy": "clamp( 90*sin(torad(head_yaw))*max(0, 1 -var.eating -var.NAshake -var.rolling ), -90, 90 )*(1-1.5*var.lying)",
+					"var.hp": "head_pitch*max(0, 1 -var.eating -var.rolling )*(1-2*var.lying)",
+					"var.Created_by_FreshLX_for_Fresh_Animations": "1"
 				},
 				{
-					"head2.rx": "-if(!is_on_ground&&is_in_water, torad(10), (-sin(torad(-90)+var.ls)/8*limb_speed)*var.run ) +if(is_on_ground||is_in_water, -body.rx +torad(head_pitch)/1.3, torad(-90)) +if(var.sleep==1, torad(88) +cos(torad(45)+var.b)/40, is_sitting, if(is_on_ground, 0, torad(60)), 0)",
-					"head2.ry": " if(!is_on_ground&&is_in_water, 0, (sin(torad(5) +var.ls)/10*limb_speed)*var.walk ) +if(var.sleep==1, if(is_child, torad(-10), torad(-22)), var.pounce==1, -body.ry*2, 0) +torad(head_yaw)*if(is_sitting, 0.7, 0) -torad(head_yaw)/20",
-					"head2.rz": "-if(!is_on_ground&&is_in_water, 0, if(var.sleep==1, if(is_child, torad(-85), torad(-80)), 0)*var.walk ) +body.ry -torad(head_yaw)/if(is_sitting, 3, 1.5)",
-					"head2.tx": "if(var.sleep==1, if(is_child, 3, 1), 0)",
-					"head2.tz": " 4.5  +if(is_child, 1.2, 0) +if(!is_on_ground&&is_in_water, -1, sin(torad(-45)+var.ls)*limb_speed*var.run ) +if(var.sleep==1, if(is_child, -0.5, 0), var.pounce==1, -1.5 +sin(var.b+torad(45))/4, is_sitting, -0.5, sin(var.b+torad(45))/4 +1)",
-					"head2.ty": "-13.5 +if(is_child, 0.5, 0) +if(!is_on_ground&&is_in_water,  1, is_sitting, if(is_child, -3, -0.5) +sin(var.b+torad(45))/4, 0)",
-					"head2.sx": "if(is_child, 1.5, 1)",
+					"body.rx": "torad( -20*var.jump*if(is_child,1.5,1) +45*var.fall  )",
+					"body.ry": "torad( -3*sin(var.St*1.5)*var.t_fall  )",
+					"body.rz": "torad(  2*cos(var.St*1.5)*var.t_fall  )",
+					"body.tx": "0",
+					"body.ty": "( if( varb.baby_model, 15, is_child, 11 +5*var.child_scale, 12 ) +24*var.child_scale  +if(is_ridden, 0, if(is_child, 3, 6) )*var.swiA  +6*var.rolling +sin(var.rolling*pi) -2*var.hide -var.lying*if( is_child && !varb.baby_model, 3, 1 )  ) * (1-0.5*var.child_scale)",
+					"body.tz": "(  -var.hide +4*var.rolling  ) * (1-0.5*var.child_scale)",
+					"torso.rx": "torad(  ( cos(var.Bt)/2 +2*cos(var.ls*2)*var.move )*var.walk +(-3 -12*cos(var.ls) )*limb_speed*var.run +( cos(var.St*2) )*var.swim +( (10-40*var.sitting)*cos(var.t_land*4)*var.land ) +((-1+cos( var.tp*pi*4 +cos( var.tp*pi*4 )/4 ))/60*var.tq)*(var.turnL+var.turnR)  +( -2 -5*sin(var.ls  ) )*var.hurt  +( ( 10 -sin(var.Bt)/2 )*var.sitting +2*var.eat_swing*var.eating +20*var.hide +10*sin(var.rolling*pi) )  -20*cos( var.sneeze*pi )*var.sneeze  )",
+					"torso.ry": "torad( var.hy/10*var.idl2  +( 1.5*cos(var.St  ) )*var.swim +(-var.tq*(1-var.tp)  +var.tq/2*(1+cos(var.tp*pi  )) )*(var.turnL+var.turnR)  +(  10*cos(var.ls/1.5) )*var.hurt  +3*cos(clamp(0.5+sin(-pi/18+var.It),0,1)*pi)*var.Nlook*(1-var.swim)  )",
+					"torso.rz": "torad(  ( -5*sin( pi/8 +var.ls )*var.move )*var.walk +( 4*sin(var.ls) )*limb_speed*var.run +(-5*sin(-pi/7+var.St) )*var.swim +( var.tq/30*sin( var.tp*pi*2 )*(1-cos(var.tp*pi*2)) )*(var.turnL-var.turnR)  +(  -2*sin(var.ls  ) )*var.hurt  -7*cos(var.id+age/1.3)*var.Nshake  -(3-2*var.sitting)*cos(var.Bt*1.6)*var.Nhappy  )",
+					"torso.tx": "( ( 2*sin(torad(var.tq*var.tp))*( 1+cos(var.tp*pi) )/2 )*(var.turnL+var.turnR)  +0.4*var.lying*cos(var.Bt*1.6)*var.Nhappy  ) * if( varb.baby_model, 0.5, 1 )",
+					"torso.ty": "( if( varb.baby_model,-8.7,-12 )  +( ( 0.2 +cos(pi/9+var.ls*2)*0.24 )*var.move -sin(var.Bt)/6*(var.panda_poses+var.lying) )*var.walk  +( sin(pi/4+var.ls) )*limb_speed*var.run  +( var.jump*0 -max(0,var.fall) +4*var.land )*(1-var.sitting/2)  +var.tq/90*( 1-cos(var.tp*pi*2) )/4*(var.turnL+var.turnR)  +( 1 +0.5*cos(var.ls) )*var.hurt  +( ( -sin(var.Bt)/8 )*var.sitting  +cos(var.Bt*3.2)/4*var.Nhappy*(1-var.sitting-var.lying) +var.eat_swing/4*var.eating +sin( var.sneeze*pi )*var.sneeze )  ) * if( varb.baby_model, 0.5, 1 )",
+					"torso.tz": "( if( varb.baby_model, 5,  0 )  +( -cos(var.Bt)/12 +2*var.land +1 )*var.sitting -(2-2*cos(torad(var.tq*var.tp)) )*( 1+cos(var.tp*pi) )/2*(var.turnL+var.turnR)  -cos(var.ls)*2*var.hurt +2*var.hide  ) * if( varb.baby_model, 0.5, 1 )",
+					"neck.rx": "-torso.rx  +torad(  85*var.sitting  +( 45 +35*var.Nhappy -20*(1-sin(var.It/4+cos(var.It/4)/3))/2 )*var.lying*if( varb.baby_model, 0.5, 1 )  +70*var.rolling +30*sin(var.rolling*pi)  +( -10 +10*var.eat_follow )*var.eating  +( 25 +20*cos(torad(var.hy*2)) )*var.hide  )",
+					"neck.ry": "-torso.ry -torad( -3*sin(var.St*1.5)*var.t_fall  )",
+					"neck.rz": "-torso.rz  +torad(  45*sin(var.id+age/1.3)*var.Nshake  -30*sin(var.Bt*1.5)*var.Nhappy/2*var.lying  )",
+					"head2.rx": "torad( var.hp/1.2*(1-var.lying/2)  +( cos(var.Bt)/2  +( 1+1.6*sin( var.ls*2 ) )*limb_speed )*var.walk  +( 0.5+sin(pi/4+var.ls) )*5*limb_speed*var.run/if(is_child,2,1)  -10*var.swim  +( -20*var.jump*var.idle -todeg(body.rx) +20*pow( clamp(var.fall*1.5,-1,1), 3) -20*cos(var.t_land*pi)*var.land )  +(-4 +10*sin(var.ls/1.2) )*var.hurt  +5*sin(var.It*1.5 +sin(var.It/1.5)/2 )*var.Nidle +( 15*cos(clamp(-0.35+sin(pi/12+var.It/3)*2,0,1)*pi) )*var.Nlook  -90*sin( pi/4 +var.sneeze*pi )*var.sneeze +if( varb.baby_model, 40*var.t_fall, 0 )  )",
+					"head2.ry": "clamp( torad( var.hy/1.7 ), -pi/3, pi/3 )  +torad( -15*cos(var.ls*1.3)*var.hurt  +20  *cos(clamp(0.2+sin(  var.It)*1.2,0,1)*pi)*var.Nlook  +30*cos(pi/4+var.id+age/1.3)*var.upset  +10*sin( pi/6 +var.id +age/5 )*var.rolling  )",
+					"head2.rz": "torad( ( -3*sin(-pi/4 +var.ls )*var.move )*var.walk  -6*sin(var.St*1.5)*var.t_fall -var.tq/18*( 1-cos(var.tp*pi*2) )*(var.turnL+var.turnR)  +15*cos(var.ls*0.8)*var.hurt  +5*cos(clamp(0.5-sin(var.It)*1.5,0,1)*pi)*var.Nidle +10*sin(var.It/2)*cos(clamp(0.2+sin(pi/16+var.It)*1.2,0,1)*pi)*var.Nlook +( 1+sin(pi/6+var.Ct) )*min(1,var.chew*6)*if(random(id)>0.5,-1, 1)  +( 5*sin(-pi/9+var.Bt*1.6 +cos(var.Bt*3.2)/4 )*var.Nhappy +7*sin(var.Ct/2.3 +sin(var.Ct/2.3*1.3)/2 )*var.eating +30*cos(var.id+age/1.3)*var.upset )  )",
+					"head2.tx": "if( is_child, 0, torad( -var.hy )*(1-var.lying) -cos(clamp(0.2+sin(var.It)*1.2,0,1)*pi)*var.Nlook*var.sitting )",
+					"head2.ty": "if( is_child && !varb.baby_model, -2, 0 ) +( 0.2 -sin(var.Bt)/6 )*var.walk  +( 0.3+sin(var.ls) )*1.5*limb_speed*var.run  +( 2*sin( var.t_jump*pi )*var.jump +( 2 -3*cos( var.t_land*pi) )*var.land )  +( sin(limb_swing)/2 +0.5 )*var.hurt +var.Nshake +( -var.sitting +2*var.rolling +2*sin(var.rolling*pi) )",
+					"head2.tz": "if( varb.baby_model, 1 +var.t_fall, 3 ) +( 1 -cos( var.t_land*pi) )*var.land  +( var.sitting -var.eating +( 4*cos( var.sneeze*pi*2 )  )*var.sneeze +if(is_child,5*cos(torad(var.hy)),0)*var.hide )",
+					"head2.sx": "if( is_child && !varb.baby_model, 1.75, 1 )",
+					"mane2.sx": "if( is_child && !varb.baby_model, 1.45, 1 )",
+					"mane2.sy": "mane2.sx",
+					"mane2.sz": "mane2.sx",
 					"head2.sy": "head2.sx",
 					"head2.sz": "head2.sx",
-					"body_rotation.rx": "if(!is_on_ground&&is_in_water, sin(limb_swing+age/2)/10, sin(torad(180+22.5)+var.ls)/6*limb_speed*var.run ) +if(var.sleep==1, 0, sin(var.b-torad(90))/60)",
-					"body_rotation.ry": "if(!is_on_ground&&is_in_water,  0                      , sin(torad( 45)+var.ls)/10*limb_speed*var.walk )",
-					"body_rotation.rz": "if(!is_on_ground&&is_in_water,  0                      , sin(torad( 45)+var.ls)/20*limb_speed*var.walk ) -torad(head_yaw)/5",
-					"body_rotation.tx": "if(var.sleep==1, -1 +sin(var.b)/8, 0)",
-					"body_rotation.ty": "-7.5 +if(is_sitting, 1 +sin(var.b)/8, 0)",
-					"body_rotation.tz": "if(!is_on_ground&&is_in_water, -2                      , sin(torad(-90)+var.ls)*limb_speed*var.run -limb_speed*var.walk ) +3 +if(var.sleep==1, 2, is_sitting, -2, sin(var.b)/6)",
-					"head.rx": "if(is_on_ground||is_in_water, 0, head2.rx)",
-					"head.ry": "head2.ry",
-					"head.rz": "head2.rz",
-					"head.tx": "head.tx +if(var.sleep==1, -2, 0) +head2.tx",
-					"head.ty": "head.ty +if(var.sleep==1, 0.5, !is_on_ground&&is_in_water, -2, is_sitting, head2.ty +14.9                      , -head2.tz +3)",
-					"head.tz": "head.tz +if(var.sleep==1, -1 , !is_on_ground&&is_in_water,  0, is_sitting, head2.tz  -6 +sin(var.b+torad(45))/8, -head2.ty -14)"
+					"mane2.rx": "torad( var.hp/1.2*(1-var.lying/2)  +( cos(var.Bt)/2  +( 1+1.6*sin( var.ls*2 ) )*limb_speed )*var.walk  +( 0.5+sin(pi/4+var.ls) )*5*limb_speed*var.run/if(is_child,2,1)  -10*var.swim  +( -20*var.jump*var.idle -todeg(body.rx) +20*pow( clamp(var.fall*1.5,-1,1), 3) -20*cos(var.t_land*pi)*var.land )  +(-4 +10*sin(var.ls/1.2) )*var.hurt  +5*sin(var.It*1.5 +sin(var.It/1.5)/2 )*var.Nidle +( 15*cos(clamp(-0.35+sin(pi/12+var.It/3)*2,0,1)*pi) )*var.Nlook  -90*sin( pi/4 +var.sneeze*pi )*var.sneeze +if( varb.baby_model, 40*var.t_fall, 0 )  )"
 				},
 				{
-					"leg1.rx": "if(is_sitting||is_riding, torad(-90                    +111*var.sleep) -torad(20)*limb_speed,     if(!is_on_ground&&is_in_water,  sin(var.swim)/2, (sin(torad( 0    )+var.ls)/1.2)*limb_speed*var.run +(asin(sin(torad(-90)+var.ls))/2.3*clamp(limb_speed*6, 0.2, 1) +clamp(-sin(torad( 0 )+var.ls),  0, pi/4)/2*clamp(limb_speed*6, 0, 1))*var.walk   ) +sin(var.b)/60                                         -torad(var.hy)/20                      *clamp(1-limb_speed*3, 0, 1))",
-					"leg2.rx": "if(is_sitting||is_riding, torad(-90                     +67*var.sleep) -torad(20)*limb_speed,     if(!is_on_ground&&is_in_water, -sin(var.swim)/2, (sin(torad(-45-20)+var.ls)/1.2)*limb_speed*var.run +(asin(sin(torad( 90)+var.ls))/2.3*clamp(limb_speed*6, 0.2, 1) +clamp(-sin(torad(180)+var.ls),  0, pi/4)/2*clamp(limb_speed*6, 0, 1))*var.walk   ) +sin(var.b)/60                                         +torad(var.hy)/20                      *clamp(1-limb_speed*3, 0, 1))",
-					"leg3.rx": "if(is_sitting||is_riding, torad(- 5 +if(is_child, -85, -72)*var.sleep)                      , 0) +if(!is_on_ground&&is_in_water, -sin(var.swim)/2, (sin(torad( 90   )+var.ls)/1.2)*limb_speed*var.run +(asin(sin(torad(180)+var.ls))/2.3*clamp(limb_speed*6, 0.2, 1) +clamp(-sin(torad( 90)+var.ls), -pi/4, 0)/2*clamp(limb_speed*6, 0, 1))*var.walk/if(is_sitting, 4, 1) ) -sin(var.b)/60*(1-var.sleep*2) +clamp(-torad(var.hy)/20, torad(-5), torad(5))*clamp(1-limb_speed*3, 0, 1)",
-					"leg4.rx": "if(is_sitting||is_riding, torad(- 5                    -85 *var.sleep)                      , 0) +if(!is_on_ground&&is_in_water,  sin(var.swim)/2, (sin(torad(135+20)+var.ls)/1.2)*limb_speed*var.run +(asin(sin(torad( 0 )+var.ls))/2.3*clamp(limb_speed*6, 0.2, 1) +clamp(-sin(torad(-90)+var.ls), -pi/4, 0)/2*clamp(limb_speed*6, 0, 1))*var.walk/if(is_sitting, 4, 1) ) -sin(var.b)/60*(1-var.sleep  ) +clamp( torad(var.hy)/20, torad(-5), torad(5))*clamp(1-limb_speed*3, 0, 1)",
-					"leg1.ry": "if(is_sitting||is_riding, torad( 10                    -13*var.sleep), torad(var.hy)/5*clamp(1-limb_speed*3, 0, 1)) +torad( 5)*clamp(1-limb_speed*6, 0, if(is_aggressive, 0, 1))",
-					"leg2.ry": "if(is_sitting||is_riding, torad(-10                    +15*var.sleep), torad(var.hy)/5*clamp(1-limb_speed*3, 0, 1)) +torad(-5)*clamp(1-limb_speed*6, 0, if(is_aggressive, 0, 1))",
-					"leg3.ry": "if(is_sitting||is_riding, torad( 6  +if(is_child, -30, 38)*var.sleep), torad(var.hy)/5*clamp(1-limb_speed*3, 0, 1)) +torad( 5)*clamp(1-limb_speed*6, 0, if(is_aggressive, 0, 1))",
-					"leg4.ry": "if(is_sitting||is_riding, torad(-6                      +6*var.sleep), torad(var.hy)/5*clamp(1-limb_speed*3, 0, 1)) +torad(-5)*clamp(1-limb_speed*6, 0, if(is_aggressive, 0, 1))",
-					"leg1.rz": "if(is_sitting||is_riding, torad(-10                    +75*var.sleep   ), 0) +if(!is_on_ground&&is_in_water, torad( 5), 0) +torad( 2)*clamp(1-limb_speed*6, 0, 1) +clamp( torad(var.hy)/8, torad(-15), torad(15))/2*clamp(1-limb_speed*3, 0, 1) +if(is_aggressive, torad( 5), 0)",
-					"leg2.rz": "if(is_sitting||is_riding, torad( 10*(1-var.sleep)      +90*var.sleep   ), 0) +if(!is_on_ground&&is_in_water, torad(-5), 0) +torad(-2)*clamp(1-limb_speed*6, 0, 1) +clamp( torad(var.hy)/8, torad(-15), torad(15))/2*clamp(1-limb_speed*3, 0, 1) +if(is_aggressive, torad(-5), 0)",
-					"leg3.rz": "if(is_sitting||is_riding, torad( -4 +10*var.sleep +sin(var.sleep*pi)*30), 0) +if(!is_on_ground&&is_in_water, torad( 5), 0) +torad(-3)*clamp(1-limb_speed*6, 0, 1) +clamp(-torad(var.hy)/8, torad(-15), torad(15))  *clamp(1-limb_speed*3, 0, 1) +if(is_aggressive, torad( 5), 0)",
-					"leg4.rz": "if(is_sitting||is_riding, torad(  4*(1-var.sleep) +sin(var.sleep*pi)*45), 0) +if(!is_on_ground&&is_in_water, torad(-5), 0) +torad( 3)*clamp(1-limb_speed*6, 0, 1) +clamp(-torad(var.hy)/8, torad(-15), torad(15))  *clamp(1-limb_speed*3, 0, 1) +if(is_aggressive, torad(-5), 0)",
-					"leg1.tx": "-4   +if(is_sitting||is_riding, -2                  -3.5   *var.sleep, 0) +if(is_aggressive, -0.5, 0) +clamp(if(is_aggressive, 0,  limb_speed*2),  0, 0.2)",
-					"leg2.tx": " 4   +if(is_sitting||is_riding,  2                    -11  *var.sleep, 0) +if(is_aggressive,  0.5, 0) +clamp(if(is_aggressive, 0, -limb_speed*2), -0.2, 0)",
-					"leg3.tx": "-3.4 +if(is_sitting||is_riding,  0.5 +if(is_child, 3, -5.8)*var.sleep, 0) +if(is_aggressive, -0.5, 0)",
-					"leg4.tx": " 3.4 +if(is_sitting||is_riding, -0.5                  +3.5 *var.sleep, 0) +if(is_aggressive,  0.5, 0)",
-					"leg1.ty": "24 +if(is_sitting||is_riding, -1 +0.3*var.sleep -(limb_speed*2),     if(!is_on_ground&&is_in_water, 1 +sin(torad( 90)+var.swim)*1.5, clamp((-1.5 +sin(torad(  90   )+var.ls)*1.5)*limb_speed*var.run +(sin(torad( 0 )+var.ls)*1.5)*clamp(limb_speed*6, 0, 1)*var.walk, -6, 0)))",
-					"leg2.ty": "24 +if(is_sitting||is_riding, -1                -(limb_speed*2),     if(!is_on_ground&&is_in_water, 1 +sin(torad(-90)+var.swim)*1.5, clamp((-1.5 +sin(torad(  45-20)+var.ls)*1.5)*limb_speed*var.run +(sin(torad(180)+var.ls)*1.5)*clamp(limb_speed*6, 0, 1)*var.walk, -6, 0)))",
-					"leg3.ty": "24 +if(is_sitting||is_riding,     -1*var.sleep                 , 0) +if(!is_on_ground&&is_in_water, 1 +sin(torad(-90)+var.swim)*1.5, clamp((-1.5 +sin(torad( 180   )+var.ls)*1.5)*limb_speed*var.run +(sin(torad(-90)+var.ls)*1.5)*clamp(limb_speed*6, 0, 1)*var.walk, -6, 0))",
-					"leg4.ty": "24 +if(is_sitting||is_riding,     -1*var.sleep                 , 0) +if(!is_on_ground&&is_in_water, 1 +sin(torad( 90)+var.swim)*1.5, clamp((-1.5 +sin(torad(-135+20)+var.ls)*1.5)*limb_speed*var.run +(sin(torad( 90)+var.ls)*1.5)*clamp(limb_speed*6, 0, 1)*var.walk, -6, 0))",
-					"leg1.tz": " 14 +if(is_sitting||is_riding, -11                   +13.5*var.sleep,     if(!is_on_ground&&is_in_water,  sin(var.swim)*4, sin(torad( 0    )+var.ls)*6*limb_speed*var.run +asin(sin(torad(-90)+var.ls))*4*clamp(limb_speed*6, 0.2, 1)*var.walk))",
-					"leg2.tz": " 14 +if(is_sitting||is_riding, -11                   +7.7 *var.sleep,     if(!is_on_ground&&is_in_water, -sin(var.swim)*4, sin(torad(-45-20)+var.ls)*6*limb_speed*var.run +asin(sin(torad( 90)+var.ls))*4*clamp(limb_speed*6, 0.2, 1)*var.walk))",
-					"leg3.tz": "-3 +if(is_sitting||is_riding,      if(is_child, -8, -4.3)*var.sleep, 0) +if(!is_on_ground&&is_in_water, -sin(var.swim)*4, sin(torad( 90   )+var.ls)*6*limb_speed*var.run +asin(sin(torad(180)+var.ls))*4*clamp(limb_speed*6, 0.2, 1)*var.walk/if(is_sitting, 4, 1))",
-					"leg4.tz": "-3 +if(is_sitting||is_riding,                       -8.5 *var.sleep, 0) +if(!is_on_ground&&is_in_water,  sin(var.swim)*4, sin(torad(135+20)+var.ls)*6*limb_speed*var.run +asin(sin(torad( 0 )+var.ls))*4*clamp(limb_speed*6, 0.2, 1)*var.walk/if(is_sitting, 4, 1))"
+					"right_leg.rx": "torad(  ( ( 10 +30*sin(-pi/9 +var.ls -sin(-pi/9 +var.ls )/2.5 ) )*max(var.move, 0.1*var.panda_poses) )*var.walk*1.2  -( -13 +40*sin(-pi/7 +var.St )  )*max(0.5,var.move)*var.swim  +( (2+limb_speed)*20*cos(var.t_jump*pi/2)*var.jump +cos(var.St*1.5)*20*var.t_fall +70*(1-cos(var.fall)) )  +(-30*var.rolling +( if( varb.baby_model, 30, 60 ) +(-if( varb.baby_model, 30, 90 )-20*sin(var.Bt*1.5))*(1-sin(var.It/4+cos(var.It/4)/3))/2 +sin(var.Bt) )*var.lying  +if( varb.baby_model, -30*var.t_fall, 0 ) )  )",
+					"left_leg.rx": " torad(  ( ( 10 -30*sin(-pi/9 +var.ls +sin(-pi/9 +var.ls )/2.5 ) )*max(var.move, 0.1*var.panda_poses) )*var.walk*1.2  -( -13 -40*sin(-pi/7 +var.St )  )*max(0.5,var.move)*var.swim  +( (2+limb_speed)*20*cos(var.t_jump*pi/2)*var.jump -cos(var.St*1.5)*20*var.t_fall +70*(1-cos(var.fall)) )  +(-30*var.rolling +( if( varb.baby_model, 30, 60 ) +(-if( varb.baby_model, 30, 90 )+20*sin(var.Bt*1.5))*(1-sin(var.It/4+cos(var.It/4)/3))/2 +sin(var.Bt) )*var.lying  +if( varb.baby_model, -30*var.t_fall, 0 ) )  )",
+					"right_arm.rx": "torad(  ( ( -5 -35*cos( pi/9 +var.ls +cos( pi/9 +var.ls )/2.5 ) )*max(var.move, 0.1*(1-var.hide) ) )*var.walk*1.2  -(  17 +50*cos(-pi/12 +var.St -sin(pi/6+var.St)/6 ) )*max(0.5,var.move)*var.swim  +( (2+limb_speed)*10*cos(var.t_jump*pi  )*var.jump +sin(var.St*1.5)*20*var.t_fall -todeg(body.rx) )  +( 30*var.rolling +( if( varb.baby_model, 20, 45 )  -5*cos(var.Bt*1.5) *(1-sin(var.It/4+cos(var.It/4)/3))/2 -sin(var.Bt) )*var.lying  +if( varb.baby_model,  30*var.t_fall, 0 ) -60*sin(var.rolling*pi) +(-20 -20*var.eat_swing )*var.eating +( -20*cos(torad(var.hy*2)) +if(is_child,40,0) )*var.hide )  )",
+					"left_arm.rx": " torad(  ( ( -5 +35*cos( pi/9 +var.ls -cos( pi/9 +var.ls )/2.5 ) )*max(var.move, 0.1*(1-var.hide) ) )*var.walk*1.2  -(  17 -50*cos(-pi/12 +var.St +sin(pi/6+var.St)/6 ) )*max(0.5,var.move)*var.swim  +( (2+limb_speed)*10*cos(var.t_jump*pi  )*var.jump -sin(var.St*1.5)*20*var.t_fall -todeg(body.rx) )  +( 30*var.rolling +( if( varb.baby_model, 20, 45 )  +5*cos(var.Bt*1.5) *(1-sin(var.It/4+cos(var.It/4)/3))/2 -sin(var.Bt) )*var.lying  +if( varb.baby_model,  30*var.t_fall, 0 ) -60*sin(var.rolling*pi) +(-20 -20*var.eat_swing )*var.eating +( -20*cos(torad(var.hy*2)) +if(is_child,40,0) )*var.hide )  )",
+					"right_leg.ry": "torad(  0  )",
+					"left_leg.ry": " torad(  0  )",
+					"right_arm.ry": "torad(  ( 8*sin(-pi/12 +var.St -cos(var.St)/3 ) )*var.swim  -20*var.hide -20*var.lying  )",
+					"left_arm.ry": " torad(  ( 8*sin(-pi/12 +var.St +cos(var.St)/3 ) )*var.swim  +20*var.hide +20*var.lying  )",
+					"right_leg.rz": "torad(  ( -6*cos( var.ls -sin( var.ls )*1.5 )*max(var.move, 0.1) )*var.walk -7*cos(-pi/4+var.ls )*limb_speed*var.run  +(  10 -7.5*cos( var.St -sin(var.St)/3 ) )*max(0.5,var.move)*var.swim  +20*max(0,var.fall)  +( ( 10 +20*sin(pi/4+var.Bt*1.6)*var.Nhappy )*var.lying +( 30 +6*sin(var.Bt*1.6)*var.Nhappy )*var.sitting -45*var.hide +20*sin(var.rolling*pi) +10*sin( var.id +age/5 )*var.rolling )  )",
+					"left_leg.rz": " torad(  ( -6*cos( var.ls +sin( var.ls )*1.5 )*max(var.move, 0.1) )*var.walk +7*cos(  var.ls )*limb_speed*var.run  +( -10 -7.5*cos( var.St +sin(var.St)/3 ) )*max(0.5,var.move)*var.swim  -20*max(0,var.fall)  +( (-10 +20*sin(pi/4+var.Bt*1.6)*var.Nhappy )*var.lying +(-30 -6*sin(var.Bt*1.6)*var.Nhappy )*var.sitting +45*var.hide -20*sin(var.rolling*pi) +10*sin( var.id +age/5 )*var.rolling )  )",
+					"right_arm.rz": "torad(  ( (-3 +3*sin( var.ls +cos( pi/9 +var.ls )*1.5 ) )*max(var.move, 0.1) )*var.walk -7*sin(-pi/3+var.ls )*limb_speed*var.run -5*abs(var.fall) +( (  5 -10*sin( var.Bt*1.5)*var.Nhappy )*var.lying -20*var.sitting +20*var.hide -20*var.rolling +20*sin(var.rolling*pi) -20*sin( var.id +age/5 )*var.rolling )  )  +( -right_arm.ry )*max(0.5,var.move)*var.swim",
+					"left_arm.rz": " torad(  ( ( 3 +3*sin( var.ls -cos( pi/9 +var.ls )*1.5 ) )*max(var.move, 0.1) )*var.walk +7*sin(  var.ls )*limb_speed*var.run +5*abs(var.fall) +( ( -5 +10*sin( var.Bt*1.5)*var.Nhappy )*var.lying +20*var.sitting -20*var.hide +20*var.rolling -20*sin(var.rolling*pi) -20*sin( var.id +age/5 )*var.rolling )  )  +( -left_arm.ry  )*max(0.5,var.move)*var.swim",
+					"right_foot.rx": "torad( -(var.hy)/24*var.idl2  +(-sin(var.Bt)*(1-var.sitting) )*var.walk  +( 28*sin(-pi/4+var.ls ) +max(0,-20*cos(-pi/4+var.ls) ) +5 )*limb_speed*1.3*var.run  +15*cos(var.t_land)*var.land*(1-var.sitting)  +(( ( var.tq/3 )*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.3) )/2 )*var.turnL +(-( var.tq/3 )*1.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2) )/2 )*var.turnR)*1.3*var.panda_poses  +cos(var.ls)*10*var.hurt  +cos(var.Bt*3.2)*var.Nhappy*(1-var.sitting)  )",
+					"left_foot.rx": " torad(  (var.hy)/24*var.idl2  +(-sin(var.Bt)*(1-var.sitting) )*var.walk  +( 28*sin(  var.ls ) +max(0,-20*cos(  var.ls) ) +5 )*limb_speed*1.3*var.run  +15*cos(var.t_land)*var.land*(1-var.sitting)  +((-( var.tq/3 )*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.3) )/2 )*var.turnR +( ( var.tq/3 )*1.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2) )/2 )*var.turnL)*1.3*var.panda_poses  +cos(var.ls)*10*var.hurt  +cos(var.Bt*3.2)*var.Nhappy*(1-var.sitting)  )",
+					"right_hand.rx": "torad( -(var.hy)/24*var.idl2  +(-sin(var.Bt) )*var.walk  +(-5-28*cos(-pi/3+var.ls ) +min(0, 15*sin(-pi/3+var.ls) ) +5 )*limb_speed*1.3*var.run  -15*cos(var.t_land)*var.land*(1-var.sitting)  +(( ( var.tq/3 )*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.3) )/2 )*var.turnR +(-( var.tq/3 )*1.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2) )/2 )*var.turnL)*1.3*var.panda_poses  +cos(var.ls)*10*var.hurt  -cos(var.Bt*3.2)*var.Nhappy*(1-var.sitting)  +( -10*var.sitting )  )",
+					"left_hand.rx": " torad(  (var.hy)/24*var.idl2  +(-sin(var.Bt) )*var.walk  +(-5-28*cos(  var.ls ) +min(0, 15*sin(  var.ls) ) +5 )*limb_speed*1.3*var.run  -15*cos(var.t_land)*var.land*(1-var.sitting)  +((-( var.tq/3 )*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.3) )/2 )*var.turnL +( ( var.tq/3 )*1.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2) )/2 )*var.turnR)*1.3*var.panda_poses  +cos(var.ls)*10*var.hurt  -cos(var.Bt*3.2)*var.Nhappy*(1-var.sitting)  +( -10*var.sitting )  )",
+					"right_foot.ry": "torad(  var.hy/10*var.idl2  +( ( 10*sin(-pi/9+var.Bt*1.6)*var.Nhappy +sin(var.Bt) +10 )*var.sitting*(1-var.hide) )  )",
+					"left_foot.ry": " torad(  var.hy/10*var.idl2  +( (-10*sin(-pi/9+var.Bt*1.6)*var.Nhappy -sin(var.Bt) -10 )*var.sitting*(1-var.hide) )  )",
+					"right_hand.ry": "torad(  var.hy/10*var.idl2  +3*max(0,var.idle -var.swim )  )",
+					"left_hand.ry": " torad(  var.hy/10*var.idl2  -3*max(0,var.idle -var.swim )  )",
+					"right_foot.rz": "torad(  var.hy/17*var.idl2  +((-var.tq/3.7*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.8) )/2 )*var.turnL +( var.tq/1.7*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2  ) )/2 )*var.turnR)*1.3*(1+var.sitting/2) +5*cos(var.ls/1.5)*var.hurt  +(  2*cos(clamp(0.5+sin(-pi/18+var.It),0,1)*pi)*var.Nlook*(1-var.swim) )  )",
+					"left_foot.rz": " torad(  var.hy/17*var.idl2  +((-var.tq/3.7*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.8) )/2 )*var.turnR +( var.tq/1.7*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2  ) )/2 )*var.turnL)*1.3*(1+var.sitting/2) +5*cos(var.ls/1.5)*var.hurt  +(  2*cos(clamp(0.5+sin(-pi/18+var.It),0,1)*pi)*var.Nlook*(1-var.swim) )  )",
+					"right_hand.rz": "torad( -var.hy/17*var.idl2  +(( var.tq/3.5*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.5) )/2 )*var.turnR +(-var.tq/3.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2  ) )/2 )*var.turnL)*1.3*var.panda_poses -5*cos(var.ls/1.5)*var.hurt  +( -4*cos(clamp(0.5+sin(-pi/18+var.It),0,1)*pi)*var.Nlook*(1-var.swim) )  )",
+					"left_hand.rz": " torad( -var.hy/17*var.idl2  +(( var.tq/3.5*sin(var.tp*pi)*( 1-cos(var.tp*pi*1.5) )/2 )*var.turnL +(-var.tq/3.2*sin(0.35+var.tp*pi +sin(0.7+var.tp*pi)*0.87 )*( 1-cos(var.tp*pi*2  ) )/2 )*var.turnR)*1.3*var.panda_poses -5*cos(var.ls/1.5)*var.hurt  +( -4*cos(clamp(0.5+sin(-pi/18+var.It),0,1)*pi)*var.Nlook*(1-var.swim) )  )",
+					"right_leg.tx": "( -5.5 +( 0.35*( 1+sin(var.St)) )*var.swim  +(( 5.5 -5.5*cos(torad(var.tq*var.tp)) +9*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnL +( 5.5 -5.5*cos(torad(-var.tq*(1-var.tp))) +9*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnR)*(1+var.sitting/2)  +( 0.6*var.lying*cos(var.Bt*1.6)*var.Nhappy )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_leg.tx": " (  5.5 +( 0.35*(-1+sin(var.St)) )*var.swim  +((-5.5 +5.5*cos(torad(var.tq*var.tp)) +9*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnR +(-5.5 +5.5*cos(torad(-var.tq*(1-var.tp))) +9*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnL)*(1+var.sitting/2)  +( 0.6*var.lying*cos(var.Bt*1.6)*var.Nhappy )  ) * if( varb.baby_model, 0.5, 1 )",
+					"right_arm.tx": "( -5.5 +(  0.5  )*var.swim  +(( 5.5 -5.5*cos(torad(var.tq*var.tp)) -9*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnR +( 5.5 -5.5*cos(torad(-var.tq*(1-var.tp))) -9*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnL)*var.panda_poses  +( var.hide +0.6*var.lying*cos(var.Bt*1.6)*var.Nhappy )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_arm.tx": " (  5.5 +( -0.5  )*var.swim  +((-5.5 +5.5*cos(torad(var.tq*var.tp)) -9*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnL +(-5.5 +5.5*cos(torad(-var.tq*(1-var.tp))) -9*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnR)*var.panda_poses  +(-var.hide +0.6*var.lying*cos(var.Bt*1.6)*var.Nhappy )  ) * if( varb.baby_model, 0.5, 1 )",
+					"right_leg.ty": "( 3  +( ( -0.3  +min(0, 0.5 +1.5*cos(-pi/12+var.ls ) ) +0.2-0.2*sin( pi/6 +var.ls*2 ) )*var.move )*var.walk*1.5  +min(0, (-1 +cos(-pi/4+var.ls) )*2.2*limb_speed*var.run  +min(0, abs(var.tq)/90*sin(var.tp*pi*2)*(var.turnL-var.turnR))*var.panda_poses -var.tq/24*( 1-cos(var.tp*pi*2) )*(var.turnR-var.turnL)*var.sitting )  -( 0.3+0.8*cos(-pi/6 +var.St ) )*var.move *var.swim  -(if(varb.baby_model,1,0.5)+sin(var.St*1.5))*var.t_fall  +(  var.jump*if(is_child,1.5,1) )  +(-4*var.hide  -var.sitting )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_leg.ty": " ( 3  +( ( -0.3  +min(0, 0.5 -1.5*cos(-pi/12+var.ls ) ) +0.2-0.2*sin( pi/6 +var.ls*2 ) )*var.move )*var.walk*1.5  +min(0, (-1 +cos(  var.ls) )*2.2*limb_speed*var.run  +min(0,-abs(var.tq)/90*sin(var.tp*pi*2)*(var.turnL-var.turnR))*var.panda_poses -var.tq/24*( 1-cos(var.tp*pi*2) )*(var.turnR-var.turnL)*var.sitting )  -( 0.3-0.8*cos(-pi/6 +var.St ) )*var.move *var.swim  -(if(varb.baby_model,1,0.5)-sin(var.St*1.5))*var.t_fall  +(  var.jump*if(is_child,1.5,1) )  +(-4*var.hide  -var.sitting )  ) * if( varb.baby_model, 0.5, 1 )",
+					"right_arm.ty": "( 3  +( ( -0.15 +min(0, 0.5 +1.7*sin( pi/9 +var.ls ) ) +0.5+0.3*cos( var.ls*2 ) )*var.move )*var.walk*1.5  +min(0, (-1 +sin(-pi/3+var.ls) )*1.8*limb_speed*var.run  +min(0,-abs(var.tq)/90*sin(var.tp*pi*2)*(var.turnL-var.turnR))*var.panda_poses )  -(-1.5*sin( pi/6 +var.St +cos(pi/18 +var.St)/3 ) )*max(0.5,var.move)*var.swim  -(if(varb.baby_model,1,0.5)-cos(var.St*1.5))*var.t_fall  +(-sin(var.t_jump*pi)*var.jump*if(is_child,1.5,1) )  +( 2*var.hide +( 2 -sin(var.Bt)/6 )*var.sitting )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_arm.ty": " ( 3  +( ( -0.15 +min(0, 0.5 -1.7*sin( pi/9 +var.ls ) ) +0.5+0.3*cos( var.ls*2 ) )*var.move )*var.walk*1.5  +min(0, (-1 +sin(  var.ls) )*1.8*limb_speed*var.run  +min(0, abs(var.tq)/90*sin(var.tp*pi*2)*(var.turnL-var.turnR))*var.panda_poses )  -( 1.5*sin( pi/6 +var.St -cos(pi/18 +var.St)/3 ) )*max(0.5,var.move)*var.swim  -(if(varb.baby_model,1,0.5)+cos(var.St*1.5))*var.t_fall  +(-sin(var.t_jump*pi)*var.jump*if(is_child,1.5,1) )  +( 2*var.hide +( 2 -sin(var.Bt)/6 )*var.sitting )  ) * if( varb.baby_model, 0.5, 1 )",
+					"right_leg.tz": "(  if( varb.baby_model, 7.5, 9 ) +( -0.4 -1.8*sin( pi/6 +var.St )  )*max(0.5,var.move)*var.swim  +( (-1+3.5*sin(var.ls -sin(var.ls)/2.5 ) )*max(var.move, 0.1*var.panda_poses) )*var.walk/1.2*if( varb.baby_model, 0.5, 1 )  +( sin(-pi/4+var.ls)*6 +0.5 )*limb_speed*var.run*1.3  +( (0.5+limb_speed)*cos(var.t_jump*pi/2)*var.jump*if( varb.baby_model,-4, 1 ) )  +((-7 +7*cos(torad(var.tq*var.tp)) +4*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnL +(-7 +7*cos(torad(-var.tq*(1-var.tp))) +4*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnR)*var.panda_poses  +( var.sitting  -sin(pi/4+var.Bt*1.5)*(1-sin(var.It/4+cos(var.It/4)/3))/6*var.lying )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_leg.tz": " (  if( varb.baby_model, 7.5, 9 ) +( -0.4 +1.8*sin( pi/6 +var.St )  )*max(0.5,var.move)*var.swim  +( (-1-3.5*sin(var.ls +sin(var.ls)/2.5 ) )*max(var.move, 0.1*var.panda_poses) )*var.walk/1.2*if( varb.baby_model, 0.5, 1 )  +( sin(  var.ls)*6 +0.5 )*limb_speed*var.run*1.3  +( (0.5+limb_speed)*cos(var.t_jump*pi/2)*var.jump*if( varb.baby_model,-4, 1 ) )  +((-7 +7*cos(torad(var.tq*var.tp)) -4*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnR +(-7 +7*cos(torad(-var.tq*(1-var.tp))) -4*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnL)*var.panda_poses  +( var.sitting  +sin(pi/4+var.Bt*1.5)*(1-sin(var.It/4+cos(var.It/4)/3))/6*var.lying )  ) * if( varb.baby_model, 0.5, 1 )",
+					"right_arm.tz": "( -if( varb.baby_model, 7.5, 9 ) +( -2*cos( pi/9 +var.St -cos(pi/6+var.St)/2.5 ) )*max(0.5,var.move)*var.swim  +(  -2.5*cos(var.ls +cos(var.ls)/2.5 )  *max(var.move, 0.2  ) )*var.walk/1.2*if( varb.baby_model, 0.5, 1 )  +(-cos(-pi/3+var.ls)*6 -1 )*limb_speed*var.run*1.3  +( (1+3*limb_speed)*cos(var.t_jump*pi  )*var.jump*if( varb.baby_model, 2, 1 ) )  +(( 5 -5*cos(torad(var.tq*var.tp)) +4*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnR +( 5 -5*cos(torad(-var.tq*(1-var.tp))) +4*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnL)*var.panda_poses  +( ( 1 -cos(var.Bt)/9 )*var.sitting +3*var.rolling +4*var.hide +if( varb.baby_model, var.t_fall, 0 )  )  ) * if( varb.baby_model, 0.5, 1 )",
+					"left_arm.tz": " ( -if( varb.baby_model, 7.5, 9 ) +(  2*cos( pi/9 +var.St +cos(pi/6+var.St)/2.5 ) )*max(0.5,var.move)*var.swim  +( 2.5*cos(var.ls -cos(var.ls)/2.5 )  *max(var.move, 0.2  ) )*var.walk/1.2*if( varb.baby_model, 0.5, 1 )  +(-cos(  var.ls)*6 -1 )*limb_speed*var.run*1.3  +( (1+3*limb_speed)*cos(var.t_jump*pi  )*var.jump*if( varb.baby_model, 2, 1 ) )  +(( 5 -5*cos(torad(var.tq*var.tp)) -4*sin(torad(var.tq*var.tp)) )*( 1-cos(clamp(2.3-var.tp*2.7,0,1)*pi) )/2*var.turnL +( 5 -5*cos(torad(-var.tq*(1-var.tp))) -4*sin(torad(-var.tq*(1-var.tp))) )*( 1-cos(clamp(-0.2+var.tp*3,0,1)*pi) )/2*var.turnR)*var.panda_poses  +( ( 1 -cos(var.Bt)/9 )*var.sitting +3*var.rolling +4*var.hide +if( varb.baby_model, var.t_fall, 0 )  )  ) * if( varb.baby_model, 0.5, 1 )"
 				},
 				{
-					"tail2.rx": "if(!is_on_ground&&is_in_water, torad(10) -body_rotation.rx/2, (sin(torad(90)+var.ls)/3 +sin(torad(180+22.5)+var.ls)/6)*limb_speed*var.run +sin(torad(45)+var.ls)/10*limb_speed*var.walk )     +if(var.sleep==1, torad(-150), var.pounce==1, torad(30) -torad(30)*limb_speed, is_sitting, torad(-20) -body_rotation.rx, torad(-30) +torad(30)*limb_speed) +if(var.sleep==1, 0, -cos(var.b)/20)",
+					"snout.rz": "torad(-1 +sin( var.Ct  -pi/6 ) )*2 *min(1,var.chew*6)*if(random(id)>0.5, -1, 1)",
+					"snout.ty": "1.5 -(-1 +sin( var.Ct +cos(var.Ct)/2 ) )/10*min(1,var.chew*6)",
+					"snout.sx": "1 -( 1 -sin( var.Ct  +pi/4 ) )/20*min(1,var.chew*6)",
+					"snout.sz": "1 -1.5*cos( pi/4 +var.sneeze*pi*2 )*var.sneeze",
+					"var.NearR": "if( varb.pfc, var.NearR, between( cos( var.id+age/210 +cos( (var.id+age/210)*1.3 )*6 /( sin( (var.id+age/210)*1.7 )+5 ) ), 0, 0.01 ), 1, max( 0, var.NearR -frame_time*2.5 ) )*(1-var.hide)",
+					"var.NearL": "if( varb.pfc, var.NearL, between( sin( var.id+age/180 +sin( (var.id+age/180)*1.3 )*6 /( cos( (var.id+age/180)*1.7 )+5 ) ), 0, 0.01 ), 1, max( 0, var.NearL -frame_time*2.5 ) )*(1-var.hide)",
+					"right_ear.rx": "torad(  10*(1-var.swim)  +25*sin( age*1.3)*sin(pow(var.NearR,2)*pi)*(1-var.Nshake)*var.walk +if(is_aggressive,35,0) +45*var.hide  -40*cos(var.t_land*8)*var.land  +2*var.rolling +2*sin(var.rolling*pi) -20*var.lying -30*var.rolling +90*sin( var.sneeze*pi*2 )*var.sneeze  )",
+					"left_ear.rx": " torad(  10*(1-var.swim)  -40*cos( age*1.3)*sin(pow(var.NearL,2)*pi)*(1-var.Nshake)*var.walk +if(is_aggressive,35,0) +45*var.hide  -40*cos(var.t_land*8)*var.land  +2*var.rolling +2*sin(var.rolling*pi) -20*var.lying -30*var.rolling +90*sin( var.sneeze*pi*2 )*var.sneeze  )",
+					"right_ear.ry": "torad( -10 +clamp(torad( 12 +var.hy/2), -20, 80 )  -70*sin(pi/6+age*1.3)*sin(pow(var.NearR,2)*pi)*(1-var.Nshake)*var.walk +45*min(1,var.swim*3) +if(is_aggressive,60,0) -20*var.hide  +25*var.Nshake +30*var.lying +30*var.rolling  +( 2*sin(var.Bt*1.6 +cos(var.Bt*3.2)/4 )*var.Nhappy )  )",
+					"left_ear.ry": " torad(  10 +clamp(torad(-12 +var.hy/2), -80, 20 )  +70*cos(pi/6+age*1.3)*sin(pow(var.NearL,2)*pi)*(1-var.Nshake)*var.walk -45*min(1,var.swim*3) -if(is_aggressive,60,0) +20*var.hide  -25*var.Nshake -30*var.lying -30*var.rolling  +( 2*sin(var.Bt*1.6 +cos(var.Bt*3.2)/4 )*var.Nhappy )  )",
+					"right_ear.rz": "torad( -10*cos(var.t_land*3)*var.land  +( -8 -60*cos(-pi/4+var.id+age/1.3) )*var.Nshake  +2*sin(-pi/6+var.Bt*1.6 )*cos(var.Bt*3.2)*var.Nhappy  )",
+					"left_ear.rz": " torad(  10*cos(var.t_land*3)*var.land  +(  8 -60*cos(-pi/4+var.id+age/1.3) )*var.Nshake  +2*sin(-pi/6+var.Bt*1.6 )*cos(var.Bt*3.2)*var.Nhappy  )",
+					"right_ear.tx": "-if( varb.baby_model, 2.5, is_child, 4.5, 5.5 )",
+					"left_ear.tx": "  if( varb.baby_model, 2.5, is_child, 4.5, 5.5 )",
+					"right_ear.tz": "-if( varb.baby_model, 2.8, 5.5 ) +0.7*right_ear.ry",
+					"left_ear.tz": " -if( varb.baby_model, 2.8, 5.5 ) -0.7*left_ear.ry",
+					"right_ear.ty": "-if( varb.baby_model, 2.2, is_child, 3, 5 ) -0.5*var.hide",
+					"left_ear.ty": " -if( varb.baby_model, 2.2, is_child, 3, 5 ) -0.5*var.hide",
+					"right_ear.sx": "if( is_child && !varb.baby_model, 1.25, 1 )",
+					"right_ear.sy": "right_ear.sx",
+					"right_ear.sz": "right_ear.sx",
+					"left_ear.sx": "if( is_child && !varb.baby_model, 1.25, 1 )",
+					"left_ear.sy": "left_ear.sx",
+					"left_ear.sz": "left_ear.sx"
+				},
+				{
 					"tail2.ry": "if(!is_on_ground&&is_in_water, 0                            ,                                                                              sin(torad(90)+var.ls)/6 *limb_speed*var.walk ) +if(!is_on_ground&&is_in_water, 0, var.pounce==1, 0                              , is_sitting, torad( 50 ), torad(head_yaw)/6)",
 					"tail2.rz": "if(                                                                                                                    var.sleep==1,      -cos(var.b)/40, var.pounce==1, -body.ry*3, is_sitting, torad(-120), torad(head_yaw)/5) +if(head_pitch==0, -torad(head_yaw)*limb_speed, 0)",
 					"tail2.tx": "if(                                                                                                                    var.sleep==1, -1                                              , var.pounce==1, 0         , is_sitting, 0, torad(head_yaw))",
-					"tail2.ty": "if(                                                                                                                    var.sleep==1, 0.5                                             , var.pounce==1, 0         , is_sitting, 1, 0) -1.5",
-					"tail2.tz": "if(!is_on_ground&&is_in_water, -2 +sin(limb_swing+age/2)/3, var.sleep==1, -1, var.pounce==1, 0, is_sitting, 1, (sin(torad(-90)+var.ls) +sin(torad(180+22.5)+var.ls)/2)*limb_speed*var.run -limb_speed*var.walk +sin(var.b)/6) +3"
+					"tail2.ty": "if(                                                                                                                    var.sleep==1, 0.5                                             , var.pounce==1, 0         , is_sitting, 1, 0) + 14.5"
 				},
 				{
-					"snout.rx": "(torad(-3)+sin(var.r+age*1.5)/20) *clamp(-1.5 +sin(var.r+age/10)*4 -cos(var.r+age/23)*4, if(head_pitch!=0, 1, 0), 1)",
-					"right_ear.rx": "torad( 5) +torad(head_pitch)/4 +torad(-20)*limb_speed +if(var.sleep==1, torad(30) +sin(var.b)/30, 0) +clamp((-47 +sin(          var.r+age/26*2)*48)*clamp(-32 +cos(          (var.r+age/26)/1.5)*40 +cos(          (var.r+age/26)/4)*40, 0, 1), 0, 1)/2",
-					"left_ear.rx": " torad( 5) +torad(head_pitch)/4 +torad(-20)*limb_speed +if(var.sleep==1, torad(45) +sin(var.b)/30, 0) +clamp((-47 +sin(torad(90)+var.r+age/26*2)*48)*clamp(-32 +cos(torad(90)+(var.r+age/26)/1.5)*40 +cos(torad(90)+(var.r+age/26)/4)*40, 0, 1), 0, 1)/2",
-					"right_ear.ry": "torad( 2) +clamp(torad(head_yaw)/2 +torad(45)*clamp(-8 +sin(var.r+age/87)*25, limb_speed, 1) +if(var.sleep==1, torad( 60), var.pounce==1, torad( 60), 0), torad(-5), torad(90)) +clamp((-47 +sin(torad( 5)+var.r+age/26*2)*48)*clamp(-32 +cos(torad( 5)+(var.r+age/26)/1.5)*40 +cos(torad( 5)+(var.r+age/26)/4)*40, 0, 1), 0, 1)",
-					"left_ear.ry": " torad(-2) +clamp(torad(head_yaw)/2 -torad(45)*clamp(-8 +sin(var.r+age/87)*25, limb_speed, 1) +if(var.sleep==1, torad(-60), var.pounce==1, torad(-60), 0), torad(-90), torad(5)) -clamp((-47 +sin(torad(95)+var.r+age/26*2)*48)*clamp(-32 +cos(torad(95)+(var.r+age/26)/1.5)*40 +cos(torad(95)+(var.r+age/26)/4)*40, 0, 1), 0, 1)",
-					"right_ear.rz": "torad(-10) +if(!is_on_ground&&is_in_water, 0,  sin(torad(-90)+var.ls)/6 *limb_speed*var.run +sin(torad(-135)+var.ls)/6*limb_speed*var.walk )",
-					"left_ear.rz": " torad( 10) +if(!is_on_ground&&is_in_water, 0, -sin(torad(-90)+var.ls)/6 *limb_speed*var.run +sin(torad(-135)+var.ls)/6*limb_speed*var.walk )"
+					"var.pre_roty": "rot_y",
+					"var.pre_posy": "pos_y",
+					"var.pre_frame_counter": "frame_counter",
+					"body_rotation.tz": "-6*var.sitting",
+					"neck.ty": "+6*var.sitting"
 				}
 			]
+		},
+		{
+			"part": "root",
+			"id": "root",
+			"invertAxis": "xy",
+			"translate": [0, 0, 0],
+			"model": "panda_animations.jpm"
 		},
 		{
 			"part": "body",
 			"id": "body",
 			"invertAxis": "xy",
-			"translate": [0, -32, 3],
+			"translate": [0, -12, 0],
 			"submodels": [
 				{
-					"id": "body2",
+					"id": "torso",
 					"invertAxis": "xy",
-					"translate": [0, 18, 0],
+					"translate": [0, 12, 0],
 					"submodels": [
 						{
 							"id": "body_rotation",
 							"invertAxis": "xy",
-							"translate": [0, 2, 6],
+							"translate": [0, 0, 0],
 							"rotate": [-90, 0, 0],
 							"boxes": [
 								{
-									"coordinates": [-6, -12, -6, 12, 18, 12],
+									"coordinates": [-6, -15, -2, 12, 18, 12],
 									"uvNorth": [72, 12, 84, 30],
 									"uvEast": [60, 12, 72, 30],
 									"uvSouth": [96, 12, 108, 30],
@@ -121,46 +224,149 @@
 									"uvDown": [96, 0, 84, 12]
 								},
 								{
-									"coordinates": [-7, -12.5, -8.75, 14, 26, 16],
+									"coordinates": [-7, -15.5, -4.75, 14, 26, 16],
 									"uvNorth": [16, 16, 30, 42],
 									"uvEast": [0, 16, 16, 42],
 									"uvSouth": [46, 16, 60, 42],
 									"uvWest": [30, 16, 46, 42],
 									"uvUp": [30, 16, 16, 0],
 									"uvDown": [44, 0, 30, 16]
-								},
-								{
-									"coordinates": [-3.25, -6, -9, 3, 3, 3],
-									"uvNorth": [12, 80, 16, 84],
-									"uvEast": [12, 80, 16, 84],
-									"uvSouth": [12, 80, 16, 84],
-									"uvWest": [12, 80, 16, 84],
-									"uvUp": [16, 84, 12, 80],
-									"uvDown": [16, 80, 12, 84]
-								},
-								{
-									"coordinates": [0.75, -6, -9, 3, 3, 3],
-									"uvNorth": [12, 80, 16, 84],
-									"uvEast": [12, 80, 16, 84],
-									"uvSouth": [12, 80, 16, 84],
-									"uvWest": [12, 80, 16, 84],
-									"uvUp": [16, 84, 12, 80],
-									"uvDown": [16, 80, 12, 84]
 								}
 							],
 							"submodels": [
 								{
+									"id": "tail2",
+									"invertAxis": "xy",
+									"translate": [0, -13.75833, 8.36603],
+									"rotate": [60, 0, 0],
+									"submodels": [
+										{
+											"id": "tail",
+											"invertAxis": "xy",
+											"translate": [0, -0.83013, 0.09808],
+											"boxes": [
+												{
+													"coordinates": [-4, -13, -3, 8, 16, 6],
+													"uvNorth": [70, 56, 78, 72],
+													"uvEast": [64, 56, 70, 72],
+													"uvSouth": [84, 56, 92, 72],
+													"uvWest": [78, 56, 84, 72],
+													"uvUp": [78, 56, 70, 50],
+													"uvDown": [84, 50, 78, 56]
+												}
+											]
+										}
+									]
+								},
+								{
+									"id": "balls",
+									"invertAxis": "xy",
+									"translate": [0, -15, -2],
+									"submodels": [
+										{
+											"id": "balls_small",
+											"invertAxis": "xy",
+											"translate": [0, 4, 0],
+											"submodels": [
+												{
+													"id": "bone",
+													"invertAxis": "xy",
+													"translate": [-1.75, -1.5, -1.5],
+													"rotate": [0, 22.5, 0],
+													"boxes": [
+														{
+															"coordinates": [-1.5, -1.5, -1.5, 3, 3, 3],
+															"uvNorth": [12, 80, 16, 84],
+															"uvEast": [12, 80, 16, 84],
+															"uvSouth": [12, 80, 16, 84],
+															"uvWest": [12, 80, 16, 84],
+															"uvUp": [16, 84, 12, 80],
+															"uvDown": [16, 80, 12, 84]
+														}
+													]
+												},
+												{
+													"id": "bone2",
+													"invertAxis": "xy",
+													"translate": [2.25, -1.5, -1.5],
+													"rotate": [0, -22.5, 0],
+													"boxes": [
+														{
+															"coordinates": [-1.5, -1.5, -1.5, 3, 3, 3],
+															"uvNorth": [12, 80, 16, 84],
+															"uvEast": [12, 80, 16, 84],
+															"uvSouth": [12, 80, 16, 84],
+															"uvWest": [12, 80, 16, 84],
+															"uvUp": [16, 84, 12, 80],
+															"uvDown": [16, 80, 12, 84]
+														}
+													]
+												}
+											]
+										},
+										{
+											"id": "balls_big",
+											"invertAxis": "xy",
+											"translate": [0, 1, 0],
+											"submodels": [
+												{
+													"id": "bone4",
+													"invertAxis": "xy",
+													"translate": [-2.25, 1, -2],
+													"rotate": [0, 22.5, 0],
+													"boxes": [
+														{
+															"coordinates": [-2, -2, -3, 5, 4, 5],
+															"uvNorth": [0, 76, 6, 82],
+															"uvEast": [0, 76, 6, 82],
+															"uvSouth": [0, 76, 6, 82],
+															"uvWest": [0, 76, 6, 82],
+															"uvUp": [6, 82, 0, 76],
+															"uvDown": [6, 76, 0, 82]
+														}
+													]
+												},
+												{
+													"id": "bone3",
+													"invertAxis": "xy",
+													"translate": [2.75, 1, -2],
+													"rotate": [0, -22.5, 0],
+													"boxes": [
+														{
+															"coordinates": [-3, -1.75, -3, 5, 4, 5],
+															"uvNorth": [0, 76, 6, 82],
+															"uvEast": [0, 76, 6, 82],
+															"uvSouth": [0, 76, 6, 82],
+															"uvWest": [0, 76, 6, 82],
+															"uvUp": [6, 82, 0, 76],
+															"uvDown": [6, 76, 0, 82]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "neck",
+							"invertAxis": "xy",
+							"translate": [0, 0, -14],
+							"submodels": [
+								{
 									"id": "mane2",
 									"invertAxis": "xy",
-									"translate": [0, 2, 3],
+									"translate": [0, 5, 7],
 									"submodels": [
 										{
 											"id": "mane_shake",
 											"invertAxis": "xy",
-											"translate": [0, 6, -3],
+											"translate": [0, 0, -4],
+											"rotate": [-90, 0, 0],
 											"boxes": [
 												{
-													"coordinates": [-8.5, -3, -6.8, 17, 12, 15],
+													"coordinates": [-8.5, -10, -6.8, 17, 12, 15],
 													"uvNorth": [16, 58, 32, 70],
 													"uvEast": [0, 58, 16, 70],
 													"uvSouth": [48, 58, 64, 70],
@@ -171,101 +377,167 @@
 											]
 										}
 									]
-								}
-							]
-						},
-						{
-							"id": "head2",
-							"invertAxis": "xy",
-							"translate": [0, 2, -2],
-							"boxes": [
+								},
 								{
-									"coordinates": [-6, -6, -16, 12, 12, 8],
-									"uvNorth": [72, 38, 84, 50],
-									"uvEast": [64, 38, 72, 50],
-									"uvSouth": [92, 38, 104, 50],
-									"uvWest": [84, 38, 92, 50],
-									"uvUp": [84, 38, 72, 30],
-									"uvDown": [96, 30, 84, 38]
-								}
-							],
-							"submodels": [
-								{
-									"id": "left_ear",
+									"id": "head2",
 									"invertAxis": "xy",
-									"translate": [-4, 6, -11],
+									"translate": [0, -3, 1],
 									"boxes": [
 										{
-											"coordinates": [-2.2, -0.4, -1, 4, 4, 2],
+											"coordinates": [-6, 2, -8, 12, 12, 8],
+											"uvNorth": [72, 38, 84, 50],
+											"uvEast": [64, 38, 72, 50],
+											"uvSouth": [92, 38, 104, 50],
+											"uvWest": [84, 38, 92, 50],
+											"uvUp": [84, 38, 72, 30],
+											"uvDown": [96, 30, 84, 38]
+										},
+										{
+											"coordinates": [-6.2, 13.6, -4, 4, 4, 2],
 											"uvNorth": [90, 74, 94, 78],
 											"uvEast": [88, 74, 90, 78],
 											"uvSouth": [96, 74, 100, 78],
 											"uvWest": [94, 74, 96, 78],
 											"uvUp": [94, 74, 90, 72],
 											"uvDown": [98, 72, 94, 74]
+										},
+										{
+											"coordinates": [2.2, 13.6, -4, 4, 4, 2],
+											"uvNorth": [90, 80, 94, 84],
+											"uvEast": [88, 80, 90, 84],
+											"uvSouth": [96, 80, 100, 84],
+											"uvWest": [94, 80, 96, 84],
+											"uvUp": [94, 80, 90, 78],
+											"uvDown": [98, 78, 94, 80]
 										}
-									]
-								},
-								{
-									"id": "right_ear",
-									"invertAxis": "xy",
-									"translate": [4, 6, -11],
+									],
 									"submodels": [
 										{
-											"id": "body_sub_6",
+											"id": "snout",
 											"invertAxis": "xy",
-											"translate": [0, 0, 0],
+											"translate": [0, -1.5, -9],
 											"boxes": [
 												{
-													"coordinates": [-1.8, -0.4, -1, 4, 4, 2],
-													"uvNorth": [90, 80, 94, 84],
-													"uvEast": [88, 80, 90, 84],
-													"uvSouth": [96, 80, 100, 84],
-													"uvWest": [94, 80, 96, 84],
-													"uvUp": [94, 80, 90, 78],
-													"uvDown": [98, 78, 94, 80]
+													"coordinates": [-3, 3.5, -3, 6, 6, 6],
+													"uvNorth": [6, 98, 12, 104],
+													"uvEast": [0, 98, 6, 104],
+													"uvSouth": [18, 98, 24, 104],
+													"uvWest": [12, 98, 18, 104],
+													"uvUp": [12, 98, 6, 92],
+													"uvDown": [18, 92, 12, 98]
 												}
 											]
+										},
+										{
+											"id": "right_ear",
+											"invertAxis": "xy",
+											"translate": [4.2, 5, -5.5]
+										},
+										{
+											"id": "left_ear",
+											"invertAxis": "xy",
+											"translate": [-4.2, 5, -5.5]
 										}
 									]
-								},
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "legs",
+					"invertAxis": "xy",
+					"translate": [0, 12, 0],
+					"submodels": [
+						{
+							"id": "right_leg",
+							"invertAxis": "xy",
+							"translate": [3, -3, 14],
+							"submodels": [
 								{
-									"id": "snout",
+									"id": "right_foot",
 									"invertAxis": "xy",
-									"translate": [0, -6, -14],
+									"translate": [0, -9, 0],
 									"boxes": [
 										{
-											"coordinates": [-3, 0, -6, 6, 6, 6],
-											"uvNorth": [6, 98, 12, 104],
-											"uvEast": [0, 98, 6, 104],
-											"uvSouth": [18, 98, 24, 104],
-											"uvWest": [12, 98, 18, 104],
-											"uvUp": [12, 98, 6, 92],
-											"uvDown": [18, 92, 12, 98]
+											"coordinates": [-2, 0, -2, 4, 16, 4],
+											"uvNorth": [28, 76, 32, 92],
+											"uvEast": [24, 76, 28, 92],
+											"uvSouth": [36, 76, 40, 92],
+											"uvWest": [32, 76, 36, 92],
+											"uvUp": [32, 76, 28, 72],
+											"uvDown": [36, 72, 32, 76]
 										}
 									]
-								},
-								{
-									"id": "baby_snout",
-									"invertAxis": "xy",
-									"translate": [0, -6, -16]
 								}
 							]
 						},
 						{
-							"id": "tail2",
+							"id": "left_leg",
 							"invertAxis": "xy",
-							"translate": [0, 6, 10],
-							"rotate": [-30, 0, 0],
-							"boxes": [
+							"translate": [-3, -3, 14],
+							"submodels": [
 								{
-									"coordinates": [-4, -18.5, 2.33013, 8, 16, 6],
-									"uvNorth": [70, 56, 78, 72],
-									"uvEast": [64, 56, 70, 72],
-									"uvSouth": [84, 56, 92, 72],
-									"uvWest": [78, 56, 84, 72],
-									"uvUp": [78, 56, 70, 50],
-									"uvDown": [84, 50, 78, 56]
+									"id": "left_foot",
+									"invertAxis": "xy",
+									"translate": [0, -9, 0],
+									"boxes": [
+										{
+											"coordinates": [-2, 0, -2, 4, 16, 4],
+											"uvNorth": [44, 76, 48, 92],
+											"uvEast": [40, 76, 44, 92],
+											"uvSouth": [52, 76, 56, 92],
+											"uvWest": [48, 76, 52, 92],
+											"uvUp": [48, 76, 44, 72],
+											"uvDown": [52, 72, 48, 76]
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "right_arm",
+							"invertAxis": "xy",
+							"translate": [5.5, -3, -9],
+							"submodels": [
+								{
+									"id": "right_hand",
+									"invertAxis": "xy",
+									"translate": [0, -9, 0],
+									"boxes": [
+										{
+											"coordinates": [-4.5, 0, 0, 4, 16, 4],
+											"uvNorth": [60, 76, 64, 92],
+											"uvEast": [56, 76, 60, 92],
+											"uvSouth": [68, 76, 72, 92],
+											"uvWest": [64, 76, 68, 92],
+											"uvUp": [64, 76, 60, 72],
+											"uvDown": [68, 72, 64, 76]
+										}
+									]
+								}
+							]
+						},
+						{
+							"id": "left_arm",
+							"invertAxis": "xy",
+							"translate": [-5.5, -3, -9],
+							"submodels": [
+								{
+									"id": "left_hand",
+									"invertAxis": "xy",
+									"translate": [0, -9, 0],
+									"boxes": [
+										{
+											"coordinates": [0.5, 0, 0, 4, 16, 4],
+											"uvNorth": [76, 76, 80, 92],
+											"uvEast": [72, 76, 76, 92],
+											"uvSouth": [84, 76, 88, 92],
+											"uvWest": [80, 76, 84, 92],
+											"uvUp": [80, 76, 76, 72],
+											"uvDown": [84, 72, 80, 76]
+										}
+									]
 								}
 							]
 						}
@@ -277,107 +549,23 @@
 			"part": "leg1",
 			"id": "leg1",
 			"invertAxis": "xy",
-			"translate": [-3, 0, -14],
-			"submodels": [
-				{
-					"id": "leg5",
-					"invertAxis": "xy",
-					"translate": [2, 0, 13],
-					"boxes": [
-						{
-							"coordinates": [-1, 0, -1, 4, 16, 4],
-							"uvNorth": [28, 76, 32, 92],
-							"uvEast": [24, 76, 28, 92],
-							"uvSouth": [36, 76, 40, 92],
-							"uvWest": [32, 76, 36, 92],
-							"uvUp": [32, 76, 28, 72],
-							"uvDown": [36, 72, 32, 76]
-						}
-					]
-				}
-			]
+			"translate": [0, 0, 0]
 		},
 		{
 			"part": "leg2",
 			"id": "leg2",
 			"invertAxis": "xy",
-			"translate": [3, 0, -14],
-			"submodels": [
-				{
-					"id": "leg6",
-					"invertAxis": "xy",
-					"translate": [-3, 8, 14],
-					"boxes": [
-						{
-							"coordinates": [-2, -8, -2, 4, 16, 4],
-							"uvNorth": [44, 76, 48, 92],
-							"uvEast": [40, 76, 44, 92],
-							"uvSouth": [52, 76, 56, 92],
-							"uvWest": [48, 76, 52, 92],
-							"uvUp": [48, 76, 44, 72],
-							"uvDown": [52, 72, 48, 76]
-						}
-					]
-				}
-			]
+			"translate": [0, 0, 0]
 		},
 		{
 			"part": "leg3",
 			"id": "leg3",
 			"invertAxis": "xy",
-			"translate": [-3, 0, 7],
-			"submodels": [
-				{
-					"id": "leg7",
-					"invertAxis": "xy",
-					"translate": [-2, 0, 1],
-					"boxes": [
-						{
-							"coordinates": [3, 0, -10, 4, 16, 4],
-							"uvNorth": [60, 76, 64, 92],
-							"uvEast": [56, 76, 60, 92],
-							"uvSouth": [68, 76, 72, 92],
-							"uvWest": [64, 76, 68, 92],
-							"uvUp": [64, 76, 60, 72],
-							"uvDown": [68, 72, 64, 76]
-						}
-					]
-				}
-			]
+			"translate": [0, 0, 0]
 		},
 		{
 			"part": "leg4",
 			"id": "leg4",
-			"invertAxis": "xy",
-			"translate": [3, 0, 7],
-			"submodels": [
-				{
-					"id": "leg8",
-					"invertAxis": "xy",
-					"translate": [-2, 3, 2],
-					"boxes": [
-						{
-							"coordinates": [-3, -3, -11, 4, 16, 4],
-							"uvNorth": [76, 76, 80, 92],
-							"uvEast": [72, 76, 76, 92],
-							"uvSouth": [84, 76, 88, 92],
-							"uvWest": [80, 76, 84, 92],
-							"uvUp": [80, 76, 76, 72],
-							"uvDown": [84, 72, 80, 76]
-						}
-					]
-				}
-			]
-		},
-		{
-			"part": "mane",
-			"id": "mane",
-			"invertAxis": "xy",
-			"translate": [0, 0, 0]
-		},
-		{
-			"part": "tail",
-			"id": "tail",
 			"invertAxis": "xy",
 			"translate": [0, 0, 0]
 		}

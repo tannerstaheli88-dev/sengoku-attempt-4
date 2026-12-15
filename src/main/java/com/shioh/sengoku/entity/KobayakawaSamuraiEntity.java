@@ -18,6 +18,7 @@ import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.entity.monster.Pillager;
 import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
@@ -112,9 +113,10 @@ public class KobayakawaSamuraiEntity extends Vindicator implements com.shioh.sen
             }
         }
         
-        this.setDropChance(EquipmentSlot.MAINHAND, 0.05F);
-
-        boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
+        if (!this.isPatrolling() && spawnType == MobSpawnType.PATROL) {
+            this.findPatrolTarget();
+        }
+boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
         if (makeElite) {
             this.sengoku$setElite(true);
             this.sengoku$applyEliteWeaponEnchantments();
@@ -185,7 +187,9 @@ public class KobayakawaSamuraiEntity extends Vindicator implements com.shioh.sen
         // Fallback vanilla melee attack while mounted or when advanced goals are disabled
         this.goalSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.MeleeAttackGoal(this, 1.0D, true));
         
+        this.goalSelector.addGoal(5, new PatrollingMonster.LongDistancePatrolGoal<>(this, 0.7, 0.595));
         this.goalSelector.addGoal(8, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(this, 0.6));
+        this.goalSelector.addGoal(8, new com.shioh.sengoku.ai.GuardStructureRegenGoal(this));
         this.goalSelector.addGoal(9, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, net.minecraft.world.entity.player.Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, net.minecraft.world.entity.Mob.class, 15.0F));
         

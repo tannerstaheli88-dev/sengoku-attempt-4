@@ -35,6 +35,7 @@ public class BanditPatrolSpawner implements CustomSpawner {
     private static final long SPAWN_RECORD_LIFETIME = 6000; // 5 minutes in ticks
     private static final int RESPAWN_PROXIMITY_CHUNK_MARGIN = 5; // Same radius behavior as clan patrols
     private static final float RESPAWN_PROXIMITY_SPAWN_MULTIPLIER = 0.4f; // 60% reduction near beds/respawn points
+    private BlockPos lastPatrolLeaderTarget = null;
     
     private static class SpawnRecord {
         final BlockPos pos;
@@ -373,6 +374,10 @@ public class BanditPatrolSpawner implements CustomSpawner {
         if (isRonin && roninUseIronWeapons) {
             leader.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
         }
+
+        if (leader instanceof net.minecraft.world.entity.monster.PatrollingMonster patrollingLeader) {
+            patrollingLeader.setPatrolLeader(true);
+        }
         
         // No banner for bandit/ronin patrol leaders - they're outlaws, not an official clan
         
@@ -394,6 +399,10 @@ public class BanditPatrolSpawner implements CustomSpawner {
 
         member.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
         member.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.PATROL, null);
+
+        if (member instanceof net.minecraft.world.entity.monster.PatrollingMonster patrollingMember && this.lastPatrolLeaderTarget != null) {
+            patrollingMember.setPatrolTarget(this.lastPatrolLeaderTarget);
+        }
 
         if (!isBandit && roninUseIronWeapons) {
             member.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));

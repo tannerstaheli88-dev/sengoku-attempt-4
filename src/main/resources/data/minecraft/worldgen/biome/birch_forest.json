@@ -23,7 +23,7 @@
     },
     "foliage_color": 8237378,
     "grass_color": 8237378,
-    "sky_color": 8037887,
+    "sky_color": 7907327,
     "water_color": 2459040,
     "water_fog_color": 2459040
   },
@@ -77,7 +77,12 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
-	  "shioh:foliage/trees/transition/grove"
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
+	  "shioh:foliage/trees/transition/lite/trees_taiga",
+	  "shioh:foliage/trees/transition/birch_taiga",
+	  "shioh:foliage/trees/transition/grove",
+	  "shioh:foliage/trees/transition/dark_forest_edge"
     ],
     [
 	  "shioh:foliage/trees/transition/ginkgo",

@@ -4,6 +4,9 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import com.shioh.sengoku.registry.SengokuBlocks;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
@@ -44,6 +47,15 @@ public class ShideBlock extends HorizontalDirectionalBlock {
     @Override
     public MapCodec<ShideBlock> codec() {
         return CODEC;
+    }
+
+    @Override
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
+        // Straw ornament reuses this class but is placed with wheat, not a rabbit's foot
+        if (state.is(SengokuBlocks.STRAW_ORNAMENT)) {
+            return new ItemStack(Items.WHEAT);
+        }
+        return new ItemStack(Items.RABBIT_FOOT);
     }
 
     @Override

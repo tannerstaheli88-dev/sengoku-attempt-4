@@ -42,6 +42,11 @@ public class ParticleRegistry {
             new SimpleParticleType(false) {}
     );
 
+    public static final SimpleParticleType TATARIGAMI_SMOKE = register(
+            "tatarigami_smoke",
+            new SimpleParticleType(false) {}
+    );
+
     public static final SimpleParticleType FLOWING_LEAVES = register(
             "flowing_leaves",
             new SimpleParticleType(false) {}
@@ -71,6 +76,11 @@ public static final SimpleParticleType BUTTERFLY_BLUE = register(
 
 public static final SimpleParticleType FIREFLY = register(
         "firefly", 
+        new SimpleParticleType(false) {}
+);
+
+public static final SimpleParticleType YAKO_SPORE = register(
+        "yako_spore",
         new SimpleParticleType(false) {}
 );
 

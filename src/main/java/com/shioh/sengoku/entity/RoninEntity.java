@@ -18,6 +18,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.AbstractIllager;
+import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -132,6 +133,7 @@ public boolean sengoku$isElite() {
         this.goalSelector.addGoal(5, new net.minecraft.world.entity.ai.goal.MeleeAttackGoal(this, 1.0D, true));
         
         // Movement and patrol
+        this.goalSelector.addGoal(6, new PatrollingMonster.LongDistancePatrolGoal<>(this, 0.7, 0.595));
         this.goalSelector.addGoal(8, new RandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(9, new LookAtPlayerGoal(this, Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new LookAtPlayerGoal(this, Mob.class, 15.0F));
@@ -331,6 +333,9 @@ public boolean sengoku$isElite() {
         this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
         this.applyAdvancementWeaponProgression(level);
         this.populateDefaultEquipmentEnchantments(level, level.getRandom(), difficulty);
+        if (!this.isPatrolling() && reason == MobSpawnType.PATROL) {
+            this.findPatrolTarget();
+        }
 boolean makeElite = this.getTags().contains(SENGOKU_ELITE_TAG);
 if (makeElite) {
     this.sengoku$setElite(true);

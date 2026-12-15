@@ -1,6 +1,7 @@
 package com.shioh.sengoku.registry;
 
 import com.shioh.sengoku.init.KenseiItemReg;
+import com.shioh.sengoku.init.SeigunItemReg;
 import com.shioh.sengoku.struct.WeaponType;
 
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
@@ -200,7 +201,6 @@ public class CreativeModeTabHandler {
             entries.addAfter(SengokuBlocks.WEEPING_WILLOW_LEAVES.asItem(), SengokuBlocks.WEEPING_BLOSSOM_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.WEEPING_BLOSSOM_LEAVES.asItem(), SengokuBlocks.GINKGO_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
-            entries.addAfter(SengokuBlocks.GINKGO_LEAVES.asItem(), SengokuBlocks.MAPLE_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.MAPLE_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_OAK_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.AUTUMNAL_OAK_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_BIRCH_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.AUTUMNAL_BIRCH_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_BLACK_PINE_LEAVES.asItem());
@@ -208,6 +208,8 @@ public class CreativeModeTabHandler {
             entries.addAfter(SengokuBlocks.AUTUMNAL_DARK_CEDAR_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_KEYAKI_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.AUTUMNAL_KEYAKI_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_KISO_LEAVES.asItem());
             entries.addAfter(SengokuBlocks.AUTUMNAL_KISO_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_MANGROVE_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.AUTUMNAL_MANGROVE_LEAVES.asItem(), SengokuBlocks.BAMBOO_LEAVES.asItem());
+            entries.addAfter(SengokuBlocks.BAMBOO_LEAVES.asItem(), SengokuBlocks.AUTUMNAL_BAMBOO_LEAVES.asItem());
             // Saplings after oak sapling
             entries.addAfter(Items.OAK_SAPLING, SengokuBlocks.GINKGO_SAPLING.asItem());
             entries.addAfter(SengokuBlocks.GINKGO_SAPLING.asItem(), SengokuBlocks.MAPLE_SAPLING.asItem());
@@ -220,8 +222,27 @@ public class CreativeModeTabHandler {
                 entries.addAfter(Items.VINE, SengokuBlocks.SAKURA_VINES.asItem());
             if (SengokuBlocks.COARSE_FARMLAND != null)
                 entries.addAfter(Items.COARSE_DIRT, SengokuBlocks.COARSE_FARMLAND.asItem());
+            if (SengokuBlocks.YAKO_TAKE != null)
+                entries.addAfter(Items.GLOW_LICHEN, SengokuBlocks.YAKO_TAKE.asItem());
+            if (SengokuBlocks.YAKO_TAKE_BLOCK != null)
+                entries.addAfter(Items.MUSHROOM_STEM, SengokuBlocks.YAKO_TAKE_BLOCK.asItem());
             entries.addAfter(Items.HAY_BLOCK, SengokuBlocks.PALE_REEDS_BLOCK.asItem());
             entries.addAfter(SengokuBlocks.PALE_REEDS_BLOCK.asItem(), SengokuBlocks.DARK_REEDS_BLOCK.asItem());
+            // Petals right after vanilla pink petals
+            entries.addAfter(Items.PINK_PETALS,
+                SengokuBlocks.WHITE_PETALS.asItem(),
+                SengokuBlocks.RED_PETALS.asItem(),
+                SengokuBlocks.YELLOW_PETALS.asItem());
+        });
+
+        // === Deathly Gohei next to flint and steel ===
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
+            entries.addAfter(Items.FLINT_AND_STEEL, SeigunItemReg.DEATHLY_GOHEI);
+        });
+
+        // === Rotting Bone next to the vanilla bone ===
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
+            entries.addAfter(Items.BONE, SeigunItemReg.ROTTING_BONE);
         });
 
         // === Weapons in combat tab ===
@@ -392,6 +413,18 @@ public class CreativeModeTabHandler {
                 entries.addAfter(Items.RESPAWN_ANCHOR, SengokuBlocks.DIORITE_LANTERN.asItem());
             if (SengokuBlocks.TUFF_LANTERN != null)
                 entries.addAfter(Items.RESPAWN_ANCHOR, SengokuBlocks.TUFF_LANTERN.asItem());
+            if (SengokuBlocks.RED_LIGHT_DISTRICT_LANTERN != null)
+                entries.addAfter(Items.PEARLESCENT_FROGLIGHT, SengokuBlocks.RED_LIGHT_DISTRICT_LANTERN.asItem());
+
+            // Shimekazari + its crafting-style companions (rabbit's foot for shide, wheat for straw ornament),
+            // placed right after the bookshelf: bookshelf > shimekazari > rabbit's foot > wheat
+            if (SengokuBlocks.SHIMEKAZARI != null) {
+                entries.addAfter(Items.BOOKSHELF, SengokuBlocks.SHIMEKAZARI.asItem());
+                entries.addAfter(SengokuBlocks.SHIMEKAZARI.asItem(), Items.RABBIT_FOOT);
+                entries.addAfter(Items.RABBIT_FOOT, Items.WHEAT);
+                if (SengokuBlocks.SHINKYO != null)
+                    entries.addAfter(SengokuBlocks.SHIMEKAZARI.asItem(), SengokuBlocks.SHINKYO.asItem());
+            }
         });
     }
 

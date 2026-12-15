@@ -3,7 +3,7 @@
   "downfall": 0.2,
   "has_precipitation": true,
   "effects": {
-    "sky_color": 7912446,
+    "sky_color": 7907327,
     "fog_color": 14017791,
     "water_color": 3829036,
     "water_fog_color": 3829036,
@@ -126,7 +126,6 @@
   },
   "features": [
     [
-      "shioh:terrain/base_mangrove_swamp"
     ],
     [
       "shioh:misc/mossyboulders",
@@ -202,6 +201,8 @@
 	  "minecraft:lush_caves_vegetation",
 	  "shioh:foliage/grass/flower_white",
       "minecraft:patch_waterlily",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
       "minecraft:seagrass_swamp"
     ],
     [

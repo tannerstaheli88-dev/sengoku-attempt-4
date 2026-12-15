@@ -319,7 +319,7 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                             double damageForScale = Math.max(originalAmount, attackerPower);
                                             double attackerPushScale = Math.min(0.25 * damageForScale, 1.0);
                                             net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(
-                                                player.getX() - attacker.getX(), 0.0, player.getZ() - attacker.getZ()).normalize();
+                                                attacker.getX() - player.getX(), 0.0, attacker.getZ() - player.getZ()).normalize();
                                             attacker.setDeltaMovement(attacker.getDeltaMovement().add(dir.scale(attackerPushScale)));
                                             attacker.hurtMarked = true;
                                         } catch (Throwable ignored) {}
@@ -345,16 +345,15 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                 double attackerPushScale = Math.min(0.25 * damageForScale, 1.0);
 
                                 net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(
-                                    player.getX() - attacker.getX(),
+                                    attacker.getX() - player.getX(),
                                     0.0, // horizontal only
-                                    player.getZ() - attacker.getZ()
+                                    attacker.getZ() - player.getZ()
                                 ).normalize();
                                 attacker.setDeltaMovement(attacker.getDeltaMovement().add(dir.scale(attackerPushScale)));
                                 attacker.hurtMarked = true;
                             } catch (Throwable ignored) {}
                         }
-                        // Also apply a knockback to the player when they successfully block.
-                        // Scale the push magnitude with the incoming damage so heavier blows
+                        // Also apply a knockback to the player when they successfully block.                        // Scale the push magnitude with the incoming damage so heavier blows
                         // push the player back more. Keep a sensible cap to avoid extreme values.
                         try {
                             // Determine scale based on either the original damage or the attacker's

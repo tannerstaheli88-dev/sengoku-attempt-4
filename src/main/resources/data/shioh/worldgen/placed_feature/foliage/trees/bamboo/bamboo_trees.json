@@ -3,7 +3,11 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 200
+      "count": {
+        "type": "minecraft:uniform",
+        "min_inclusive": 150,
+        "max_inclusive": 200
+      }
     },
     {
       "type": "minecraft:in_square"
@@ -250,14 +254,13 @@
           "type": "lithostitched:in_biome",
           "biomes": [
             "minecraft:warm_ocean",
-            "minecraft:plains",
             "minecraft:windswept_savanna",
             "minecraft:old_growth_birch_forest",
             "minecraft:savanna",
             "minecraft:taiga",
             "minecraft:old_growth_pine_taiga",
             "minecraft:old_growth_spruce_taiga",
-			"sengoku:autumnal_bamboo_forest"
+            "sengoku:autumnal_bamboo_forest"
           ]
         },
         "allowed_count": 0

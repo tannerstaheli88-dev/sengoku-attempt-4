@@ -12,7 +12,6 @@
 				{"coordinates": [-6, 4, -15, 12, 5, 16], "textureOffset": [0, 48]},
 				{"coordinates": [-7, -0.78412, 0.32673, 14, 14, 12], "textureOffset": [0, 0]},
 				{"coordinates": [-8, 4.21588, -1.67327, 16, 10, 12], "textureOffset": [0, 26]},
-				{"coordinates": [-8.5, 10.21588, -2.17327, 17, 5, 12], "textureOffset": [108, 24]},
 				{"coordinates": [-5, 7, -8, 2, 4, 6], "textureOffset": [28, 87]},
 				{"coordinates": [-5, 9, -13, 2, 2, 4], "textureOffset": [60, 87]}
 			],
@@ -192,44 +191,24 @@
 			"id": "jaw",
 			"invertAxis": "xy",
 			"translate": [0, -3.49061, -2.00086],
+			"boxes": [
+				{"coordinates": [-5, 0, -13, 10, 4, 14], "textureOffset": [57, 46]}
+			],
 			"submodels": [
 				{
 					"id": "beard",
 					"invertAxis": "xy",
 					"translate": [0, 0.98122, -3.99828],
 					"rotate": [90, 7.5, 90],
-					"boxes": [
-						{
-							"coordinates": [0, -13.5, -9, 0, 27, 18],
-							"uvNorth": [0, 0, 0, 27],
-							"uvEast": [16, 102, 34, 129],
-							"uvSouth": [0, 0, 0, 27],
-							"uvUp": [0, 18, 0, 0],
-							"uvDown": [0, 0, 0, 18]
-						}
-					],
 					"submodels": [
 						{
 							"id": "bone",
 							"invertAxis": "xy",
 							"translate": [-3, 6, 0],
-							"rotate": [0, -87.5, 0],
-							"boxes": [
-								{
-									"coordinates": [0, -13.5, -5, 0, 27, 11],
-									"uvNorth": [0, 0, 0, 27],
-									"uvEast": [52, 104, 63, 131],
-									"uvSouth": [0, 0, 0, 27],
-									"uvUp": [0, 11, 0, 0],
-									"uvDown": [0, 0, 0, 11]
-								}
-							]
+							"rotate": [0, -87.5, 0]
 						}
 					]
 				}
-			],
-			"boxes": [
-				{"coordinates": [-5, 0, -13, 10, 4, 14], "textureOffset": [57, 46]}
 			]
 		}
 	]

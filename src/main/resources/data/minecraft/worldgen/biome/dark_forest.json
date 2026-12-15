@@ -22,7 +22,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.forest"
     },
-    "sky_color": 7972607,
+    "sky_color": 7907327,
 	"foliage_color": 4812847,
     "water_color": 2459040,
     "water_fog_color": 2459040
@@ -83,6 +83,9 @@
     [
       "minecraft:spring_water",
       "minecraft:spring_lava",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
+	  "shioh:foliage/trees/transition/lite/trees_birch",
 	  "shioh:foliage/trees/transition/yellow_giant",
 	  "shioh:foliage/trees/transition/grove"
     ],
@@ -93,8 +96,10 @@
       "shioh:foliage/grass/dark_forest_grass",
 	  "shioh:foliage/trees/dark_forest/fallen_tree",
       "shioh:foliage/trees/dark_forest/trees",
-	  "shioh:foliage/trees/dark_forest/thin_trees",
+	  "shioh:foliage/trees/dark_forest/sugi_trees",
 	  "shioh:foliage/bushes/bushes1",
+	  "shioh:misc/yako_take_patch",
+	  "shioh:misc/yako_take_log",
       "shioh:misc/lichen",
       "shioh:misc/lichen_log",
       "minecraft:glow_lichen",
@@ -104,6 +109,10 @@
       "minecraft:patch_grass_forest",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
+	  "shioh:misc/shiitake_patch_small",
+	  "shioh:misc/red_take_patch_small",
+	  "shioh:misc/shiitake_patch_large",
+	  "shioh:misc/red_take_patch_large",
       "minecraft:patch_sugar_cane",
       "minecraft:patch_pumpkin",
       "minecraft:patch_berry_common"

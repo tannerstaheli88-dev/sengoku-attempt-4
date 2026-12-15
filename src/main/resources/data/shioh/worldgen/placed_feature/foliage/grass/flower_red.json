@@ -8,23 +8,44 @@
     {
       "type": "minecraft:in_square"
     },
-  {
-    "type": "minecraft:block_predicate_filter",
-    "predicate": {
-      "type": "minecraft:not",
+    {
+      "type": "minecraft:block_predicate_filter",
       "predicate": {
-        "type": "minecraft:matching_blocks",
-        "offset": [0, -1, 0],
-        "blocks": [ "minecraft:muddy_mangrove_roots" ]
+        "type": "minecraft:not",
+        "predicate": {
+          "type": "minecraft:matching_blocks",
+          "offset": [
+            0,
+            -1,
+            0
+          ],
+          "blocks": [
+            "minecraft:muddy_mangrove_roots"
+          ]
+        }
       }
-    }
-  },
+    },
     {
       "type": "minecraft:heightmap",
       "heightmap": "MOTION_BLOCKING"
     },
     {
       "type": "minecraft:biome"
+    },
+    {
+      "type": "lithostitched:condition",
+      "condition": {
+        "type": "lithostitched:grid",
+        "radius": 40,
+        "distance_between_points": 6,
+        "condition": {
+          "type": "lithostitched:in_biome",
+          "biomes": [
+            "sengoku:kerria_field"
+          ]
+        },
+        "allowed_count": 0
+      }
     }
   ]
 }

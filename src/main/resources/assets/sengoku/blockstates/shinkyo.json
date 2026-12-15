@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "sengoku:block/shinkyo" },
+    "facing=east":  { "model": "sengoku:block/shinkyo", "y": 90 },
+    "facing=south": { "model": "sengoku:block/shinkyo", "y": 180 },
+    "facing=west":  { "model": "sengoku:block/shinkyo", "y": 270 }
+  }
+}

@@ -44,8 +44,16 @@
       "type": "minecraft:in_square"
     },
     {
-      "type": "minecraft:heightmap",
-      "heightmap": "OCEAN_FLOOR"
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:trapezoid",
+        "max_inclusive": {
+          "absolute": 314
+        },
+        "min_inclusive": {
+          "absolute": 195
+        }
+      }
     },
     {
       "type": "minecraft:random_offset",

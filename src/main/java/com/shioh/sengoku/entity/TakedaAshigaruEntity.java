@@ -8,6 +8,7 @@ import net.minecraft.world.entity.monster.AbstractIllager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Evoker;
+import net.minecraft.world.entity.monster.PatrollingMonster;
 import net.minecraft.world.level.Level;
 
 /**
@@ -19,6 +20,15 @@ public class TakedaAshigaruEntity extends Pillager {
         super(type, level);
         // Give full stack of spectral arrows in offhand for crossbow projectile
         this.setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SPECTRAL_ARROW, 1));
+    }
+
+    @Override
+    public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level, net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType spawnType, net.minecraft.world.entity.SpawnGroupData spawnGroupData) {
+        net.minecraft.world.entity.SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
+        if (!this.isPatrolling() && spawnType == net.minecraft.world.entity.MobSpawnType.PATROL) {
+            this.findPatrolTarget();
+        }
+        return data;
     }
 
     @Override
@@ -78,6 +88,7 @@ public class TakedaAshigaruEntity extends Pillager {
         this.goalSelector.addGoal(0, new net.minecraft.world.entity.ai.goal.FloatGoal(this));
         this.goalSelector.addGoal(3, new net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal<>(this, 1.0, 8.0F));
         this.goalSelector.addGoal(8, new net.minecraft.world.entity.ai.goal.RandomStrollGoal(this, 0.6));
+        this.goalSelector.addGoal(8, new com.shioh.sengoku.ai.GuardStructureRegenGoal(this));
         this.goalSelector.addGoal(9, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, net.minecraft.world.entity.player.Player.class, 15.0F, 1.0F));
         this.goalSelector.addGoal(10, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, net.minecraft.world.entity.Mob.class, 15.0F));
         

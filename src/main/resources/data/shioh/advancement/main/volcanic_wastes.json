@@ -25,7 +25,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "biomes": "minecraft:stony_peaks"
+                "biomes": "sengoku:volcanic_peaks"
               }
             }
           }

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:multiface_growth",
+  "config": {
+    "block": "sengoku:yako_take",
+    "search_range": 13,
+    "can_place_on_floor": true,
+    "can_place_on_ceiling": true,
+    "can_place_on_wall": true,
+    "chance_of_spreading": 0.7,
+    "can_be_placed_on": [
+      "minecraft:grass_block",
+	  "minecraft:dark_oak_wood",
+	  "minecraft:jungle_wood",
+	  "minecraft:jungle_log",
+	  "minecraft:spruce_wood",
+	  "minecraft:spruce_log",
+      "minecraft:dark_oak_log"
+    ]
+  }
+}

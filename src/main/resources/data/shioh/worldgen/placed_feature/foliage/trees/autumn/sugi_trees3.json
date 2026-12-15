@@ -1,0 +1,9 @@
+{
+  "feature": "shioh:foliage/trees/autumn/sugi_trees3",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 10
+    }
+  ]
+}

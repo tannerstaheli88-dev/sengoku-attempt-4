@@ -238,10 +238,10 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
             }
         }
 
-        final int AFK_BREAK_THRESHOLD = 50;
+        final int AFK_BREAK_THRESHOLD = 25;
         if (this.blockDuration > AFK_BREAK_THRESHOLD) {
-            if (this.blockDuration % 20 == 0) {
-                float p = 0.5F;
+            if (this.blockDuration % 12 == 0) {
+                float p = 0.7F;
                 if (this.mob.getRandom().nextFloat() < p) {
                     try {
                         disableBlockingFor(this.mob, 6);

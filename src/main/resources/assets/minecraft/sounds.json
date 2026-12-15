@@ -72,7 +72,8 @@
 	  "mob/silence",
 	  "mob/silence",
 	  "mob/silence",
-	  "mob/silence"
+	  "mob/silence",
+	  "mob/illusion_illager/idle5"
     ]
   },
   "entity.sarugami.ambient": {

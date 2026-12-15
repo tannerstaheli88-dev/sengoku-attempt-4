@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "sengoku:block/red_light_district_lantern_top",
+    "side": "sengoku:block/red_light_district_lantern_side"
+  }
+}

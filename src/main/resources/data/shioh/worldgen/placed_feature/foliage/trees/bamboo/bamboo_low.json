@@ -73,7 +73,7 @@
                 "provider": {
                   "type": "minecraft:simple_state_provider",
                   "state": {
-                    "Name": "minecraft:dark_oak_leaves",
+                    "Name": "sengoku:bamboo_leaves",
                     "Properties": {
                       "distance": "1",
                       "persistent": "false",

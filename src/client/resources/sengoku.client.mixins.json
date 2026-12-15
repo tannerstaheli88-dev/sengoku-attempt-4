@@ -29,10 +29,12 @@
     ,"MistSkyFogMixin"
     ,"MistFogDistanceMixin"
     ,"MistFogColorMixin"
+    ,"SengokuSkyMixin"
     ,"PlayerBlindnessCombatMixin"
     ,"DistantHorizonsMistFogMixin"
     ,"IllagerModelBlockPoseMixin"
     ,"IllagerModelAccessor"
+    ,"IrisUniformsMixin"
   ],
   "injectors": { 
     "defaultRequire": 1

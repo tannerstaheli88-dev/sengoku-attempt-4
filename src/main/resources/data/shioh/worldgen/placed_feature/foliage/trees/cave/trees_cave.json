@@ -12,6 +12,10 @@
           "feature": "shioh:foliage/trees/cave/cave_mushroom"
         },
         {
+          "chance": 0.05,
+          "feature": "shioh:foliage/trees/cave/glowing_mushroom"
+        },
+        {
           "chance": 0.02,
           "feature": "shioh:foliage/trees/cave/ancient_tree"
         }

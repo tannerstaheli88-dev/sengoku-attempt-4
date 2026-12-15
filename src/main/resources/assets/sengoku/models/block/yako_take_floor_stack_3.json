@@ -1,0 +1,39 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"ambientocclusion": false,
+	"textures": {
+		"4": "sengoku:block/yako_take_ground_3",
+		"particle": "sengoku:block/yako_take"
+	},
+	"elements": [
+		{
+			"name": "shroom2",
+			"from": [8, 0, 0],
+			"to": [8, 16, 15],
+			"rotation": {"angle": -45, "axis": "z", "origin": [8, 8, 0]},
+			"faces": {
+				"north": {"uv": [14, 0, 14, 16], "texture": "#4"},
+				"east": {"uv": [16, 0, 0, 16], "rotation": 270, "texture": "#4"},
+				"south": {"uv": [13, 0, 13, 16], "texture": "#4"},
+				"west": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#4"},
+				"up": {"uv": [0, 0, 0, 6], "texture": "#4"},
+				"down": {"uv": [0, 1, 0, 7], "texture": "#4"}
+			}
+		},
+		{
+			"name": "shroom2",
+			"from": [8, 0, 0],
+			"to": [8, 16, 15],
+			"rotation": {"angle": 45, "axis": "z", "origin": [8, 8, 0]},
+			"faces": {
+				"north": {"uv": [14, 0, 14, 16], "texture": "#4"},
+				"east": {"uv": [16, 0, 0, 16], "rotation": 270, "texture": "#4"},
+				"south": {"uv": [13, 0, 13, 16], "texture": "#4"},
+				"west": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#4"},
+				"up": {"uv": [0, 0, 0, 6], "texture": "#4"},
+				"down": {"uv": [0, 1, 0, 7], "texture": "#4"}
+			}
+		}
+	]
+}

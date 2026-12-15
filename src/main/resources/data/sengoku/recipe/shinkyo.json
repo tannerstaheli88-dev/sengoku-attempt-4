@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "shinto",
+  "key": {
+    "S": { "item": "minecraft:gold_block" },
+	"G": { "item": "minecraft:glowstone" },
+    "T": { "item": "minecraft:copper_ingot" }
+  },
+  "pattern": [
+    "   ",
+    "TST",
+    "GTG"
+  ],
+  "result": { "count": 1, "id": "sengoku:shinkyo" },
+  "show_notification": true
+}

@@ -21,7 +21,7 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.bamboo_jungle"
     },
-    "sky_color": 7842047,
+    "sky_color": 7907327,
 	"grass_color": 8237378,
     "water_color": 2459040,
     "water_fog_color": 2459040
@@ -78,6 +78,10 @@
       "minecraft:spring_lava",
 	  "shioh:foliage/trees/transition/yellow",
 	  "shioh:foliage/trees/transition/ginkgo",
+	  "shioh:foliage/trees/transition/lite/trees_sakura",
+	  "shioh:foliage/trees/transition/lite/trees_flower",
+	  "shioh:foliage/trees/transition/lite/trees_taiga",
+	  "shioh:foliage/trees/transition/lite/trees_birch",
 	  "shioh:foliage/trees/transition/old_growth_birch",
 	  "shioh:foliage/trees/transition/grove"
     ],
