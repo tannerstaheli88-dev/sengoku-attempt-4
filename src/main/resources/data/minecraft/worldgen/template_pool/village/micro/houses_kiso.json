@@ -185,6 +185,15 @@
     {
       "weight": 15,
       "element": {
+        "location": "minecraft:village/micro/houses/kiso_micro_farm7",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "sengoku:terrain_filling"
+      }
+    },
+    {
+      "weight": 15,
+      "element": {
         "element_type": "lithostitched:limited",
         "delegate": {
           "element_type": "sengoku:terrain_filling",

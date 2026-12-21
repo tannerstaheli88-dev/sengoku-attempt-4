@@ -35,6 +35,7 @@ public class TansuItemReg {
 
     // --- New simple block items ---
     public static final BlockItem FISHING_NET_I = new BlockItem(TansuBlockReg.FISHING_NET, new Item.Properties());
+    public static final BlockItem BOUNTY_BOARD_I = new BlockItem(TansuBlockReg.BOUNTY_BOARD, new Item.Properties());
     public static final BlockItem BASKET_I = new BlockItem(TansuBlockReg.BASKET, new Item.Properties());
     public static final BlockItem BOILING_POT_I = new BlockItem(TansuBlockReg.BOILING_POT, new Item.Properties());
 
@@ -70,12 +71,14 @@ public class TansuItemReg {
 
         // --- Register simple blocks ---
         Registry.register(BuiltInRegistries.ITEM, sengokuFabric.asId("fishing_net"), FISHING_NET_I);
+        Registry.register(BuiltInRegistries.ITEM, sengokuFabric.asId("bounty_board"), BOUNTY_BOARD_I);
         Registry.register(BuiltInRegistries.ITEM, sengokuFabric.asId("basket"), BASKET_I);
         Registry.register(BuiltInRegistries.ITEM, sengokuFabric.asId("boiling_pot"), BOILING_POT_I);
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS)
                 .register(entries -> {
                     entries.addAfter(SAKE_BARREL_I, FISHING_NET_I);
-                    entries.addAfter(FISHING_NET_I, BASKET_I);
+                    entries.addAfter(FISHING_NET_I, BOUNTY_BOARD_I);
+                    entries.addAfter(BOUNTY_BOARD_I, BASKET_I);
                     entries.addAfter(BASKET_I, BOILING_POT_I);
                 });
 

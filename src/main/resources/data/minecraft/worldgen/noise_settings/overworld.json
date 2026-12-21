@@ -1658,7 +1658,9 @@
                                                         "biome_is": [
                                                             "minecraft:cold_ocean",
                                                             "minecraft:snowy_beach",
-                                                            "minecraft:frozen_river"
+                                                            "minecraft:frozen_river",
+															"minecraft:frozen_ocean",
+															"minecraft:deep_frozen_ocean"
                                                         ]
                                                     },
                                                     "then_run": {

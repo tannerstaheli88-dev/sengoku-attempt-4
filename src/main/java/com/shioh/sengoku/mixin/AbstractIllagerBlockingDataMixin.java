@@ -6,6 +6,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * the pose for a single frame or two, well below the threshold of notice.
  */
 @Mixin(Mob.class)
-public abstract class AbstractIllagerBlockingDataMixin extends Mob
+public abstract class AbstractIllagerBlockingDataMixin extends LivingEntity
         implements SengokuBlockingPoseEntity, SengokuWindupPoseEntity {
 
     private static final int WINDUP_POSE_MIN_HOLD_TICKS = 6; // ~0.3s at 20 TPS
@@ -34,7 +35,7 @@ public abstract class AbstractIllagerBlockingDataMixin extends Mob
     private static final EntityDataAccessor<Integer> SENGOKU_WINDUP_HOLD_UNTIL =
         SynchedEntityData.defineId(Mob.class, EntityDataSerializers.INT);
 
-    protected AbstractIllagerBlockingDataMixin(EntityType<? extends Mob> type, Level level) { super(type, level); }
+    protected AbstractIllagerBlockingDataMixin(EntityType<? extends LivingEntity> type, Level level) { super(type, level); }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void sengoku$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {

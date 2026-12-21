@@ -50,6 +50,12 @@
         "weight": 2,
         "minCount": 1,
         "maxCount": 1
+      },
+      {
+        "type": "sengoku:umi_nyobo",
+        "weight": 2,
+        "minCount": 1,
+        "maxCount": 1
       }
     ],
     "underground_water_creature": [],
@@ -65,27 +71,27 @@
   },
   "spawn_costs": {
     "minecraft:enderman": {
-      "charge": 0.7,
+      "charge": 4,
       "energy_budget": 0.6
     },
     "sengoku:ningyo": {
-      "charge": 1,
-      "energy_budget": 0.9
+      "charge": 4,
+      "energy_budget": 0.1
     },
     "sengoku:kamiike_hime": {
-      "charge": 1,
-      "energy_budget": 0.9
+      "charge": 4,
+      "energy_budget": 0.1
     },
     "sengoku:umi_nyobo": {
-      "charge": 0.7,
+      "charge": 4,
       "energy_budget": 0.5
     },
     "minecraft:sniffer": {
-      "charge": 0.7,
+      "charge": 4,
       "energy_budget": 0.15
     },
     "minecraft:vex": {
-      "charge": 1,
+      "charge": 4,
       "energy_budget": 0.9
     } 
   },
@@ -139,7 +145,6 @@
       "shioh:foliage/trees/secondary/trees_pine",
       "shioh:foliage/grass/grass_end",
       "shioh:foliage/trees/ryugu/trees_sakura",
-      "minecraft:flower_cherry",
       "minecraft:trees_flower_forest",
       "minecraft:patch_tall_grass_2",
       "shioh:terrain/ryugu_vegetation",

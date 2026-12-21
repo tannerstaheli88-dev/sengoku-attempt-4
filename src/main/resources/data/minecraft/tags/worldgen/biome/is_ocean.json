@@ -1,8 +1,11 @@
 {
+  "replace": true,
   "values": [
     "#minecraft:is_deep_ocean",
     "minecraft:ocean",
     "minecraft:cold_ocean",
-    "minecraft:lukewarm_ocean"
+    "minecraft:lukewarm_ocean",
+	"minecraft:end_barrens",
+	"minecraft:small_end_islands"
   ]
 }

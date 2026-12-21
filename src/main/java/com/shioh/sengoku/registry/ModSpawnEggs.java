@@ -37,6 +37,20 @@ public class ModSpawnEggs {
         new SpawnEggItem(ModEntities.WARLORD, 0x2C2F33, 0x8B0000, new Item.Properties())
     );
     
+    // Iron Monger spawn egg - iron gray with rust
+    public static final Item IRON_MONGER_SPAWN_EGG = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "iron_monger_spawn_egg"),
+        new SpawnEggItem(ModEntities.IRON_MONGER, 0x7F7F7F, 0x8B4513, new Item.Properties())
+    );
+
+    // Bandit Chief spawn egg - dark brown with brass
+    public static final Item BANDIT_CHIEF_SPAWN_EGG = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "bandit_chief_spawn_egg"),
+        new SpawnEggItem(ModEntities.BANDIT_CHIEF, 0x3B2A1E, 0xB8860B, new Item.Properties())
+    );
+
     // Shinobi (Illusioner) spawn egg - dark blue with purple spots
     public static final Item SHINOBI_SPAWN_EGG = Registry.register(
         BuiltInRegistries.ITEM,
@@ -265,6 +279,8 @@ public class ModSpawnEggs {
             content.accept(BANDIT_SPAWN_EGG);
             content.accept(RONIN_SPAWN_EGG);
             content.accept(WARLORD_SPAWN_EGG);
+            content.accept(IRON_MONGER_SPAWN_EGG);
+            content.accept(BANDIT_CHIEF_SPAWN_EGG);
             content.accept(SHINOBI_SPAWN_EGG);
             content.accept(SHINOBI_LORD_SPAWN_EGG);
             content.accept(YUKI_ONNA_SPAWN_EGG);

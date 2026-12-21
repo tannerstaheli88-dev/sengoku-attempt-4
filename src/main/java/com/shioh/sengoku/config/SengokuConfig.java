@@ -18,6 +18,8 @@ public class SengokuConfig {
     // Bandit Patrol Settings
     public int banditPatrolCheckInterval = 1000;  // Base check interval in ticks (default: 50 seconds)
     public boolean banditPatrolsEnabled = true;  // Enable/disable bandit patrol spawning
+    public boolean miniRaidsEnabled = true;      // Enable/disable mini raids after sleeping
+    public float miniRaidBaseChance = 0.10f;     // Base chance per night slept (before tier bonus)
     
     // Clan Patrol Settings
     public int clanPatrolCheckInterval = 7200;    // Base check interval in ticks (default: 6 minutes)
@@ -100,6 +102,10 @@ public class SengokuConfig {
                     props.getProperty("banditPatrolCheckInterval", "1000"));
                 config.banditPatrolsEnabled = Boolean.parseBoolean(
                     props.getProperty("banditPatrolsEnabled", "true"));
+                config.miniRaidsEnabled = Boolean.parseBoolean(
+                    props.getProperty("miniRaidsEnabled", "true"));
+                config.miniRaidBaseChance = Float.parseFloat(
+                    props.getProperty("miniRaidBaseChance", "0.10"));
                     
                 config.clanPatrolCheckInterval = Integer.parseInt(
                     props.getProperty("clanPatrolCheckInterval", "7200"));
@@ -207,6 +213,8 @@ public class SengokuConfig {
             Properties props = new Properties();
             props.setProperty("banditPatrolCheckInterval", String.valueOf(banditPatrolCheckInterval));
             props.setProperty("banditPatrolsEnabled", String.valueOf(banditPatrolsEnabled));
+            props.setProperty("miniRaidsEnabled", String.valueOf(miniRaidsEnabled));
+            props.setProperty("miniRaidBaseChance", String.valueOf(miniRaidBaseChance));
             props.setProperty("clanPatrolCheckInterval", String.valueOf(clanPatrolCheckInterval));
             props.setProperty("clanPatrolsEnabled", String.valueOf(clanPatrolsEnabled));
             props.setProperty("clanPatrolSpawnChance", String.valueOf(clanPatrolSpawnChance));

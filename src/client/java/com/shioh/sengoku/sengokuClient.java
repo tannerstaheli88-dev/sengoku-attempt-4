@@ -53,6 +53,7 @@ import com.shioh.sengoku.client.renderer.DragonArmsRenderer;
 import com.shioh.sengoku.client.renderer.DragonHeadRenderer;
 import com.shioh.sengoku.client.renderer.DragonPartThinRenderer;
 import com.shioh.sengoku.client.renderer.DragonTailRenderer;
+import com.shioh.sengoku.client.renderer.SeveredHeadRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import com.shioh.sengoku.struct.WeaponType;
@@ -225,6 +226,7 @@ public class sengokuClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.shioh.sengoku.client.BundledShaderInstaller.install();
         com.shioh.sengoku.client.PetalsClient.init();
         registerWeaponPostureTooltips();
         // Register payload codec on client for S2C
@@ -243,6 +245,8 @@ public class sengokuClient implements ClientModInitializer {
                 .register(com.shioh.sengoku.network.ShinobiLordMusicPayload.TYPE, com.shioh.sengoku.network.ShinobiLordMusicPayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.WarlordMusicPayload.TYPE, com.shioh.sengoku.network.WarlordMusicPayload.CODEC);
+            net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
+                .register(com.shioh.sengoku.network.BossMusicPayload.TYPE, com.shioh.sengoku.network.BossMusicPayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.CastleCombatMusicPayload.TYPE, com.shioh.sengoku.network.CastleCombatMusicPayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
@@ -350,6 +354,8 @@ public class sengokuClient implements ClientModInitializer {
         // Warlord boss renderer (uses illager model with enraged texture on low HP)
         EntityRendererRegistry.register(ModEntities.WARLORD, com.shioh.sengoku.client.renderer.WarlordRenderer::new);
         EntityRendererRegistry.register(ModEntities.SHINOBI_LORD, com.shioh.sengoku.client.renderer.ShinobiLordRenderer::new);
+        EntityRendererRegistry.register(ModEntities.IRON_MONGER, com.shioh.sengoku.client.renderer.IronMongerRenderer::new);
+        EntityRendererRegistry.register(ModEntities.BANDIT_CHIEF, com.shioh.sengoku.client.renderer.BanditChiefRenderer::new);
         EntityRendererRegistry.register(ModEntities.YUKI_ONNA, com.shioh.sengoku.client.renderer.YukiOnnaRenderer::new);
         
         // Register clan entity renderers
@@ -614,6 +620,7 @@ com.shioh.sengoku.particle.FireflyParticleSpawner.init();
             // Register our client screen for the SakeBrewery menu type with explicit generic types
             // Register Sake Brewery screen
             MenuScreens.register(com.shioh.sengoku.registry.ModMenuTypes.SAKE_BREWERY, com.shioh.sengoku.screen.SakeBreweryScreen::new);
+            MenuScreens.register(com.shioh.sengoku.registry.ModMenuTypes.BOUNTY_BOARD, com.shioh.sengoku.screen.BountyBoardScreen::new);
             // Register dedicated Boiling Pot screen (separate texture)
             MenuScreens.register(com.shioh.sengoku.registry.ModMenuTypes.BOILING_POT,
                 new MenuScreens.ScreenConstructor<com.shioh.sengoku.screen.BoilingPotMenu, net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<com.shioh.sengoku.screen.BoilingPotMenu>>() {
@@ -631,6 +638,15 @@ com.shioh.sengoku.particle.FireflyParticleSpawner.init();
         } catch (Throwable t) {
             // Failed to register SakeBreweryScreen - ignore on client to avoid noisy logs
         }
+
+        // Wrapped severed head block renderer (same model layer vanilla uses for mob heads)
+        EntityModelLayerRegistry.registerModelLayer(com.shioh.sengoku.client.renderer.SeveredHeadRenderer.LAYER, net.minecraft.client.model.SkullModel::createMobHeadLayer);
+        net.minecraft.client.renderer.blockentity.BlockEntityRenderers.register(com.shioh.sengoku.init.BountyItemReg.SEVERED_HEAD_BLOCK_ENTITY, com.shioh.sengoku.client.renderer.SeveredHeadRenderer::new);
+
+        // Wrapped severed head: model override by owner name (0 = generic, 1..n = position in BountyBoardMenu.BOUNTIES)
+        ItemProperties.register(com.shioh.sengoku.init.BountyItemReg.WRAPPED_SEVERED_HEAD,
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("sengoku", "head_owner"),
+            (stack, level, entity, seed) -> com.shioh.sengoku.screen.BountyBoardMenu.headTextureIndex(stack));
 
         // Glow shroom: cutout render layer (direct call, not reflective)
         net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putBlock(
@@ -802,6 +818,13 @@ com.shioh.sengoku.particle.FireflyParticleSpawner.init();
                 (payload, context) -> {
                     final int phase = payload.phase();
                     context.client().execute(() -> com.shioh.sengoku.client.MusicController.setWarlordServerPhase(phase));
+                }
+            );
+            net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(
+                com.shioh.sengoku.network.BossMusicPayload.TYPE,
+                (payload, context) -> {
+                    final boolean flag = payload.active();
+                    context.client().execute(() -> com.shioh.sengoku.client.MusicController.setBossMusicServerActive(flag));
                 }
             );
             net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.registerGlobalReceiver(

@@ -31,6 +31,9 @@ public final class PostureOverrides {
         if (mob instanceof AbstractSkeleton) {
             return Math.min(base, 16);
         }
+        if (mob instanceof com.shioh.sengoku.entity.BanditEntity) {
+            return 14; // same pool as an armed Sarugami
+        }
         if (mob instanceof SarugamiEntity) {
             // Beneath Ronin tier — a stone sword's base posture pool is trimmed down
             // so Sarugami's guard breaks faster than an actual Ronin's would.

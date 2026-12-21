@@ -1,0 +1,23 @@
+{
+  "variants": {
+    "facing=north,right=false,upper=false": { "model": "sengoku:block/bounty_board_bottom_left", "y": 0 },
+    "facing=east,right=false,upper=false":  { "model": "sengoku:block/bounty_board_bottom_left", "y": 90 },
+    "facing=south,right=false,upper=false": { "model": "sengoku:block/bounty_board_bottom_left", "y": 180 },
+    "facing=west,right=false,upper=false":  { "model": "sengoku:block/bounty_board_bottom_left", "y": 270 },
+
+    "facing=north,right=true,upper=false":  { "model": "sengoku:block/bounty_board_bottom_right", "y": 0 },
+    "facing=east,right=true,upper=false":   { "model": "sengoku:block/bounty_board_bottom_right", "y": 90 },
+    "facing=south,right=true,upper=false":  { "model": "sengoku:block/bounty_board_bottom_right", "y": 180 },
+    "facing=west,right=true,upper=false":   { "model": "sengoku:block/bounty_board_bottom_right", "y": 270 },
+
+    "facing=north,right=false,upper=true":  { "model": "sengoku:block/bounty_board_top_left", "y": 0 },
+    "facing=east,right=false,upper=true":   { "model": "sengoku:block/bounty_board_top_left", "y": 90 },
+    "facing=south,right=false,upper=true":  { "model": "sengoku:block/bounty_board_top_left", "y": 180 },
+    "facing=west,right=false,upper=true":   { "model": "sengoku:block/bounty_board_top_left", "y": 270 },
+
+    "facing=north,right=true,upper=true":   { "model": "sengoku:block/bounty_board_top_right", "y": 0 },
+    "facing=east,right=true,upper=true":    { "model": "sengoku:block/bounty_board_top_right", "y": 90 },
+    "facing=south,right=true,upper=true":   { "model": "sengoku:block/bounty_board_top_right", "y": 180 },
+    "facing=west,right=true,upper=true":    { "model": "sengoku:block/bounty_board_top_right", "y": 270 }
+  }
+}

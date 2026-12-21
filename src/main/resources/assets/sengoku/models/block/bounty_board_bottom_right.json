@@ -1,0 +1,39 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "sengoku:block/bounty_board_part",
+	"textures": {
+		"1": "block/stripped_spruce_log",
+		"2": "sengoku:block/bounty_board_bottom_right",
+		"3": "sengoku:block/bounty_board_bottom_left",
+		"particle": "block/spruce_planks",
+		"front": "block/spruce_planks"
+	},
+	"elements": [
+		{
+			"from": [2, 6, 7],
+			"to": [16, 16, 9],
+			"faces": {
+				"north": {"uv": [0, 6, 15, 16], "texture": "#2"},
+				"east": {"uv": [0, 0, 2, 10], "texture": "#front"},
+				"south": {"uv": [0, 6, 15, 16], "texture": "#3"},
+				"west": {"uv": [0, 0, 2, 10], "texture": "#front"},
+				"up": {"uv": [0, 0, 15, 2], "texture": "#front"},
+				"down": {"uv": [0, 0, 15, 2], "texture": "#front"}
+			}
+		},
+		{
+			"from": [0, 0, 6.5],
+			"to": [3, 16, 9.5],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 6.5]},
+			"faces": {
+				"north": {"uv": [0, 0, 3, 16], "texture": "#1"},
+				"east": {"uv": [0, 0, 3, 16], "texture": "#1"},
+				"south": {"uv": [0, 0, 3, 16], "texture": "#1"},
+				"west": {"uv": [0, 0, 3, 16], "texture": "#1"},
+				"up": {"uv": [0, 0, 3, 3], "texture": "#1"},
+				"down": {"uv": [0, 0, 3, 3], "texture": "#1"}
+			}
+		}
+	]
+}

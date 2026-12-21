@@ -3,18 +3,171 @@
   "fallback": "minecraft:empty",
   "elements": [
     {
-      "weight": 3,
+      "weight": 4,
       "element": {
-        "location": "shioh:ruin/castle_ruin/castle2",
+        "location": "shioh:ruin/castle_ruin/destroyed_tower_1",
         "processors": "shioh:ruin/castle",
         "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_tower_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_tower_3",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_walls_1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
       }
     },
     {
       "weight": 3,
       "element": {
-        "location": "shioh:ruin/castle_ruin/castle3",
+        "location": "shioh:ruin/castle_ruin/destroyed_walls_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_walls_3",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_walls_4",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_walls_5",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_gate_1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_gate_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_rubble_1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_rubble_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "terrain_matching",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_rubble_3",
+        "processors": "shioh:ruin/castle",
+        "projection": "terrain_matching",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_building_big_1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_building_big_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_watchtower_1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_watchtower_2",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 2,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/destroyed_watchtower_3",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    },
+    {
+      "weight": 3,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/banners",
         "processors": "shioh:ruin/castle",
         "projection": "rigid",
         "element_type": "minecraft:legacy_single_pool_element"
@@ -23,7 +176,16 @@
     {
       "weight": 4,
       "element": {
-        "location": "shioh:ruin/castle_ruin/circle_small",
+        "location": "shioh:ruin/castle_ruin/banner1",
+        "processors": "shioh:ruin/castle",
+        "projection": "rigid",
+        "element_type": "minecraft:legacy_single_pool_element"
+      }
+    },
+    {
+      "weight": 4,
+      "element": {
+        "location": "shioh:ruin/castle_ruin/banner2",
         "processors": "shioh:ruin/castle",
         "projection": "rigid",
         "element_type": "minecraft:legacy_single_pool_element"
@@ -33,150 +195,6 @@
       "weight": 4,
       "element": {
         "location": "shioh:ruin/castle_ruin/circle_tall",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/doorway",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/house1",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/house2",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/house3",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound_castle_small",
-        "processors": "shioh:ruin/castle",
-        "projection": "terrain_matching",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound_corner",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound_tabletwall",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 2,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound_watchtower",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound1",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 4,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/mound1",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:empty_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/castle5",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 4,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/banners",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 6,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/banner1",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 6,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/banner2",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/castle6",
-        "processors": "shioh:ruin/castle",
-        "projection": "rigid",
-        "element_type": "minecraft:legacy_single_pool_element"
-      }
-    },
-    {
-      "weight": 3,
-      "element": {
-        "location": "shioh:ruin/castle_ruin/castle7",
         "processors": "shioh:ruin/castle",
         "projection": "rigid",
         "element_type": "minecraft:legacy_single_pool_element"

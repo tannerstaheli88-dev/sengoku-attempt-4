@@ -1,0 +1,6 @@
+{
+  "parent": "sengoku:item/wrapped_severed_head_base",
+  "textures": {
+    "head": "sengoku:item/severed_head/head_3"
+  }
+}

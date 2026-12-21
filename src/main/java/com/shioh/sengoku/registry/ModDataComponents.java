@@ -25,6 +25,15 @@ public class ModDataComponents {
             .build()
     );
 
+    // Owner name + description of a wrapped severed head
+    public static final DataComponentType<com.shioh.sengoku.item.SeveredHeadData> SEVERED_HEAD = Registry.register(
+        BuiltInRegistries.DATA_COMPONENT_TYPE,
+        ResourceLocation.fromNamespaceAndPath("sengoku", "severed_head"),
+        DataComponentType.<com.shioh.sengoku.item.SeveredHeadData>builder()
+            .persistent(com.shioh.sengoku.item.SeveredHeadData.CODEC)
+            .build()
+    );
+
     public static void register() {
         // trigger class load
     }

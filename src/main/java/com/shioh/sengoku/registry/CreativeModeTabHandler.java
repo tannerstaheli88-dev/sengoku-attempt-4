@@ -350,6 +350,7 @@ public class CreativeModeTabHandler {
             entries.prepend(ModSpawnEggs.KAMIIKE_HIME_SPAWN_EGG);
             entries.prepend(Items.SHULKER_SPAWN_EGG);
             entries.prepend(Items.SPIDER_SPAWN_EGG);
+            entries.prepend(ModSpawnEggs.IRON_MONGER_SPAWN_EGG);
             entries.prepend(ModSpawnEggs.IKUCHI_SPAWN_EGG);
             entries.prepend(ModSpawnEggs.HITOTSUME_NYUDO_SPAWN_EGG);
             entries.prepend(Items.HORSE_SPAWN_EGG);
@@ -379,6 +380,7 @@ public class CreativeModeTabHandler {
             entries.prepend(Items.PARROT_SPAWN_EGG);
             entries.prepend(Items.BAT_SPAWN_EGG);
             entries.prepend(ModSpawnEggs.BANDIT_SPAWN_EGG);
+            entries.prepend(ModSpawnEggs.BANDIT_CHIEF_SPAWN_EGG);
             entries.prepend(Items.SKELETON_HORSE_SPAWN_EGG);
             entries.prepend(ModSpawnEggs.AKUGYO_SPAWN_EGG);
             entries.prepend(Items.TRIAL_SPAWNER);

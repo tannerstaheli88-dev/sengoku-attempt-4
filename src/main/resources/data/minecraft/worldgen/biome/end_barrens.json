@@ -88,27 +88,27 @@
   "has_precipitation": false,
   "spawn_costs": {
     "sengoku:ningyo": {
-      "charge": 1,
-      "energy_budget": 0.9
+      "charge": 2,
+      "energy_budget": 0.1
     },
     "sengoku:umi_nyobo": {
-      "charge": 0.7,
+      "charge": 3,
       "energy_budget": 0.9
     },
     "minecraft:enderman": {
-      "charge": 0.7,
-      "energy_budget": 0.15
+      "charge": 3,
+      "energy_budget": 0.1
     },
     "minecraft:pufferfish": {
-      "charge": 0.7,
+      "charge": 5,
       "energy_budget": 0.15
     },
     "minecraft:glow_squid": {
-      "charge": 0.7,
+      "charge": 5,
       "energy_budget": 0.15
     },
     "minecraft:tropical_fish": {
-      "charge": 0.7,
+      "charge": 3,
       "energy_budget": 0.15
     },
     "minecraft:turtle": {
@@ -116,8 +116,8 @@
       "energy_budget": 0.9
     },
     "sengoku:kamiike_hime": {
-      "charge": 1,
-      "energy_budget": 0.9
+      "charge": 2,
+      "energy_budget": 0.1
     }
   },
   "spawners": {

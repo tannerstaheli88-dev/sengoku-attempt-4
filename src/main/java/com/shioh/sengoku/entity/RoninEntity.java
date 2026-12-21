@@ -220,10 +220,46 @@ public boolean sengoku$isElite() {
     @Override
     public void playAmbientSound() {
         try {
-            if (this.random.nextInt(1200) == 0) {
+            if (this.getTarget() == null && !this.isAggressive() && this.random.nextInt(2) == 0) {
                 super.playAmbientSound();
             }
         } catch (Throwable ignored) {}
+    }
+
+    private static final int NOTICE_DELAY_TICKS = 10;
+    private static final int NOTICE_RESET_TICKS = 200;
+
+    private boolean hasNoticedPlayer = false;
+    private int noPlayerTargetTicks = 0;
+    private int noticeDelay = -1;
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+
+        LivingEntity target = this.getTarget();
+        if (target instanceof Player && target.isAlive()) {
+            this.noPlayerTargetTicks = 0;
+            if (!this.hasNoticedPlayer) {
+                this.hasNoticedPlayer = true;
+                this.noticeDelay = NOTICE_DELAY_TICKS;
+                this.aggroAmbientCooldown = 100; // let the notice line finish first
+            }
+        } else if (this.hasNoticedPlayer && ++this.noPlayerTargetTicks > NOTICE_RESET_TICKS) {
+            this.hasNoticedPlayer = false;
+        }
+
+        if (this.noticeDelay >= 0 && this.noticeDelay-- == 0 && target != null) {
+            this.playSound(SoundRegistry.RONIN_NOTICE, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+        }
+    }
+
+    @Override
+    public void awardKillScore(Entity killed, int score, DamageSource source) {
+        super.awardKillScore(killed, score, source);
+        if (!this.level().isClientSide && this.isAlive() && killed instanceof Player) {
+            this.playSound(SoundRegistry.RONIN_CELEBRATE, 1.0F, 1.0F);
+        }
     }
 
     @Override
@@ -231,7 +267,8 @@ public boolean sengoku$isElite() {
         boolean wasAggressive = this.isAggressive();
         super.setAggressive(aggressive);
         if (!this.level().isClientSide && aggressive && !wasAggressive) {
-            if (this.aggroAmbientCooldown <= 0) {
+            boolean aboutToNotice = this.getTarget() instanceof Player && !this.hasNoticedPlayer;
+            if (this.aggroAmbientCooldown <= 0 && !aboutToNotice) {
                 try {
                     this.playSound(SoundRegistry.RONIN_AMBIENT_AGGRO, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
                 } catch (Throwable ignored) {}

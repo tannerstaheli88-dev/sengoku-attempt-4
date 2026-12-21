@@ -35,7 +35,7 @@ import java.util.Locale.Category;
  * After a brief 0.5 second pause, new music fades in over 1 second (20 ticks).
  */
 public class MusicController {
-    private enum Category { NONE, DAY, NIGHT, UNDERGROUND, DEEP_UNDERGROUND, DEEP_DARK, YOMI, COMBAT_RYUGU, RYUGU, VILLAGE, CASTLE, CASTLE_COMBAT, COMBAT_BASIC, COMBAT_YOMI, RAID, RONIN, SHINOBI, SHINOBI_LORD_PHASE_1, SHINOBI_LORD_PHASE_2, TATARIGAMI, WARLORD_PHASE_1, WARLORD_PHASE_2, DRAGON_PHASE_1, DRAGON_PHASE_2, RUINS }
+    private enum Category { NONE, DAY, NIGHT, UNDERGROUND, DEEP_UNDERGROUND, DEEP_DARK, YOMI, COMBAT_RYUGU, RYUGU, VILLAGE, CASTLE, CASTLE_COMBAT, COMBAT_BASIC, COMBAT_YOMI, RAID, RONIN, SHINOBI, SHINOBI_LORD_PHASE_1, SHINOBI_LORD_PHASE_2, TATARIGAMI, WARLORD_PHASE_1, WARLORD_PHASE_2, BOSS, DRAGON_PHASE_1, DRAGON_PHASE_2, RUINS }
     
     // Warlord (boss) server active flag
     private static boolean warlordServerActiveFlag = false;
@@ -58,6 +58,7 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
     private static final int REPLAY_INTERVAL = 9600; // 8 minutes (480 seconds) before playing next track
     private static final int RAID_REPLAY_INTERVAL = 6000; // 5 minutes (300 seconds) for raid music
     private static final int WARLORD_PHASE_1_REPLAY_INTERVAL = 4700; // 3:55 (235s)
+    private static final int BOSS_REPLAY_INTERVAL = 4980; // 4:09 (249s)
     private static final int WARLORD_PHASE_2_REPLAY_INTERVAL = 5000; // 4:10 (250s)
     private static final int DRAGON_PHASE_1_REPLAY_INTERVAL = 2640; // mimic warlord timings
     private static final int DRAGON_PHASE_2_REPLAY_INTERVAL = 3000;
@@ -133,6 +134,8 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
     private static int shinobiLordServerPhase = 0;
     // Warlord (boss) aggro music flag (server-synced)
     private static int warlordServerPhase = 0;
+    // Generic boss music flag (server-synced)
+    private static boolean bossServerActive = false;
     // Tatarigami (Wither) aggro music flag (server-synced, client)
     private static boolean tatarigamiServerActiveFlag_client = false;
     // Patrol (bandit/clan) aggro music flag (server-synced)
@@ -394,6 +397,32 @@ private static final int JUKEBOX_DETECT_RADIUS = 42; // blocks, cube search
                     replayTicksRemaining = 0;
                     checkCooldown = 0;
                 } else if (!isActive) {
+                    checkCooldown = 0;
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    // Called by server packet receiver when a generic boss-music mob is fighting near the player.
+    public static void setBossMusicServerActive(boolean active) {
+        Minecraft client = Minecraft.getInstance();
+        if (client == null) return;
+        try {
+            client.execute(() -> {
+                boolean wasActive = bossServerActive;
+                bossServerActive = active;
+                if (active && !wasActive) {
+                    // Immediate re-evaluation: stop current music so the boss track can start
+                    try { client.getMusicManager().stopPlaying(); } catch (Throwable ignored) {}
+                    try { if (currentMusicInstance != null) client.getSoundManager().stop(currentMusicInstance); } catch (Throwable ignored) {}
+                    currentMusicInstance = null;
+                    currentCategory = Category.NONE;
+                    targetCategory = Category.NONE;
+                    isFading = false;
+                    isFadingIn = false;
+                    replayTicksRemaining = 0;
+                    checkCooldown = 0;
+                } else if (!active) {
                     checkCooldown = 0;
                 }
             });
@@ -1075,6 +1104,11 @@ private static boolean isWithinJukeboxRadius(BlockPos pos, BlockPos jukeboxPos) 
             return Category.RAID;
         }
 
+        // Priority 1.5: Generic boss music beats patrol/combat music, but not raids
+        if (bossServerActive) {
+            return Category.BOSS;
+        }
+
         // Priority 2: Patrol (bandit/clan) aggro overrides ambient categories except raids
         if (isPatrolActive) {
             return Category.RONIN;
@@ -1205,9 +1239,9 @@ if (!canSeeSky) {
     }
 }
 
-        // Priority: Ruins (desert) - day only, surface only — with exit hysteresis
+        // Priority: Ruins (desert / Burnt Plains) - day and night, surface only — with exit hysteresis
         boolean currentlyRuins = currentCategory == Category.RUINS;
-        if (isDay && isNearBiome(level, pos, path -> path.toLowerCase().contains("desert"), currentlyRuins ? RUINS_EXIT_PADDING : 0)) {
+        if (isNearBiome(level, pos, path -> path.toLowerCase().contains("desert"), currentlyRuins ? RUINS_EXIT_PADDING : 0)) {
             return Category.RUINS;
         }
 
@@ -1339,6 +1373,9 @@ if (!canSeeSky) {
             case WARLORD_PHASE_1:
                 soundEvent = SoundRegistry.MUSIC_WARLORD_PHASE_1;
                 break;
+            case BOSS:
+                soundEvent = SoundRegistry.MUSIC_BOSS;
+                break;
             case WARLORD_PHASE_2:
                 soundEvent = SoundRegistry.MUSIC_WARLORD_PHASE_2;
                 break;
@@ -1402,6 +1439,8 @@ if (!canSeeSky) {
                     replayTicksRemaining = SHINOBI_LORD_PHASE_2_REPLAY_INTERVAL; break;
                 case WARLORD_PHASE_1:
                     replayTicksRemaining = WARLORD_PHASE_1_REPLAY_INTERVAL; break;
+                case BOSS:
+                    replayTicksRemaining = BOSS_REPLAY_INTERVAL; break;
                 case WARLORD_PHASE_2:
                     replayTicksRemaining = WARLORD_PHASE_2_REPLAY_INTERVAL; break;
                 case DRAGON_PHASE_1:

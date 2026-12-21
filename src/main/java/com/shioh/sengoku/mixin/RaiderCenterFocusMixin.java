@@ -1,6 +1,9 @@
 package com.shioh.sengoku.mixin;
 
+import com.shioh.sengoku.registry.ModEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.raid.Raid;
@@ -50,6 +53,18 @@ public abstract class RaiderCenterFocusMixin {
     @Unique
     private static final int SENGOKU$STUCK_THRESHOLD = 60;
 
+    // true = only mini raids glow, false = every raid's members glow
+    @Unique
+    private static final boolean SENGOKU$GLOW_MINI_RAIDS_ONLY = false;
+
+    // Glow turns off inside GLOW_OFF_DIST of a player and back on beyond GLOW_ON_DIST
+    @Unique
+    private static final double SENGOKU$GLOW_OFF_DIST = 13.0D;
+    @Unique
+    private static final double SENGOKU$GLOW_ON_DIST = 20.0D;
+    @Unique
+    private boolean sengoku$glowOn = true;
+
     // How many ticks between forced re-path / recovery attempts
     @Unique
     private static final int SENGOKU$REPATH_INTERVAL = 40;
@@ -69,10 +84,60 @@ public abstract class RaiderCenterFocusMixin {
             return;
         }
 
+        // Raid members: never patrol-cautious (it freezes them), and keep them highlighted
+        Raid memberRaid = raiderSelf.getCurrentRaid();
+        if (memberRaid != null && memberRaid.isActive()) {
+            if (self.getTags().contains("sengoku_patrol")) {
+                self.removeTag("sengoku_patrol");
+            }
+            boolean glowAllowed = !SENGOKU$GLOW_MINI_RAIDS_ONLY
+                    || ((com.shioh.sengoku.util.MiniRaidAccess) memberRaid).sengoku$isMini();
+            if (glowAllowed && self.tickCount % 10 == 0) {
+                Player nearestForGlow = self.level().getNearestPlayer(self, 128.0D);
+                if (nearestForGlow != null) {
+                    double glowDist = self.distanceTo(nearestForGlow);
+                    if (glowDist < SENGOKU$GLOW_OFF_DIST) {
+                        sengoku$glowOn = false;
+                    } else if (glowDist > SENGOKU$GLOW_ON_DIST) {
+                        sengoku$glowOn = true;
+                    } // between the two: keep whatever state it was in
+                } else {
+                    sengoku$glowOn = true;
+                }
+
+                if (sengoku$glowOn) {
+                    self.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.GLOWING, 30, 0, false, false, false));
+                } else if (self.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)) {
+                    self.removeEffect(net.minecraft.world.effect.MobEffects.GLOWING);
+                }
+            }
+        }
+
         // If actively fighting, don't interfere - combat goals take priority
         if (self.getTarget() != null) {
             sengoku$stuckTicks = 0;
             return;
+        }
+
+        // Bandit/Ronin that are part of an active raid (including wandering patrols that joined it)
+        // must take part: drop patrol behavior and hunt the nearest player instead of idling.
+        Raid joinedRaid = raiderSelf.getCurrentRaid();
+        if (joinedRaid != null && joinedRaid.isActive()
+                && (self.getType() == ModEntities.BANDIT || self.getType() == ModEntities.RONIN
+                    || com.shioh.sengoku.util.RaidArmy.isClanType(self.getType()))) {
+            if (self.getTags().contains("sengoku_patrol")) {
+                self.removeTag("sengoku_patrol"); // otherwise PatrolCautiousEngagementGoal holds them back
+            }
+            if (self.tickCount % 20 == 0 && self.level() instanceof ServerLevel huntLevel) {
+                Player prey = huntLevel.getNearestPlayer(
+                        self.getX(), self.getY(), self.getZ(), 96.0D, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+                if (prey != null) {
+                    self.setTarget(prey);
+                    sengoku$stuckTicks = 0;
+                    return;
+                }
+            }
         }
 
         // Raid center is only a valid objective while actively participating in a raid.
@@ -123,15 +188,8 @@ public abstract class RaiderCenterFocusMixin {
 
                 sengoku$repathCooldown = SENGOKU$REPATH_INTERVAL;
             }
-        } else {
-            // No raid - don't force a destination, just catch genuine stuck states.
-            // RandomStrollGoal and friends handle normal wandering on their own.
-            if (sengoku$stuckTicks >= SENGOKU$STUCK_THRESHOLD * 2) {
-                sengoku$recoverStuckRaider(self, null);
-                sengoku$stuckTicks = 0;
-                sengoku$repathCooldown = SENGOKU$REPATH_INTERVAL;
-            }
         }
+        // No raid: do nothing. A mob standing still is idle, not stuck, so never teleport it.
     }
 
     /**

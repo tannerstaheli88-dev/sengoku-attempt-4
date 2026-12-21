@@ -25,6 +25,9 @@ public class SoundRegistry {
     public static final SoundEvent GORYO_ATTACK = register("goryo_attack");
     public static final SoundEvent SHINOBI_LORD_ATTACK = register("shinobi_lord_attack");
     public static final SoundEvent SAMURAI_ATTACK = register("samurai_attack");
+    public static final SoundEvent SAMURAI_NOTICE = register("samurai_notice");
+    public static final SoundEvent SAMURAI_AMBIENT_AGGRO = register("samurai_ambient_aggro");
+    public static final SoundEvent SAMURAI_CELEBRATE = register("samurai_celebrate");
     public static final SoundEvent GIANT_FOOTSTEPS = register("giant_footsteps"); 
     public static final SoundEvent BULLET_HIT = register("bullet_hit");
     public static final SoundEvent MUSKET_FIRE = register("musket_fire");
@@ -34,13 +37,37 @@ public class SoundRegistry {
         public static final SoundEvent BACKSTAB = register("backstab");
     
         // Ronin sounds
+        public static final SoundEvent BANDIT_AMBIENT = register("bandit_ambient");
         public static final SoundEvent RONIN_AMBIENT = register("ronin_ambient");
         public static final SoundEvent RONIN_AMBIENT_AGGRO = register("ronin_ambient_aggro");
         // Bandit uses pillager ambient by default; alias for aggro
         public static final SoundEvent BANDIT_AMBIENT_AGGRO = register("bandit_ambient_aggro");
+        public static final SoundEvent BANDIT_NOTICE = register("bandit_notice");
+        public static final SoundEvent BANDIT_ATTACK = register("bandit_attack");
+        public static final SoundEvent BANDIT_CELEBRATE = register("bandit_celebrate");
         public static final SoundEvent RONIN_HURT = register("ronin_hurt");
         public static final SoundEvent RONIN_DEATH = register("ronin_death");
         public static final SoundEvent RONIN_CELEBRATE = register("ronin_celebrate");
+
+        // Iron Monger sounds
+        public static final SoundEvent IRON_MONGER_AMBIENT = register("iron_monger_ambient");
+        public static final SoundEvent IRON_MONGER_AMBIENT_AGGRO = register("iron_monger_ambient_aggro");
+        public static final SoundEvent IRON_MONGER_ATTACK = register("iron_monger_attack");
+        public static final SoundEvent IRON_MONGER_GREET = register("iron_monger_greet");
+        public static final SoundEvent IRON_MONGER_CELEBRATE = register("iron_monger_celebrate");
+        public static final SoundEvent IRON_MONGER_HURT = register("iron_monger_hurt");
+        public static final SoundEvent IRON_MONGER_DEATH = register("iron_monger_death");
+
+        // Bandit Chief sounds
+        public static final SoundEvent BANDIT_CHIEF_AMBIENT = register("bandit_chief_ambient");
+        public static final SoundEvent BANDIT_CHIEF_AMBIENT_AGGRO = register("bandit_chief_ambient_aggro");
+        public static final SoundEvent BANDIT_CHIEF_ATTACK = register("bandit_chief_attack");
+        public static final SoundEvent BANDIT_CHIEF_GREET = register("bandit_chief_greet");
+        public static final SoundEvent BANDIT_CHIEF_CELEBRATE = register("bandit_chief_celebrate");
+        public static final SoundEvent BANDIT_CHIEF_HURT = register("bandit_chief_hurt");
+        public static final SoundEvent BANDIT_CHIEF_DEATH = register("bandit_chief_death");
+        public static final SoundEvent BANDIT_CHIEF_FIRE = register("bandit_chief_fire");
+        public static final SoundEvent RONIN_NOTICE = register("ronin_notice");
     
     // Goryo sounds
     public static final SoundEvent GORYO_AMBIENT = register("goryo_ambient");
@@ -155,6 +182,7 @@ public class SoundRegistry {
     public static final SoundEvent MUSIC_SHINOBI_LORD_PHASE_2 = register("music_shinobi_lord_phase_2");
     public static final SoundEvent MUSIC_RONIN = register("music_ronin");
     public static final SoundEvent MUSIC_WARLORD = register("music_warlord");
+    public static final SoundEvent MUSIC_BOSS = register("music_boss");
     public static final SoundEvent MUSIC_WARLORD_PHASE_1 = register("music_warlord_phase_1");
     public static final SoundEvent MUSIC_WARLORD_PHASE_2 = register("music_warlord_phase_2");
     public static final SoundEvent MUSIC_TATARIGAMI = register("music_tatarigami");

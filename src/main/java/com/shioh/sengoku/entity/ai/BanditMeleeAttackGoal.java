@@ -60,7 +60,10 @@ public class BanditMeleeAttackGoal extends Goal {
     
     @Override
     public void stop() {
-        this.bandit.setAggressive(false);
+        LivingEntity target = this.bandit.getTarget();
+        if (target == null || !target.isAlive()) {
+            this.bandit.setAggressive(false);
+        }
         this.bandit.getNavigation().stop();
     }
     
@@ -74,8 +77,19 @@ public class BanditMeleeAttackGoal extends Goal {
         LivingEntity target = this.bandit.getTarget();
         if (target == null) return;
         
+        if (WeaponBlockGoal.isPoiseBroken(this.bandit)) {
+            this.bandit.getNavigation().stop();
+            return;
+        }
+
         double distance = this.bandit.distanceTo(target);
         boolean canSeeTarget = this.bandit.getSensing().hasLineOfSight(target);
+
+        // start() only runs once, so restore this if something cleared it mid-fight.
+        // Range-limited so it doesn't fight PatrolCautiousEngagementGoal at a distance.
+        if (distance <= 4.0D && !this.bandit.isAggressive()) {
+            this.bandit.setAggressive(true);
+        }
         
         // Look at target
         this.bandit.getLookControl().setLookAt(target, 30.0F, 30.0F);
@@ -98,6 +112,7 @@ public class BanditMeleeAttackGoal extends Goal {
     
     private void performAttack(LivingEntity target) {
         this.bandit.swing(this.bandit.getUsedItemHand());
+        this.bandit.playAttackVoice();
         this.bandit.doHurtTarget(target);
         this.ticksUntilNextAttack = 20; // 1 second cooldown
     }

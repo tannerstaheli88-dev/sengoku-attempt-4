@@ -115,6 +115,26 @@ public class ModEntities {
             .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "warlord").toString())
     );
 
+    public static final EntityType<IronMongerEntity> IRON_MONGER = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "iron_monger"),
+        EntityType.Builder.<IronMongerEntity>of(IronMongerEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "iron_monger").toString())
+    );
+
+    public static final EntityType<BanditChiefEntity> BANDIT_CHIEF = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "bandit_chief"),
+        EntityType.Builder.<BanditChiefEntity>of(BanditChiefEntity::new, MobCategory.MONSTER)
+            .sized(0.6F, 1.95F)
+            .clientTrackingRange(8)
+            .updateInterval(3)
+            .build(ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "bandit_chief").toString())
+    );
+
     public static final EntityType<ShinobiLordEntity> SHINOBI_LORD = Registry.register(
         BuiltInRegistries.ENTITY_TYPE,
         ResourceLocation.fromNamespaceAndPath(sengokuFabric.MODID, "shinobi_lord"),
@@ -517,6 +537,8 @@ public static final EntityType<UmiBozuEntity> UMI_BOZU = Registry.register(
         sengokuFabric.LOGGER.info("Registered Maikubi entity: {}", MAIKUBI);
         sengokuFabric.LOGGER.info("Registered Warlord entity: {}", WARLORD);
         sengokuFabric.LOGGER.info("Registered Shinobi Lord entity: {}", SHINOBI_LORD);
+        sengokuFabric.LOGGER.info("Registered Iron Monger entity: {}", IRON_MONGER);
+        sengokuFabric.LOGGER.info("Registered Bandit Chief entity: {}", BANDIT_CHIEF);
         sengokuFabric.LOGGER.info("Registered Yuki Onna entity: {}", YUKI_ONNA);
         sengokuFabric.LOGGER.info("Registered Onikuma entity: {}", ONIKUMA);
         sengokuFabric.LOGGER.info("Registered Gaki entity: {}", GAKI);
@@ -545,6 +567,8 @@ public static final EntityType<UmiBozuEntity> UMI_BOZU = Registry.register(
         FabricDefaultAttributeRegistry.register(MAIKUBI, MaikubiEntity.createAttributes().build());
         FabricDefaultAttributeRegistry.register(WARLORD, com.shioh.sengoku.entity.WarlordEntity.createAttributes().build());
         FabricDefaultAttributeRegistry.register(SHINOBI_LORD, ShinobiLordEntity.createAttributes().build());
+        FabricDefaultAttributeRegistry.register(IRON_MONGER, IronMongerEntity.createAttributes().build());
+        FabricDefaultAttributeRegistry.register(BANDIT_CHIEF, BanditChiefEntity.createAttributes().build());
         FabricDefaultAttributeRegistry.register(ONI_BRUTE, OniBruteEntity.createAttributes().build());
         
         // Register clan entities (they inherit attributes from vanilla entities)

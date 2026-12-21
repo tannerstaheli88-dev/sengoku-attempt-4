@@ -11,4 +11,16 @@ public static final AttachmentType<GlobalPos> FALLBACK_SPAWN =
         .persistent(GlobalPos.CODEC)
         .copyOnDeath()
         .buildAndRegister(ResourceLocation.fromNamespaceAndPath("sengoku", "fallback_spawn"));
+
+public static final AttachmentType<Integer> COMPLETED_BOUNTIES =
+    AttachmentRegistry.<Integer>builder()
+        .persistent(com.mojang.serialization.Codec.INT)
+        .copyOnDeath()
+        .buildAndRegister(ResourceLocation.fromNamespaceAndPath("sengoku", "completed_bounties"));
+
+public static final AttachmentType<Integer> ACCEPTED_BOUNTIES =
+    AttachmentRegistry.<Integer>builder()
+        .persistent(com.mojang.serialization.Codec.INT)
+        .copyOnDeath()
+        .buildAndRegister(ResourceLocation.fromNamespaceAndPath("sengoku", "accepted_bounties"));
 }

@@ -30,6 +30,14 @@ public class TansuBlockReg {
                     .sound(SoundType.WOOD)
     );
 
+    public static final BountyBoardBlock BOUNTY_BOARD = new BountyBoardBlock(
+            BlockBehaviour.Properties.of()
+                    .strength(1.0f)
+                    .noOcclusion()
+                    .sound(SoundType.WOOD)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)
+    );
+
     public static final Basket BASKET = new Basket(
             BlockBehaviour.Properties.of()
                     .strength(0.5f)
@@ -161,6 +169,7 @@ public static final TeaCropBlock TEA_CROP = new TeaCropBlock(
 
         // --- Register simple blocks ---
         Registry.register(BuiltInRegistries.BLOCK, sengokuFabric.asId("fishing_net"), FISHING_NET);
+        Registry.register(BuiltInRegistries.BLOCK, sengokuFabric.asId("bounty_board"), BOUNTY_BOARD);
         // Item registration moved to TansuItemReg.java to avoid duplicate registration
 
         Registry.register(BuiltInRegistries.BLOCK, sengokuFabric.asId("basket"), BASKET);

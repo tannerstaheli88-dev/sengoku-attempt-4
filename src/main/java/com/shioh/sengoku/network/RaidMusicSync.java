@@ -92,15 +92,16 @@ public class RaidMusicSync {
                                     // Already notified once for this raid; do not resend VICTORY
                                     state = 0;
                                 }
-                            } else if (raid.isActive()) {
-                                state = 1;
+                            } else {
+                                // Victory: raid music stops as soon as the victory text appears
+                                state = 0;
                             }
-                        } else if (raid.isActive()) {
+                        } else if (raid.isActive() && !raid.isLoss()) {
                             state = 1;
                         }
                     }
 
-                    if (state == 0) {
+                    if (state == 0 && (raid == null || !raid.isOver())) {
                         // Fallback: detect nearby active raiders
                         AABB box = player.getBoundingBox().inflate(96.0);
                         for (Raider raider : level.getEntitiesOfClass(Raider.class, box)) {

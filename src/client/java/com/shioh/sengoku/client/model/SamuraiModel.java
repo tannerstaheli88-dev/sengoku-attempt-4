@@ -125,6 +125,31 @@ public void setupAnim(T entity, float limbSwing, float limbSwingAmount,
         rightArm.xRot = -1.2F + rightArm.xRot * 0.5F;
         leftArm.xRot = -1.0F + leftArm.xRot * 0.5F;
     }
+
+    // Gun/crossbow in hand: use the same arm rotations vanilla IllagerModel sets, so the
+    // CEM (var.crossbow, copied from pillager.jem) can detect it and animate on top.
+    if (entity.getMainHandItem().is(net.minecraft.world.item.Items.CROSSBOW)) {
+        boolean rightHanded = entity.getMainArm() == HumanoidArm.RIGHT;
+        ModelPart main = rightHanded ? rightArm : leftArm;
+        ModelPart off = rightHanded ? leftArm : rightArm;
+        float side = rightHanded ? 1.0F : -1.0F;
+        boolean loaded = !entity.getMainHandItem().getOrDefault(
+                net.minecraft.core.component.DataComponents.CHARGED_PROJECTILES,
+                net.minecraft.world.item.component.ChargedProjectiles.EMPTY).isEmpty();
+        if (loaded) {
+            // vanilla animateCrossbowHold
+            main.yRot = -0.3F * side + head.yRot;
+            off.yRot = 0.6F * side + head.yRot;
+            main.xRot = -(float) Math.PI / 2.0F + head.xRot + 0.1F;
+            off.xRot = -1.5F + head.xRot;
+        } else {
+            // "port arms" loading pose: gun held up across the chest, off hand reaching over it
+            main.yRot = -0.5F * side;
+            main.xRot = -1.1F;
+            off.yRot = 0.8F * side;
+            off.xRot = -1.3F;
+        }
+    }
 }
 
     @Override

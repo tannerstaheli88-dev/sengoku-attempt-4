@@ -64,21 +64,15 @@ public final class IkuchiSpawner {
 
     private static void trySpawn(ServerLevel level) {
         if (!level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info("Ikuchi spawn blocked: mob spawning disabled");
             return;
         }
 
         if (isOnCooldown(level)) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info(
-                "Ikuchi spawn blocked: cooldown active ({} ticks remaining)",
-                COOLDOWN_TICKS - (level.getGameTime() - lastSpawnTime.getOrDefault(level.dimension(), 0L))
-            );
             return;
         }
 
         List<ServerPlayer> players = level.getPlayers(p -> !p.isSpectator());
         if (players.isEmpty()) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info("Ikuchi spawn blocked: no players");
             return;
         }
 
@@ -86,24 +80,15 @@ public final class IkuchiSpawner {
         ServerPlayer player = players.get(rand.nextInt(players.size()));
 
         if (hasActiveIkuchiNearAnyPlayer(level, players)) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info("Ikuchi spawn blocked: one already exists nearby");
             return;
         }
 
         BlockPos spawnPos = findOceanSpawn(level, player, rand);
         if (spawnPos == null) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info(
-                "Ikuchi spawn blocked: no valid ocean spawn found near {}",
-                player.blockPosition()
-            );
             return;
         }
 
         if (!isAllowedBiome(level, spawnPos)) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info(
-                "Ikuchi spawn blocked: biome not in spawnable tag at {}",
-                spawnPos
-            );
             return;
         }
 
@@ -115,24 +100,12 @@ public final class IkuchiSpawner {
         ).size();
 
         if (existing >= MAX_NEARBY_IKUCHI) {
-            com.shioh.sengoku.sengokuFabric.LOGGER.info(
-                "Ikuchi spawn blocked: too many nearby at {}",
-                spawnPos
-            );
             return;
         }
 
-        boolean spawned = spawnIkuchi(level, spawnPos);
-
-        if (spawned) {
+        if (spawnIkuchi(level, spawnPos)) {
             lastSpawnTime.put(level.dimension(), level.getGameTime());
         }
-
-        com.shioh.sengoku.sengokuFabric.LOGGER.info(
-            "Ikuchi spawn attempt at {}: {}",
-            spawnPos,
-            spawned ? "SUCCESS" : "FAILED"
-        );
     }
 
     private static boolean isOnCooldown(ServerLevel level) {

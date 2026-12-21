@@ -50,6 +50,24 @@ public class ModMenuIntegrationAlt implements ModMenuApi {
             .setTooltip(Component.literal("Enable or disable bandit patrol spawning entirely. Default: enabled"))
             .setSaveConsumer(value -> config.banditPatrolsEnabled = value)
             .build());
+
+        spawningCategory.addEntry(entryBuilder.startBooleanToggle(
+                Component.literal("Allow mini raids"),
+                config.miniRaidsEnabled)
+            .setDefaultValue(true)
+            .setTooltip(Component.literal("Enable or disable mini raids that can start after you sleep through the night. The /miniraid command still works. Default: enabled"))
+            .setSaveConsumer(value -> config.miniRaidsEnabled = value)
+            .build());
+
+        spawningCategory.addEntry(entryBuilder.startFloatField(
+                Component.literal("Mini raid base chance"),
+                config.miniRaidBaseChance)
+            .setDefaultValue(0.10f)
+            .setMin(0.0f)
+            .setMax(1.0f)
+            .setTooltip(Component.literal("Base chance per night slept (0.0 - 1.0), before the +5% per progression tier bonus. Capped at 60% overall. Default: 0.10"))
+            .setSaveConsumer(value -> config.miniRaidBaseChance = value)
+            .build());
         
         spawningCategory.addEntry(entryBuilder.startBooleanToggle(
                 Component.literal("Allow Yuki Onna"),

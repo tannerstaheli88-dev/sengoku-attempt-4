@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
@@ -261,7 +262,9 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
     
     private boolean isBlockableWeapon(ItemStack stack) {
         if (stack.isEmpty()) return false;
+        if (this.mob instanceof com.shioh.sengoku.entity.BanditEntity b && b.isMeleeWeapon(stack)) return true;
         return stack.getItem() instanceof SwordItem || 
+               stack.getItem() instanceof AxeItem ||
                stack.getItem() instanceof TridentItem ||
                stack.getItem().toString().contains("sword") ||
                stack.getItem().toString().contains("yari") ||
@@ -288,8 +291,10 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
 
             ItemStack stack = mob.getMainHandItem();
             if (stack == null || stack.isEmpty()) return false;
+            if (mob instanceof com.shioh.sengoku.entity.BanditEntity b && b.isMeleeWeapon(stack)) return true;
             String itemId = stack.getItem().toString().toLowerCase();
             return stack.getItem() instanceof net.minecraft.world.item.SwordItem ||
+                   stack.getItem() instanceof net.minecraft.world.item.AxeItem ||
                    stack.getItem() instanceof net.minecraft.world.item.TridentItem ||
                    itemId.contains("sword") ||
                    itemId.contains("yari") ||
@@ -422,6 +427,7 @@ if (distSq < (BLOCK_RANGE * 0.5) * (BLOCK_RANGE * 0.5)) {
             );
         } catch (Throwable ignored) {}
     }
+    if (blocker instanceof com.shioh.sengoku.entity.BanditEntity) return;
     try {
         serverLevel.sendParticles(
             com.shioh.sengoku.registry.ParticleRegistry.POSTURE_SPARK,
@@ -665,7 +671,7 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
                         mob.getX(), mob.getY() + mob.getBbHeight() * 0.75D, mob.getZ(),
                         3, mob.getBbWidth() * 0.35D, 0.12D, mob.getBbWidth() * 0.35D, 0.01D
                     );
-                    try {
+                    if (!(mob instanceof com.shioh.sengoku.entity.BanditEntity)) try {
                         serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.POSTURE_SPARK,
                             mob.getX(), mob.getY() + mob.getBbHeight() * 0.75D, mob.getZ(),
                             1, mob.getBbWidth() * 0.25D, 0.08D, mob.getBbWidth() * 0.25D, 0.02D);

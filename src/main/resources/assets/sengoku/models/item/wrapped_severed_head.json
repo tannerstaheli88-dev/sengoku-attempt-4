@@ -1,0 +1,26 @@
+{
+  "parent": "sengoku:item/wrapped_severed_head_base",
+  "textures": {
+    "head": "sengoku:item/severed_head/head"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "sengoku:head_owner": 1
+      },
+      "model": "sengoku:item/wrapped_severed_head_1"
+    },
+    {
+      "predicate": {
+        "sengoku:head_owner": 2
+      },
+      "model": "sengoku:item/wrapped_severed_head_2"
+    },
+    {
+      "predicate": {
+        "sengoku:head_owner": 3
+      },
+      "model": "sengoku:item/wrapped_severed_head_3"
+    }
+  ]
+}

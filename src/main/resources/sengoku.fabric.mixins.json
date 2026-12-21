@@ -46,6 +46,7 @@
     "ParrotBehaviorMixin",
     "RaidWaveSpawnMixin",
     "RaidRavagerReplacementMixin",
+    "RaiderCenterFocusMixin",
     "OminousBannerReplacementMixin",
     "VindicatorEliteEntityMixin",
     "IllusionerMixin",
@@ -141,6 +142,9 @@
     ,"SoulFireBlockMixin"
     ,"PortalShapeMixin"
     ,"FlintAndSteelItemMixin"
+    ,"VindicatorVoiceMixin"
+    ,"MiniRaidMixin"
+    ,"ExposedSleepMixin"
   ],
     "core": [
       "FireBlockNetherMixin"

@@ -14,7 +14,12 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * Simple Ningyo model with editable boxes for ETF CEM.
  */
-public class NingyoModel extends EntityModel<NingyoEntity> {
+public class NingyoModel extends EntityModel<NingyoEntity> implements net.minecraft.client.model.ArmedModel {
+
+    @Override
+    public void translateToHand(net.minecraft.world.entity.HumanoidArm arm, com.mojang.blaze3d.vertex.PoseStack poseStack) {
+        (arm == net.minecraft.world.entity.HumanoidArm.LEFT ? this.leftArm : this.rightArm).translateAndRotate(poseStack);
+    }
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("sengoku", "ningyo"), "main");
 
     private final ModelPart head;
@@ -60,6 +65,10 @@ public class NingyoModel extends EntityModel<NingyoEntity> {
 
         this.leftArm.xRot = (float)Math.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
         this.rightArm.xRot = (float)Math.cos(limbSwing * 0.6662F + Math.PI) * 1.4F * limbSwingAmount;
+        if (entity.isAggressive() && entity.getMainHandItem().is(net.minecraft.world.item.Items.TRIDENT)) {
+            ModelPart throwingArm = entity.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT ? this.leftArm : this.rightArm;
+            throwingArm.xRot = throwingArm.xRot * 0.5F - (float)Math.PI;
+        }
         // Tail sway for merfolk locomotion
         this.tail.xRot = (float)Math.sin(ageInTicks * 0.12F) * 0.15F;
         this.tail.yRot = (float)Math.sin(ageInTicks * 0.07F) * 0.12F;

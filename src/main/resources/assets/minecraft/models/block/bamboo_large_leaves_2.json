@@ -9,20 +9,20 @@
 	},
 	"elements": [
 		{
-			"from": [-11.76, -9.1, 8],
-			"to": [29.84, 32, 8],
+			"from": [-10.86, -9.1, 7.1],
+			"to": [30.74, 32, 7.1],
 			"shade": false,
-			"rotation": {"angle": -45, "axis": "y", "origin": [7.35, 16.25, 8]},
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.25, 16.25, 7.1]},
 			"faces": {
 				"north": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0},
 				"south": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"from": [8, -6.78, -5.786],
-			"to": [8, 29.38, 30.374],
+			"from": [8.8, -6.78, -5.786],
+			"to": [8.8, 29.38, 30.374],
 			"shade": false,
-			"rotation": {"angle": -45, "axis": "y", "origin": [8, 14.125, 8.565]},
+			"rotation": {"angle": -45, "axis": "y", "origin": [8.8, 14.125, 8.565]},
 			"faces": {
 				"east": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0},
 				"west": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0}

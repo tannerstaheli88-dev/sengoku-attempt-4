@@ -57,6 +57,7 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
         this.goalSelector.addGoal(1, new PatrolCautiousEngagementGoal(this));
         
         // Combat AI goals - only one will be active based on equipment
+        this.goalSelector.addGoal(2, new com.shioh.sengoku.entity.ai.WeaponBlockGoal(this));
         this.goalSelector.addGoal(2, new BanditBowAttackGoal(this, 1.0, 20, 15.0F));
         this.goalSelector.addGoal(3, new BanditMeleeAttackGoal(this, 1.0, false));
         
@@ -167,13 +168,38 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
             
             arrow.shoot(deltaX, deltaY + distance * 0.20000000298023224D, deltaZ, 1.6F, 14 - this.level().getDifficulty().getId() * 4);
             this.playSound(SoundEvents.SKELETON_SHOOT, 1.0F, 1.0F / (this.getRandom().nextFloat() * 0.4F + 0.8F));
+            this.playAttackVoice();
             this.level().addFreshEntity(arrow);
         }
     }
     
     @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!this.level().isClientSide
+                && com.shioh.sengoku.entity.ai.WeaponBlockGoal.isCurrentlyBlocking(this)
+                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD)
+                && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            this.playSound(SoundEvents.SHIELD_BLOCK, 1.0F, 0.8F + this.random.nextFloat() * 0.4F);
+            com.shioh.sengoku.entity.ai.WeaponBlockGoal.spawnBlockFeedbackParticles(this, amount);
+
+            LivingEntity attacker = source.getEntity() instanceof LivingEntity living ? living : null;
+            if (attacker != null) {
+                net.minecraft.world.phys.Vec3 dir = this.position().subtract(attacker.position()).normalize();
+                this.setDeltaMovement(this.getDeltaMovement().add(dir.scale(0.25)));
+                this.hurtMarked = true;
+                this.setTarget(attacker);
+            }
+
+            com.shioh.sengoku.entity.ai.WeaponBlockGoal.onSuccessfulBlock(this, attacker);
+            return false;
+        }
+
+        return super.hurt(source, amount);
+    }
+
+    @Override
     protected SoundEvent getAmbientSound() {
-        return SoundEvents.PILLAGER_AMBIENT;
+        return com.shioh.sengoku.registry.SoundRegistry.BANDIT_AMBIENT;
     }
     
     @Override
@@ -189,20 +215,72 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
     @Override
     public void playAmbientSound() {
         try {
-            if (this.random.nextInt(1200) == 0) {
+            if (this.getTarget() == null && !this.isAggressive() && this.random.nextInt(2) == 0) {
                 super.playAmbientSound();
             }
         } catch (Throwable ignored) {}
     }
 
+    private static final int NOTICE_DELAY_TICKS = 10;
+    private static final int NOTICE_RESET_TICKS = 200;
+    private static final int AGGRO_LINE_MIN_TICKS = 80;
+    private static final int AGGRO_LINE_VARIANCE_TICKS = 80;
+    private static final float ATTACK_VOICE_CHANCE = 1.0F;
+
+    private boolean hasNoticedPlayer = false;
+    private int noPlayerTargetTicks = 0;
+    private int noticeDelay = -1;
+    private int aggroLineTimer = AGGRO_LINE_MIN_TICKS;
+    private int voiceBusyTicks = 0;
+
+    private void playVoice(SoundEvent sound, int busyTicks) {
+        this.playSound(sound, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+        this.voiceBusyTicks = busyTicks;
+    }
+
+    public void playAttackVoice() {
+        if (this.level().isClientSide || this.voiceBusyTicks > 0) return;
+        if (this.random.nextFloat() < ATTACK_VOICE_CHANCE) {
+            playVoice(SoundRegistry.BANDIT_ATTACK, 10);
+        }
+    }
+
     @Override
-    public void setAggressive(boolean aggressive) {
-        boolean wasAggressive = this.isAggressive();
-        super.setAggressive(aggressive);
-        if (!this.level().isClientSide && aggressive && !wasAggressive) {
-            try {
-                this.playSound(SoundRegistry.BANDIT_AMBIENT_AGGRO, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
-            } catch (Throwable ignored) {}
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+
+        if (this.voiceBusyTicks > 0) this.voiceBusyTicks--;
+
+        LivingEntity target = this.getTarget();
+        if (target instanceof Player && target.isAlive()) {
+            this.noPlayerTargetTicks = 0;
+            if (!this.hasNoticedPlayer) {
+                this.hasNoticedPlayer = true;
+                this.noticeDelay = NOTICE_DELAY_TICKS;
+            }
+        } else if (this.hasNoticedPlayer && ++this.noPlayerTargetTicks > NOTICE_RESET_TICKS) {
+            this.hasNoticedPlayer = false;
+        }
+
+        if (this.noticeDelay >= 0 && this.noticeDelay-- == 0 && target != null) {
+            playVoice(SoundRegistry.BANDIT_NOTICE, 30);
+            this.aggroLineTimer = AGGRO_LINE_MIN_TICKS;
+        }
+
+        if (target != null && target.isAlive() && this.isAggressive()
+                && !com.shioh.sengoku.entity.ai.WeaponBlockGoal.isPoiseBroken(this)) {
+            if (--this.aggroLineTimer <= 0 && this.voiceBusyTicks <= 0) {
+                playVoice(SoundRegistry.BANDIT_AMBIENT_AGGRO, 30);
+                this.aggroLineTimer = AGGRO_LINE_MIN_TICKS + this.random.nextInt(AGGRO_LINE_VARIANCE_TICKS);
+            }
+        }
+    }
+
+    @Override
+    public void awardKillScore(Entity killed, int score, DamageSource source) {
+        super.awardKillScore(killed, score, source);
+        if (!this.level().isClientSide && this.isAlive() && killed instanceof Player) {
+            playVoice(SoundRegistry.BANDIT_CELEBRATE, 40);
         }
     }
     
@@ -251,6 +329,6 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
     
     @Override
     public SoundEvent getCelebrateSound() {
-        return SoundEvents.PILLAGER_CELEBRATE;
+        return SoundRegistry.BANDIT_CELEBRATE;
     }
 }

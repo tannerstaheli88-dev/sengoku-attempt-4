@@ -256,7 +256,8 @@
 							"invertAxis": "xy",
 							"translate": [-1, 3.25, 0],
 							"boxes": [
-								{"coordinates": [-2, 5, -3, 6, 2, 6], "textureOffset": [28, 92]}
+								{"coordinates": [-2, 5, -3, 6, 2, 6], "textureOffset": [28, 92]},
+								{"coordinates": [-1, 7, -2, 4, 5, 4], "textureOffset": [36, 83]}
 							]
 						}
 					]
@@ -264,7 +265,13 @@
 			],
 			"animations": [
 				{
-					"var.hy": "clamp(head_yaw,-90,90)",
+					"var.crossbow": "if(equals(left_arm.ry -torad(40), right_arm.ry +torad(40), torad(30)), 1, 0)",
+					"var.cb_rrx": "right_arm.rx",
+					"var.cb_lrx": "left_arm.rx",
+					"var.cb_rry": "right_arm.ry",
+					"var.cb_lry": "left_arm.ry",
+					"var.cb_rrz": "right_arm.rz",
+					"var.cb_lrz": "left_arm.rz",
 					"right_arm.rx": "right_arm.rx-sin(swing_progress)*2",
 					"left_arm.rx": "  left_arm.rx-sin(swing_progress)*2",
 					"var.charge_r": "if(right_arm.rx<torad(-90) && ( left_arm.rx-(right_leg.rx/1.4))>torad(-90), 1, 0)",
@@ -310,6 +317,18 @@
 					"left_arm.tz": " -1 +clamp( 1-limb_speed*3,  0, 1) +sin(limb_swing/1.6)*3*clamp(limb_speed*1.5, 0, 1)/1.2 -sin(var.b)/2 -torad(var.hy) +if(var.charge_r==1, -1 +sin(pi*swing_progress)*6, var.charge_l==1, 2               -sin(pi*swing_progress)*6, clamp( 1-limb_speed*3,  0, 1) +sin(pi*swing_progress)*2) +if(!(var.charge_r==1||var.charge_l==1)&&is_riding, -3, 0) +(sin(limb_swing/2) +2)*if(is_hurt, -sin(hurt_time*pi/5)/6*hurt_time, 0)"
 				},
 				{
+					"right_arm.rx": "if(var.crossbow==1, var.cb_rrx +cos(torad(-45)+var.ls*2)/10*limb_speed +torad(-8), right_arm.rx)",
+					"left_arm.rx": "if(var.crossbow==1, var.cb_lrx +cos(torad(-45)+var.ls*2)/10*limb_speed, left_arm.rx)",
+					"right_arm.ry": "if(var.crossbow==1, var.cb_rry +torad(-3), right_arm.ry)",
+					"left_arm.ry": "if(var.crossbow==1, var.cb_lry +torad(3), left_arm.ry)",
+					"right_arm.rz": "if(var.crossbow==1, var.cb_rrz, right_arm.rz)",
+					"left_arm.rz": "if(var.crossbow==1, var.cb_lrz, left_arm.rz)",
+					"right_arm.tx": "if(var.crossbow==1, -5 +body.tx +0.3 +clamp(-head_yaw/10, 0, 2), right_arm.tx)",
+					"left_arm.tx": "if(var.crossbow==1, 5 +body.tx +0.3 +clamp(-head_yaw/10, -2, 0), left_arm.tx)",
+					"right_arm.ty": "if(var.crossbow==1, 2.2 +body.ty +sin(var.b-torad(60))/4, right_arm.ty)",
+					"left_arm.ty": "if(var.crossbow==1, 2.2 +body.ty +sin(var.b-torad(60))/4, left_arm.ty)",
+					"right_arm.tz": "if(var.crossbow==1, -2*clamp(-1+limb_speed*2, 0, 1) -torad(head_pitch) -sin(var.ls)*4*limb_speed/1.2 -sin(var.b)/4 +clamp(torad(head_yaw), -3, 3) -1 +clamp(head_yaw/15, -1, 0), right_arm.tz)",
+					"left_arm.tz": "if(var.crossbow==1, -2*clamp(-1+limb_speed*2, 0, 1) -torad(head_pitch) +sin(var.ls)*4*limb_speed/1.2 -sin(var.b)/4 +clamp(-torad(head_yaw), -3, 3) -1 +clamp(-head_yaw/15, -1, 0), left_arm.tz)",
 					"right_leg.rx": "if(is_riding, right_leg.rx, clamp(torad(-10)+limb_speed  , torad(-10), 0) +(torad(2)+sin(torad( 20)+var.b)/20) +sin(limb_swing/1.6)/1.3*clamp(limb_speed*1.5, 0, 1) +torad(10)*clamp(limb_speed*1.5, 0, 1)) -torad(var.hy)/30 +if(var.charge_l==1, -sin(pi*swing_progress)/5, -sin(pi*swing_progress)/5)",
 					"left_leg.rx": " if(is_riding,  left_leg.rx, clamp(torad( 15)-limb_speed  , 0, torad( 15)) +(torad(2)+sin(torad(-20)+var.b)/20) -sin(limb_swing/1.6)/1.3*clamp(limb_speed*1.5, 0, 1) +torad(10)*clamp(limb_speed*1.5, 0, 1)) +torad(var.hy)/30 +if(var.charge_l==1, -sin(pi*swing_progress)/5, -sin(pi*swing_progress)/5)",
 					"right_leg.ry": "if(is_riding, right_leg.ry, clamp(torad(  5)-limb_speed  , 0, torad(  5))) +torad( 5)*clamp(limb_speed*1.5, 0, 1) +if(var.charge_r==1, torad( 20)*limb_speed, var.charge_l==1,         0            , 0)",

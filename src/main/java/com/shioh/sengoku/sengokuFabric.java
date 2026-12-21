@@ -97,6 +97,8 @@ public class sengokuFabric implements ModInitializer {
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.WarlordMusicPayload.TYPE, com.shioh.sengoku.network.WarlordMusicPayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
+                .register(com.shioh.sengoku.network.BossMusicPayload.TYPE, com.shioh.sengoku.network.BossMusicPayload.CODEC);
+            net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.PatrolMusicPayload.TYPE, com.shioh.sengoku.network.PatrolMusicPayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.CombatBasicMusicPayload.TYPE, com.shioh.sengoku.network.CombatBasicMusicPayload.CODEC);
@@ -217,6 +219,7 @@ public class sengokuFabric implements ModInitializer {
         registerRaidMembers();
         LOGGER.info("Finished registerRaidMembers(), about to call registerRaidHorseSpawner()...");
         registerRaidHorseSpawner();
+        com.shioh.sengoku.raid.MiniRaidManager.register();
         LOGGER.info("Finished registerRaidHorseSpawner().");
 
         // Ensure Warlord spawns always have Daimyo armor and Kensei blade equipped (no drop — drops custom loot instead)
@@ -287,6 +290,7 @@ public class sengokuFabric implements ModInitializer {
         
         // --- Seigun Ingredient Items ---
         com.shioh.sengoku.init.SeigunItemReg.registerItems();
+        com.shioh.sengoku.init.BountyItemReg.registerItems();
         
         // --- Grass Bed ---
         GrassBedBlockReg.registerBedBlocks();
@@ -509,6 +513,9 @@ public class sengokuFabric implements ModInitializer {
                 }
             });
         });
+
+        // --- Generic boss music sync (server -> client) ---
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(com.shioh.sengoku.network.BossMusicSync::serverTick);
 
         // --- Warlord (boss) aggro music sync (server -> client) ---
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -835,6 +842,7 @@ public class sengokuFabric implements ModInitializer {
         SpawnNightZombiePatrolCommand.register(dispatcher);
         com.shioh.sengoku.commands.SpawnKuchisakeOnnaCommand.register(dispatcher);
         com.shioh.sengoku.commands.SpawnClanPatrolCommand.register(dispatcher);
+        com.shioh.sengoku.commands.MiniRaidCommand.register(dispatcher);
         
         // Mist weather command
         com.shioh.sengoku.commands.MistWeatherCommand.register(dispatcher);

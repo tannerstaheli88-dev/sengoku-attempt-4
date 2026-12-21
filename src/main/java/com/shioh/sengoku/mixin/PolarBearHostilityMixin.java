@@ -32,7 +32,12 @@ public class PolarBearHostilityMixin {
         ((MobAccessor) self).getTargetSelector().addGoal(1, new NearestAttackableTargetGoal<>(self, KobayakawaSamuraiEntity.class, true));
 
         // React when hurt
-        ((MobAccessor) self).getTargetSelector().addGoal(2, new HurtByTargetGoal(self));
+        ((MobAccessor) self).getTargetSelector().addGoal(2, new HurtByTargetGoal(self) {
+            @Override
+            public boolean canUse() {
+                return !self.isBaby() && super.canUse();
+            }
+        });
 
         // Add a nearest-player target goal. Priority 3 matches other mixins in this mod.
         ((MobAccessor) self).getTargetSelector().addGoal(3, new NearestAttackableTargetGoal<>(self, Player.class, 10, true, false,
@@ -40,7 +45,7 @@ public class PolarBearHostilityMixin {
                 if (!(entity instanceof Player)) return false;
                 Player p = (Player) entity;
                 // Only target players who are not spectator/creative
-                return !p.isSpectator() && !p.isCreative();
+                return !self.isBaby() && !p.isSpectator() && !p.isCreative();
             }
         ));
     }

@@ -429,7 +429,7 @@ public abstract class MobInvisibilityTargetMixin {
                         ambient = (SoundEvent) m2.invoke(self);
                     } catch (Throwable ignored) {}
                 }
-                if (ambient != null) {
+                if (ambient != null && !(self instanceof com.shioh.sengoku.entity.BanditEntity) && !(self instanceof com.shioh.sengoku.entity.RoninEntity) && !(self instanceof net.minecraft.world.entity.monster.Vindicator)) {
                     try {
                         ResourceLocation soundId = ambient.getLocation();
                         SoundSource src = self.getSoundSource();

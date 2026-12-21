@@ -44,6 +44,8 @@ public class SpectralArrowVelocityMixin {
             net.minecraft.world.entity.LivingEntity ownerTarget = null;
             if (owner instanceof net.minecraft.world.entity.monster.Pillager pillagerOwner) {
                 ownerTarget = pillagerOwner.getTarget();
+            } else if (owner instanceof com.shioh.sengoku.entity.BanditChiefEntity chiefOwner) {
+                ownerTarget = chiefOwner.getTarget();
             }
 
             if (ownerTarget != null) {

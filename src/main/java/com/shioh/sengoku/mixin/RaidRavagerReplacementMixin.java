@@ -28,6 +28,12 @@ public abstract class RaidRavagerReplacementMixin {
     @Inject(method = "joinRaid", at = @At("HEAD"), cancellable = true)
     private void replaceWithMountedRaider(int wave, Raider raider, BlockPos pos, boolean placeRaider, 
                                         CallbackInfo ci) {
+        // Clan army raid: that clan's own soldiers may join (all other clan members still can't)
+        if (raider != null && com.shioh.sengoku.util.RaidArmy.belongsTo(raider.getType(),
+                ((com.shioh.sengoku.util.MiniRaidAccess) (Object) this).sengoku$getArmy())) {
+            return;
+        }
+
         // Prevent clan members from joining raids: cancel if raider is a clan entity
         if (raider != null) {
             if (raider.getType() == ModEntities.KOBAYAKAWA_ASHIGARU || raider.getType() == ModEntities.KOBAYAKAWA_SAMURAI || raider.getType() == ModEntities.KOBAYAKAWA_SOHEI ||

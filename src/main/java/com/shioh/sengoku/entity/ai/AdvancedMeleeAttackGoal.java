@@ -21,6 +21,7 @@ import com.shioh.sengoku.entity.EliteMob;
 import com.shioh.sengoku.entity.GoryoEntity;
 import com.shioh.sengoku.entity.KobayakawaSamuraiEntity;
 import com.shioh.sengoku.entity.RoninEntity;
+import com.shioh.sengoku.entity.IronMongerEntity;
 import com.shioh.sengoku.entity.SatomiSamuraiEntity;
 import com.shioh.sengoku.entity.ShinobiLordEntity;
 import com.shioh.sengoku.entity.TakedaSamuraiEntity;
@@ -1082,6 +1083,7 @@ private void primeComboProfile() {
         else if (mob instanceof TakedaSamuraiEntity
                 || mob instanceof SatomiSamuraiEntity
                 || mob instanceof KobayakawaSamuraiEntity) attackSound = SoundRegistry.SAMURAI_ATTACK;
+        else if (mob instanceof IronMongerEntity monger) attackSound = monger.getAttackSound();
         else if (mob instanceof net.minecraft.world.entity.monster.Vindicator) attackSound = SoundRegistry.SAMURAI_ATTACK;
         else return;
 

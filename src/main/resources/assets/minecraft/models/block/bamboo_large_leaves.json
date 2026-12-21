@@ -37,10 +37,10 @@
 			}
 		},
 		{
-			"from": [7.385, -8.61, -16],
-			"to": [7.385, 30.75, 23.129],
+			"from": [4.385, -8.61, -13],
+			"to": [4.385, 30.75, 26.129],
 			"shade": false,
-			"rotation": {"angle": -45, "axis": "y", "origin": [7.385, 15.375, 8]},
+			"rotation": {"angle": -45, "axis": "y", "origin": [4.385, 15.375, 11]},
 			"faces": {
 				"east": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0},
 				"west": {"uv": [0, 0, 16, 16], "texture": "#1", "tintindex": 0}
