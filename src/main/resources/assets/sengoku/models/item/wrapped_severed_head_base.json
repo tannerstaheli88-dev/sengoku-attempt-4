@@ -1,112 +1,56 @@
 {
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "#head"
-  },
-  "elements": [
-    {
-      "from": [
-        4,
-        0,
-        4
-      ],
-      "to": [
-        12,
-        8,
-        12
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            2,
-            4,
-            4,
-            8
-          ],
-          "texture": "#head"
-        },
-        "east": {
-          "uv": [
-            4,
-            4,
-            6,
-            8
-          ],
-          "texture": "#head"
-        },
-        "south": {
-          "uv": [
-            6,
-            4,
-            8,
-            8
-          ],
-          "texture": "#head"
-        },
-        "west": {
-          "uv": [
-            0,
-            4,
-            2,
-            8
-          ],
-          "texture": "#head"
-        },
-        "up": {
-          "uv": [
-            2,
-            0,
-            4,
-            4
-          ],
-          "texture": "#head"
-        },
-        "down": {
-          "uv": [
-            4,
-            0,
-            6,
-            4
-          ],
-          "texture": "#head"
-        }
-      }
-    }
-  ],
-  "display": {
-    "gui": {
-      "rotation": [
-        30,
-        225,
-        0
-      ],
-      "translation": [
-        0,
-        4.4,
-        0
-      ],
-      "scale": [
-        1.1,
-        1.1,
-        1.1
-      ]
-    },
-    "head": {
-      "rotation": [
-        0,
-        180,
-        0
-      ],
-      "translation": [
-        0,
-        6.8,
-        0
-      ],
-      "scale": [
-        1.7,
-        1.7,
-        1.7
-      ]
-    }
-  }
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"textures": {
+		"particle": "#head"
+	},
+	"elements": [
+		{
+			"from": [4, 0, 4],
+			"to": [12, 8, 12],
+			"faces": {
+				"north": {"uv": [2, 4, 4, 8], "texture": "#head"},
+				"east": {"uv": [4, 4, 6, 8], "texture": "#head"},
+				"south": {"uv": [6, 4, 8, 8], "texture": "#head"},
+				"west": {"uv": [0, 4, 2, 8], "texture": "#head"},
+				"up": {"uv": [2, 0, 4, 4], "texture": "#head"},
+				"down": {"uv": [4, 0, 6, 4], "texture": "#head"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [70.25, 0, 0],
+			"translation": [0, -0.75, 0],
+			"scale": [0.78, 0.78, 0.78]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [64.5, 0, 0],
+			"scale": [0.78, 0.78, 0.78]
+		},
+		"firstperson_righthand": {
+			"translation": [0, 6.75, 0]
+		},
+		"firstperson_lefthand": {
+			"translation": [0, 4.25, 0]
+		},
+		"ground": {
+			"translation": [0, 3.75, 0]
+		},
+		"gui": {
+			"rotation": [30, -135, 0],
+			"translation": [0, 4.4, 0],
+			"scale": [1.1, 1.1, 1.1]
+		},
+		"head": {
+			"rotation": [0, -180, 0],
+			"translation": [0, 6.8, 0],
+			"scale": [1.7, 1.7, 1.7]
+		},
+		"fixed": {
+			"translation": [0, 10, -10],
+			"scale": [2.7, 2.7, 2.7]
+		}
+	}
 }

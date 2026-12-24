@@ -50,6 +50,11 @@ public static final Item ROTTING_BONE = Registry.register(
         ResourceLocation.fromNamespaceAndPath("sengoku", "rotting_bone"),
         new TooltipItem(new Item.Properties()));
 
+public static final Item FOREIGN_BRASS = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath("sengoku", "foreign_brass"),
+        new Item(new Item.Properties()));
+
 public static final Item DEATHLY_GOHEI = Registry.register(
         BuiltInRegistries.ITEM,
         ResourceLocation.fromNamespaceAndPath("sengoku", "deathly_gohei"),

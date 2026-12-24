@@ -100,7 +100,7 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
             .add(Attributes.ARMOR, 6.0D)
             .add(Attributes.ARMOR_TOUGHNESS, 1.0D)
             .add(Attributes.KNOCKBACK_RESISTANCE, 0.4D)
-            .add(Attributes.FOLLOW_RANGE, 48.0D); // long leash so it can chase "until death"
+            .add(Attributes.FOLLOW_RANGE, 128.0D); // long leash so it can chase "until death"
     }
 
     // ---------------------------------------------------------------- synched data / blocking pose
@@ -196,6 +196,8 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
         this.active = flag;
         try { this.entityData.set(DATA_ACTIVE, flag); } catch (Throwable ignored) {}
         com.shioh.sengoku.network.BossMusicSync.setActive(this, flag);
+        this.pendingFoeId = null;
+        com.shioh.sengoku.network.BossMusicSync.setWatching(this, null);
 
         if (flag) {
             this.playAggroVoice();
@@ -269,6 +271,7 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
         tickGreeting();
         if (this.tickCount % OUTLAW_SCAN_INTERVAL_TICKS == 0) {
             scanForOutlawFight();
+            com.shioh.sengoku.network.BossMusicSync.setWatching(this, this.pendingFoeId);
         }
     }
 
@@ -294,7 +297,8 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
         List<Mob> outlaws = this.level().getEntitiesOfClass(
             Mob.class,
             this.getBoundingBox().inflate(OUTLAW_ASSIST_RADIUS),
-            m -> m != this && m.isAlive() && (m instanceof BanditEntity || m instanceof RoninEntity)
+            m -> m != this && m.isAlive() && (m instanceof BanditEntity || m instanceof RoninEntity
+                    || m.getTags().contains("sengoku_monger_guard"))
         );
 
         Player best = null;
@@ -345,6 +349,21 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
         return null;
     }
 
+    // ---------------------------------------------------------------- loot
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        // Subclasses (Bandit Chief) have their own drops
+        if (this.getType() != com.shioh.sengoku.registry.ModEntities.IRON_MONGER) return;
+
+        this.spawnAtLocation(com.shioh.sengoku.init.BountyItemReg.makeHead(
+                "Iron Monger", "head.sengoku.iron_monger.description"));
+        this.spawnAtLocation(new ItemStack(
+                com.shioh.sengoku.init.TamahaganeItemReg.TAMAHAGANE_UPGRADE_TEMPLATE,
+                1 + this.random.nextInt(3)));
+    }
+
     // ---------------------------------------------------------------- combat hooks
 
     @Override
@@ -374,6 +393,19 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
             try { this.setLastHurtByMob(attacker); } catch (Throwable ignored) {}
         }
         return hurt;
+    }
+
+    // His guards can't shove him, and he doesn't shove them
+    @Override
+    public void push(Entity entity) {
+        if (entity.getTags().contains("sengoku_monger_guard")) return;
+        super.push(entity);
+    }
+
+    @Override
+    protected void doPush(Entity entity) {
+        if (entity.getTags().contains("sengoku_monger_guard")) return;
+        super.doPush(entity);
     }
 
     @Override
@@ -483,6 +515,14 @@ public class IronMongerEntity extends Vindicator implements SengokuBlockingPoseE
         SpawnGroupData data = super.finalizeSpawn(level, difficulty, spawnType, spawnGroupData);
         this.setPersistenceRequired();
         return data;
+    }
+
+    /** Set by IronMongerSpawner. These aren't saved, so they respawn if lost. */
+    public boolean sengoku$bountySpawned = false;
+
+    @Override
+    public boolean shouldBeSaved() {
+        return !this.sengoku$bountySpawned && super.shouldBeSaved();
     }
 
     @Override

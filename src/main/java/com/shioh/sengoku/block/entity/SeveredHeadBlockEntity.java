@@ -30,12 +30,18 @@ public class SeveredHeadBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.putString("owner", this.data.owner());
         tag.putString("description", this.data.description());
+        this.data.minor().ifPresent(m -> SeveredHeadData.Minor.CODEC
+                .encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, m)
+                .result().ifPresent(t -> tag.put("minor", t)));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        this.data = new SeveredHeadData(tag.getString("owner"), tag.getString("description"));
+        java.util.Optional<SeveredHeadData.Minor> minor = tag.contains("minor")
+                ? SeveredHeadData.Minor.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("minor")).result()
+                : java.util.Optional.empty();
+        this.data = new SeveredHeadData(tag.getString("owner"), tag.getString("description"), minor);
     }
 
     // item -> block entity (on placement)
@@ -59,6 +65,7 @@ public class SeveredHeadBlockEntity extends BlockEntity {
     public void removeComponentsFromTag(CompoundTag tag) {
         tag.remove("owner");
         tag.remove("description");
+        tag.remove("minor");
     }
 
     // sync to clients so the renderer can see the owner

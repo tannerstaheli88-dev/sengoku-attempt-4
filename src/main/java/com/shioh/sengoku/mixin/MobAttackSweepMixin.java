@@ -36,7 +36,9 @@ public class MobAttackSweepMixin {
     private static boolean usesAdvancedMeleeGoal(Mob mob) {
         try {
             for (var wrappedGoal : ((MobAccessor) mob).getGoalSelector().getAvailableGoals()) {
-                if (wrappedGoal != null && wrappedGoal.getGoal() instanceof AdvancedMeleeAttackGoal) {
+                if (wrappedGoal != null && (wrappedGoal.getGoal() instanceof AdvancedMeleeAttackGoal
+                        || wrappedGoal.getGoal() instanceof net.minecraft.world.entity.ai.goal.MeleeAttackGoal
+                        || wrappedGoal.getGoal() instanceof com.shioh.sengoku.entity.ai.BanditMeleeAttackGoal)) {
                     return true;
                 }
             }

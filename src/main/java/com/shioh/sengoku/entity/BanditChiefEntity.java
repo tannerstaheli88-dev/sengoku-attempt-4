@@ -80,6 +80,14 @@ public class BanditChiefEntity extends IronMongerEntity {
     }
 
     @Override
+    protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        this.spawnAtLocation(com.shioh.sengoku.init.BountyItemReg.makeHead(
+                "Bandit Chief", "head.sengoku.bandit_chief.description"));
+        this.spawnAtLocation(new ItemStack(com.shioh.sengoku.init.SeigunItemReg.FOREIGN_BRASS));
+    }
+
+    @Override
     public void die(DamageSource source) {
         // Make sure he drops his axe, not the crossbow
         this.endRanged();

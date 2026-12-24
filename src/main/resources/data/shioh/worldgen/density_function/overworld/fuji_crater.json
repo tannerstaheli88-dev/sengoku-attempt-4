@@ -8,7 +8,7 @@
       "cell_size": 2000.0,
       "radius_min": 420.0,
       "radius_max": 520.0,
-      "chance": 1.0,
+      "chance": 0.5,
       "strength_min": 0.8,
       "strength_max": 0.8,
       "inland": "shioh:overworld/continents",

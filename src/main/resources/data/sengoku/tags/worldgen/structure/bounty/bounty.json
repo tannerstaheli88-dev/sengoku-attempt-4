@@ -1,0 +1,8 @@
+{
+  "replace": true,
+  "values": [
+    "shioh:castle_ruin",
+	"shioh:graveyard",
+	"shioh:abandoned_manor"
+  ]
+}

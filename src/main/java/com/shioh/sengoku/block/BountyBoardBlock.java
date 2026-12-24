@@ -30,6 +30,7 @@ public class BountyBoardBlock extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty UPPER = BooleanProperty.create("upper");
     public static final BooleanProperty RIGHT = BooleanProperty.create("right");
+    public static final BooleanProperty VILLAGE = BooleanProperty.create("village");
 
     private static final VoxelShape SHAPE_NORTH_SOUTH = Block.box(0.0D, 0.0D, 7.0D, 16.0D, 16.0D, 9.0D);
     private static final VoxelShape SHAPE_EAST_WEST = Block.box(7.0D, 0.0D, 0.0D, 9.0D, 16.0D, 16.0D);
@@ -39,12 +40,13 @@ public class BountyBoardBlock extends Block {
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(UPPER, false)
-                .setValue(RIGHT, false));
+                .setValue(RIGHT, false)
+                .setValue(VILLAGE, true));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, UPPER, RIGHT);
+        builder.add(FACING, UPPER, RIGHT, VILLAGE);
     }
 
     @Override
@@ -70,8 +72,17 @@ public class BountyBoardBlock extends Block {
     @Override
     protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.phys.BlockHitResult hit) {
         if (!level.isClientSide) {
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                com.shioh.sengoku.bounty.BountyLog.refresh(serverPlayer, (net.minecraft.server.level.ServerLevel) level,
+                        anchorOf(pos, state), state.getValue(VILLAGE));
+            }
             player.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                    (id, inv, p) -> new com.shioh.sengoku.screen.BountyBoardMenu(id, inv, net.minecraft.world.inventory.ContainerLevelAccess.create(level, pos)),
+                    (id, inv, p) -> {
+                        var menu = new com.shioh.sengoku.screen.BountyBoardMenu(id, inv, net.minecraft.world.inventory.ContainerLevelAccess.create(level, pos));
+                        menu.setBoard(com.shioh.sengoku.bounty.BountyLog.boardKey(
+                                (net.minecraft.server.level.ServerLevel) level, anchorOf(pos, state)));
+                        return menu;
+                    },
                     net.minecraft.network.chat.Component.translatable("container.sengoku.bounty_board")));
         }
         return net.minecraft.world.InteractionResult.sidedSuccess(level.isClientSide);
@@ -96,7 +107,8 @@ public class BountyBoardBlock extends Block {
         return this.defaultBlockState()
                 .setValue(FACING, facing)
                 .setValue(UPPER, false)
-                .setValue(RIGHT, false);
+                .setValue(RIGHT, false)
+                .setValue(VILLAGE, ctx.getPlayer() == null || ctx.getPlayer().isCreative());
     }
 
     @Override

@@ -119,14 +119,14 @@
     "creature": [
       {
         "type": "minecraft:pig",
-        "maxCount": 4,
-        "minCount": 4,
+        "maxCount": 2,
+        "minCount": 1,
         "weight": 10
       },
       {
         "type": "minecraft:horse",
-        "maxCount": 6,
-        "minCount": 2,
+        "maxCount": 3,
+        "minCount": 1,
         "weight": 5
       },
       {
@@ -140,12 +140,6 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 1
-      },
-      {
-        "type": "minecraft:llama",
-        "maxCount": 6,
-        "minCount": 2,
-        "weight": 3
       },
       {
         "type": "minecraft:rabbit",

@@ -5,6 +5,10 @@
       "weight": 30
     },
     {
+      "structure": "shioh:bandit_outpost_boss",
+      "weight": 30
+    },
+    {
       "structure": "minecraft:pillager_outpost",
       "weight": 30
     },

@@ -46,7 +46,7 @@
                     "spline": {
                         "coordinate": {
                             "cell_size": 2000.0,
-                            "chance": 1.0,
+                            "chance": 0.5,
                             "coast_margin": 1.15,
                             "crater_depth": 0.004,
                             "crater_u": 0.05,

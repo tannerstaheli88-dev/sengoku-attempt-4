@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        { "condition": "minecraft:survives_explosion" }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "sengoku:bounty_board",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "upper": "false",
+                "right": "false"
+              }
+            }
+          ],
+          "name": "sengoku:bounty_board"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ]
+}

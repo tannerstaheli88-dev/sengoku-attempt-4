@@ -17,6 +17,18 @@ public class BanditMeleeAttackGoal extends Goal {
     private final double speedModifier;
     private final boolean pauseWhenMobIdle;
     private int ticksUntilNextAttack;
+    private int windupTicks;
+    private static final int ATTACK_WINDUP_TICKS = 12; // reaction window between voice and hit
+    private static final int SWEEP_LEAD_TICKS = 6; // swipe cue this many ticks before the hit
+
+    private void playSweepTelegraph() {
+        this.bandit.playSound(net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.15F);
+        if (this.bandit.level() instanceof net.minecraft.server.level.ServerLevel level) {
+            level.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK,
+                    this.bandit.getX(), this.bandit.getY() + this.bandit.getEyeHeight() * 0.5D, this.bandit.getZ(),
+                    1, 0.0D, 0.0D, 0.0D, 0.0D);
+        }
+    }
     
     public BanditMeleeAttackGoal(BanditEntity bandit, double speedModifier, boolean pauseWhenMobIdle) {
         this.bandit = bandit;
@@ -60,6 +72,7 @@ public class BanditMeleeAttackGoal extends Goal {
     
     @Override
     public void stop() {
+        this.windupTicks = 0;
         LivingEntity target = this.bandit.getTarget();
         if (target == null || !target.isAlive()) {
             this.bandit.setAggressive(false);
@@ -78,6 +91,7 @@ public class BanditMeleeAttackGoal extends Goal {
         if (target == null) return;
         
         if (WeaponBlockGoal.isPoiseBroken(this.bandit)) {
+            this.windupTicks = 0; // a posture break cancels the swing
             this.bandit.getNavigation().stop();
             return;
         }
@@ -105,15 +119,25 @@ public class BanditMeleeAttackGoal extends Goal {
         this.ticksUntilNextAttack = Math.max(this.ticksUntilNextAttack - 1, 0);
         
         // Attack if close enough and can see target
-        if (distance <= 1.5D && canSeeTarget && this.ticksUntilNextAttack <= 0) {
-            this.performAttack(target);
+        if (this.windupTicks > 0) {
+            --this.windupTicks;
+            if (this.windupTicks == SWEEP_LEAD_TICKS) {
+                this.playSweepTelegraph();
+            }
+            if (this.windupTicks == 0) {
+                this.performAttack(target);
+            }
+        } else if (distance <= 1.5D && canSeeTarget && this.ticksUntilNextAttack <= 0) {
+            this.windupTicks = ATTACK_WINDUP_TICKS;
+            this.bandit.playWindupVoice();
         }
     }
     
     private void performAttack(LivingEntity target) {
         this.bandit.swing(this.bandit.getUsedItemHand());
-        this.bandit.playAttackVoice();
-        this.bandit.doHurtTarget(target);
+        if (this.bandit.distanceTo(target) <= 2.5D && this.bandit.getSensing().hasLineOfSight(target)) {
+            this.bandit.doHurtTarget(target);
+        }
         this.ticksUntilNextAttack = 20; // 1 second cooldown
     }
 }

@@ -30,6 +30,10 @@ public class RoninRenderer extends MobRenderer<RoninEntity, RoninModel> {
 
     @Override
     public ResourceLocation getTextureLocation(RoninEntity entity) {
+        int bounty = entity.sengoku$getBountyTexture();
+        if (bounty > 0) {
+            return ResourceLocation.fromNamespaceAndPath("sengoku", "textures/entity/bounty/ronin_" + bounty + ".png");
+        }
         if (entity.getAttributeValue(Attributes.MAX_HEALTH) >= SENGOKU_ELITE_HEALTH_THRESHOLD) {
             return RONIN_ELITE;
         }

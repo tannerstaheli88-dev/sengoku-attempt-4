@@ -243,6 +243,7 @@ public class CreativeModeTabHandler {
         // === Rotting Bone next to the vanilla bone ===
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries -> {
             entries.addAfter(Items.BONE, SeigunItemReg.ROTTING_BONE);
+            entries.addAfter(Items.COPPER_INGOT, SeigunItemReg.FOREIGN_BRASS);
         });
 
         // === Weapons in combat tab ===

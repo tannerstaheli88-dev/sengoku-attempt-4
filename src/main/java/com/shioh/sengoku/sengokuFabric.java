@@ -78,6 +78,7 @@ public class sengokuFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("=== SENGOKU MOD INITIALIZING ===");
+        com.shioh.sengoku.util.BiomeVisitTracker.register();
         // Register networking payload codecs (S2C)
         try {
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
@@ -290,6 +291,9 @@ public class sengokuFabric implements ModInitializer {
         
         // --- Seigun Ingredient Items ---
         com.shioh.sengoku.init.SeigunItemReg.registerItems();
+        com.shioh.sengoku.util.ModAttachments.init();
+        com.shioh.sengoku.bounty.BountySpawner.init();
+        com.shioh.sengoku.bounty.IronMongerSpawner.init();
         com.shioh.sengoku.init.BountyItemReg.registerItems();
         
         // --- Grass Bed ---
@@ -836,6 +840,8 @@ public class sengokuFabric implements ModInitializer {
     private static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
         // Spawn patrol commands
         SpawnPatrolCommand.register(dispatcher);
+        com.shioh.sengoku.commands.SpawnBountyCommand.register(dispatcher);
+        com.shioh.sengoku.commands.ResetBountiesCommand.register(dispatcher);
         // Sengoku debug overlay command
         com.shioh.sengoku.commands.SengokuDebugCommand.register(dispatcher);
         // Night zombie patrol debug command

@@ -561,6 +561,11 @@ private void handlePressure(LivingEntity target, double dist) {
                 warlord.playPhaseTwoFinisherSound();
             }
         }
+        // Bandit Chief: a landed combo ends with a point-blank gun shot
+        if (landedHit && !continueCombo && this.chainCount > 0
+                && mob instanceof com.shioh.sengoku.entity.BanditChiefEntity chief) {
+            chief.requestGunFinisher();
+        }
         attackCooldown = applyEasyCooldownScale(randomRange(getAttackCooldownMin(), getAttackCooldownMax()));
         // Default to retreat after a strike
         phase = Phase.RETREAT;

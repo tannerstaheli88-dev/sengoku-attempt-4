@@ -62,6 +62,16 @@ bossbar set warlord max 100
 bossbar set warlord color red
 bossbar set warlord style progress
 
+bossbar add iron_monger {"translate":"sengoku.iron_monger_hp"}
+bossbar set iron_monger max 60
+bossbar set iron_monger color yellow
+bossbar set iron_monger style progress
+
+bossbar add bandit_chief {"translate":"sengoku.bandit_chief_hp"}
+bossbar set bandit_chief max 80
+bossbar set bandit_chief color yellow
+bossbar set bandit_chief style progress
+
 bossbar add akugyo {"translate":"sengoku.akugyo_hp"}
 bossbar set akugyo max 250
 bossbar set akugyo color red

@@ -46,7 +46,9 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
  * Ronin entity - a masterless samurai that fights with an iron sword.
  * Similar to vindicator but themed as a wandering samurai.
  */
-public class RoninEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, EliteMob {
+public class RoninEntity extends AbstractIllager implements com.shioh.sengoku.entity.SengokuBlockingPoseEntity, EliteMob, com.shioh.sengoku.bounty.BountyMob {
+    private static final EntityDataAccessor<Integer> DATA_BOUNTY_TEXTURE = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.INT);
+    private com.shioh.sengoku.bounty.BountyTarget sengoku$bounty;
 private static final EntityDataAccessor<Boolean> DATA_WINDING_UP = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> DATA_WINDUP_TICKS = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_BLOCKING = SynchedEntityData.defineId(RoninEntity.class, EntityDataSerializers.BOOLEAN);
@@ -67,6 +69,7 @@ protected void defineSynchedData(SynchedEntityData.Builder builder) {
         builder.define(DATA_WINDING_UP, false);
         builder.define(DATA_WINDUP_TICKS, 0);
         builder.define(DATA_BLOCKING, false);
+        builder.define(DATA_BOUNTY_TEXTURE, 0);
     }
 
     @Override
@@ -390,11 +393,24 @@ if (makeElite) {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Elite", this.getAttributeValue(Attributes.MAX_HEALTH) >= (SENGOKU_ELITE_MAX_HEALTH - 0.1D));
+        if (this.sengoku$bounty != null) {
+            com.shioh.sengoku.bounty.BountyTarget.CODEC
+                    .encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, this.sengoku$bounty)
+                    .result().ifPresent(data -> tag.put("SengokuBounty", data));
+        }
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        if (tag.contains("SengokuBounty")) {
+            com.shioh.sengoku.bounty.BountyTarget.CODEC
+                    .parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("SengokuBounty"))
+                    .result().ifPresent(data -> {
+                        this.sengoku$bounty = data;
+                        this.entityData.set(DATA_BOUNTY_TEXTURE, data.texture());
+                    });
+        }
         if (tag.getBoolean("Elite")) {
     this.sengoku$setElite(true);
             var maxHealth = this.getAttribute(Attributes.MAX_HEALTH);
@@ -438,6 +454,56 @@ if (makeElite) {
         } catch (Throwable ignored) {}
     }
     
+    // ---- Bounty target ----
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        var b = this.sengoku$bounty;
+        if (b == null) return;
+        this.spawnAtLocation(b.makeHead());
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return this.sengoku$bounty == null && super.shouldBeSaved();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceSqr) {
+        if (this.sengoku$bounty != null) return distanceSqr > 96.0D * 96.0D;
+        return super.removeWhenFarAway(distanceSqr);
+    }
+
+    /** Call after finalizeSpawn so it overrides the normal gear. */
+    public void sengoku$applyBounty(com.shioh.sengoku.bounty.BountyTarget bounty) {
+        this.sengoku$bounty = bounty;
+        this.entityData.set(DATA_BOUNTY_TEXTURE, bounty.texture());
+        this.setCustomName(bounty.displayName());
+        this.setCanJoinRaid(false);
+
+        int tier = net.minecraft.util.Mth.clamp(bounty.tier(), 0, 3);
+        // Stay under 60 health, or the elite checks treat him as an elite
+        double[] health = {30.0D, 38.0D, 46.0D, 56.0D};
+        double[] armor = {2.0D, 6.0D, 10.0D, 14.0D};
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health[tier]);
+        this.getAttribute(Attributes.ARMOR).setBaseValue(armor[tier]);
+        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(1.5D + tier);
+        this.setHealth(this.getMaxHealth());
+
+        var weapon = tier == 0 ? Items.STONE_SWORD : tier == 3 ? Items.DIAMOND_SWORD : Items.IRON_SWORD;
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(weapon));
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+    }
+
+    public com.shioh.sengoku.bounty.BountyTarget sengoku$getBounty() {
+        return this.sengoku$bounty;
+    }
+
+    public int sengoku$getBountyTexture() {
+        return this.entityData.get(DATA_BOUNTY_TEXTURE);
+    }
+
     // Required Raider abstract methods
     @Override
     public void applyRaidBuffs(ServerLevel level, int wave, boolean unusedFalse) {

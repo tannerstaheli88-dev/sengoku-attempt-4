@@ -39,7 +39,76 @@ import java.util.List;
  * Bandit entity that can use either melee or ranged weapons (but not both).
  * Like piglins - they spawn with either a bow OR a melee weapon.
  */
-public class BanditEntity extends AbstractIllager implements RangedAttackMob {
+public class BanditEntity extends AbstractIllager implements RangedAttackMob, com.shioh.sengoku.bounty.BountyMob {
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> DATA_BOUNTY_TEXTURE =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(BanditEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.INT);
+    private com.shioh.sengoku.bounty.BountyTarget sengoku$bounty;
+
+    @Override
+    protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_BOUNTY_TEXTURE, 0);
+    }
+
+    /** Call after finalizeSpawn so it overrides the normal gear. */
+    @Override
+    public void sengoku$applyBounty(com.shioh.sengoku.bounty.BountyTarget bounty) {
+        this.sengoku$bounty = bounty;
+        this.entityData.set(DATA_BOUNTY_TEXTURE, bounty.texture());
+        this.setCustomName(bounty.displayName());
+        this.setCanJoinRaid(false);
+
+        int tier = net.minecraft.util.Mth.clamp(bounty.tier(), 0, 3);
+        double[] health = {24.0D, 30.0D, 38.0D, 46.0D};
+        double[] armor = {2.0D, 4.0D, 8.0D, 12.0D};
+        this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health[tier]);
+        this.getAttribute(Attributes.ARMOR).setBaseValue(armor[tier]);
+        this.getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(2.0D + tier);
+        this.setHealth(this.getMaxHealth());
+
+        // Bow bandits keep their bow; melee bandits get a better weapon
+        if (!this.hasRangedWeapon()) {
+            Tiers material = tier == 0 ? Tiers.WOOD : tier == 1 ? Tiers.STONE : Tiers.IRON;
+            var ofMaterial = WeaponRegistry.getItemsByMaterial(material);
+            var choices = java.util.stream.Stream.of(
+                            WeaponType.YARI, WeaponType.NAGINATA, WeaponType.KANABO, WeaponType.TANTO)
+                    .flatMap(type -> WeaponRegistry.getItemsByType(type).stream())
+                    .filter(ofMaterial::contains)
+                    .toList();
+            if (!choices.isEmpty()) {
+                this.setItemSlot(EquipmentSlot.MAINHAND,
+                        new ItemStack(choices.get(this.random.nextInt(choices.size()))));
+            }
+        }
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+    }
+
+    @Override
+    public com.shioh.sengoku.bounty.BountyTarget sengoku$getBounty() {
+        return this.sengoku$bounty;
+    }
+
+    public int sengoku$getBountyTexture() {
+        return this.entityData.get(DATA_BOUNTY_TEXTURE);
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        if (this.sengoku$bounty != null) this.spawnAtLocation(this.sengoku$bounty.makeHead());
+    }
+
+    @Override
+    public boolean shouldBeSaved() {
+        return this.sengoku$bounty == null && super.shouldBeSaved();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceSqr) {
+        if (this.sengoku$bounty != null) return distanceSqr > 96.0D * 96.0D;
+        return super.removeWhenFarAway(distanceSqr);
+    }
     
     public BanditEntity(EntityType<? extends BanditEntity> type, Level level) {
         super(type, level);
@@ -236,6 +305,12 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob {
     private void playVoice(SoundEvent sound, int busyTicks) {
         this.playSound(sound, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
         this.voiceBusyTicks = busyTicks;
+    }
+
+    public void playWindupVoice() {
+        if (!this.level().isClientSide) {
+            playVoice(SoundRegistry.BANDIT_ATTACK, 10);
+        }
     }
 
     public void playAttackVoice() {

@@ -27,10 +27,20 @@ public class WrappedSeveredHeadItem extends StandingAndWallBlockItem {
     @Override
     public Component getName(ItemStack stack) {
         SeveredHeadData data = stack.get(ModDataComponents.SEVERED_HEAD);
+        if (data != null && data.minor().isPresent()) {
+            var minor = data.minor().get();
+            return Component.translatable(this.getDescriptionId() + ".named",
+                    Component.translatable("bounty.sengoku.full_name",
+                            Component.translatable("bounty.sengoku.name_" + minor.name()),
+                            Component.translatable("bounty.sengoku.title_" + minor.title())));
+        }
         if (data == null || data.owner().isEmpty()) {
             return super.getName(stack);
         }
-        return Component.translatable(this.getDescriptionId() + ".named", data.owner());
+        // Boss heads show the same name as their bounty poster
+        int boss = com.shioh.sengoku.screen.BountyBoardMenu.textureIndexForOwner(data.owner());
+        Object shown = boss > 0 ? Component.translatable("bounty.sengoku.bounty_" + boss) : data.owner();
+        return Component.translatable(this.getDescriptionId() + ".named", shown);
     }
 
     /** The character description, word-wrapped, in gray italics. */
@@ -38,7 +48,7 @@ public class WrappedSeveredHeadItem extends StandingAndWallBlockItem {
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
         SeveredHeadData data = stack.get(ModDataComponents.SEVERED_HEAD);
         if (data != null) {
-            for (String line : wrap(data.description(), 34)) {
+            for (String line : wrap(Component.translatable(data.description()).getString(), 34)) {
                 tooltip.add(Component.literal(line).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             }
         }

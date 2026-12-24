@@ -36,7 +36,7 @@ public final class VolcanoConeFunction implements DensityFunction.SimpleFunction
     public static final KeyDispatchDataCodec<VolcanoConeFunction> CODEC = KeyDispatchDataCodec.of(MAP_CODEC);
 
     /** Strength of the extra low-slope weathering, in cone-strength units (at weather_amount 0.03). */
-    private static final double LOWER_WEATHER = 0.05;
+    private static final double LOWER_WEATHER = 0.09;
 
     private record InlandResult(long key, boolean ok) {
     }

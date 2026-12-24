@@ -41,7 +41,7 @@ public abstract class MeleeAttackTelegraphMixin {
     protected abstract void resetAttackCooldown();
 
     @Unique
-    private static final int TELEGRAPH_LEAD_TICKS = 6;
+    private static final int TELEGRAPH_LEAD_TICKS = 5;
 
     @Unique
     private static final TagKey<EntityType<?>> BITING_MOBS = TagKey.create(
@@ -73,6 +73,14 @@ public abstract class MeleeAttackTelegraphMixin {
         sengoku$pendingTarget = null;
     }
 
+    @Inject(method = "canContinueToUse", at = @At("HEAD"), cancellable = true, require = 0)
+    private void sengoku$finishSwing(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        if (sengoku$pendingAttackTicks >= 0 && sengoku$pendingTarget != null
+                && sengoku$pendingTarget.isAlive() && mob.getTarget() == sengoku$pendingTarget) {
+            cir.setReturnValue(true);
+        }
+    }
+
     @Inject(method = "checkAndPerformAttack", at = @At("HEAD"), cancellable = true, require = 0)
     private void sengoku$delayAttackWithTelegraph(LivingEntity target, CallbackInfo ci) {
         // Always cancel the original — we fully replace its behavior below.
@@ -82,9 +90,7 @@ public abstract class MeleeAttackTelegraphMixin {
             // Already telegraphing a previous attack — verify it's still valid.
             if (sengoku$pendingTarget != target
                 || target == null
-                || !target.isAlive()
-                || !mob.isWithinMeleeAttackRange(target)
-                || !mob.getSensing().hasLineOfSight(target)) {
+                || !target.isAlive()) {
                 // Target moved away / died / broke LOS mid-telegraph — abort, no free hit.
                 sengoku$pendingAttackTicks = -1;
                 sengoku$pendingTarget = null;
@@ -92,11 +98,20 @@ public abstract class MeleeAttackTelegraphMixin {
             }
 
             sengoku$pendingAttackTicks--;
-            if (sengoku$pendingAttackTicks <= 0) {
-                // Telegraph window elapsed — deliver the real hit now.
-                resetAttackCooldown();
+            if (sengoku$pendingAttackTicks == (mob instanceof net.minecraft.world.entity.monster.Giant ? 12 : 3)) {
                 mob.swing(InteractionHand.MAIN_HAND);
-                mob.doHurtTarget(target);
+            }
+            if (sengoku$pendingAttackTicks <= 0) {
+                if (mob instanceof net.minecraft.world.entity.monster.Giant && mob.level() instanceof ServerLevel level) {
+                    level.sendParticles(ParticleTypes.SWEEP_ATTACK,
+                            mob.getX(), mob.getY() + mob.getBbHeight() * 0.5, mob.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+                }
+                // Telegraph window elapsed — deliver the real hit now.
+                double reach = mob.getBbWidth() + target.getBbWidth() + 0.8D; // a little leeway
+                if ((mob.isWithinMeleeAttackRange(target) || mob.distanceToSqr(target) <= reach * reach)
+                        && mob.getSensing().hasLineOfSight(target)) {
+                    mob.doHurtTarget(target);
+                }
                 sengoku$pendingAttackTicks = -1;
                 sengoku$pendingTarget = null;
             }
@@ -106,7 +121,8 @@ public abstract class MeleeAttackTelegraphMixin {
         // No attack pending — check if vanilla would attack right now, and if so,
         // start our telegraph window instead of attacking immediately.
         if (canPerformAttack(target)) {
-            sengoku$pendingAttackTicks = TELEGRAPH_LEAD_TICKS;
+            resetAttackCooldown();
+            sengoku$pendingAttackTicks = mob instanceof net.minecraft.world.entity.monster.Giant ? 15 : TELEGRAPH_LEAD_TICKS;
             sengoku$pendingTarget = target;
             sengoku$playTelegraph(mob);
         }
@@ -138,7 +154,9 @@ public abstract class MeleeAttackTelegraphMixin {
             pitch = 1.05F + self.getRandom().nextFloat() * 0.15F;
         }
 
-        sl.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+        if (!(self instanceof net.minecraft.world.entity.monster.Giant)) {
+            sl.sendParticles(ParticleTypes.SWEEP_ATTACK, x, y, z, 1, 0.0, 0.0, 0.0, 0.0);
+        }
         sl.playSound(null, x, y, z, sound, SoundSource.HOSTILE, volume, pitch);
     }
 }

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#shioh:collections/forest",
+	"#shioh:collections/forest_snowy",
+	"#shioh:collections/plains",
+	"#shioh:collections/plains_snowy",
+	"minecraft:stony_peaks"
+  ]
+}

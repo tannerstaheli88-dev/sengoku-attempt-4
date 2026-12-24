@@ -25,7 +25,8 @@ public class GiantAIMixin {
     @Inject(method = "createAttributes", at = @At("RETURN"))
     private static void sengoku$buffAttributes(CallbackInfoReturnable<AttributeSupplier.Builder> cir) {
         cir.getReturnValue()
-            .add(Attributes.ATTACK_DAMAGE, 16.0D)
+            .add(Attributes.ATTACK_DAMAGE, 13.0D)
+            .add(Attributes.ATTACK_KNOCKBACK, 6.0D)
             .add(Attributes.MOVEMENT_SPEED, 0.35D)
             .add(Attributes.FOLLOW_RANGE, 60.0D) // extended aggro range
             .add(Attributes.STEP_HEIGHT, 2.0D); // default 0.6; lets the Giant climb terrain
@@ -41,7 +42,7 @@ public class GiantAIMixin {
         accessor.getTargetSelector().getAvailableGoals().clear();
 
         // Combat + chasing AI
-        accessor.getGoalSelector().addGoal(1, new MeleeAttackGoal(giant, 1.2D, false));
+        accessor.getGoalSelector().addGoal(1, new com.shioh.sengoku.entity.ai.GiantMeleeAttackGoal(giant, 1.2D, false));
         accessor.getGoalSelector().addGoal(2, new GiantSummonMinionsGoal(giant)); // summons skeletons when it can't reach the player
         accessor.getGoalSelector().addGoal(3, new WaterAvoidingRandomStrollGoal(giant, 1.0D));
         accessor.getGoalSelector().addGoal(4, new LookAtPlayerGoal(giant, Player.class, 8.0F));

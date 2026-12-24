@@ -30,6 +30,7 @@ import com.shioh.sengoku.client.model.DragonPartThinModel;
 import com.shioh.sengoku.client.model.DragonTailModel;
 import com.shioh.sengoku.client.model.WarlordModel;
 import com.shioh.sengoku.client.model.RoninModel;
+import com.shioh.sengoku.client.model.BanditModel;
 import com.shioh.sengoku.client.model.SamuraiModel;
 import com.shioh.sengoku.client.model.GoryoModel;
 import com.shioh.sengoku.client.renderer.BanditRenderer;
@@ -326,6 +327,7 @@ public class sengokuClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(DragonTailModel.LAYER_LOCATION, DragonTailModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(WarlordModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(RoninModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(BanditModel.LAYER_LOCATION, WarlordModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(GoryoModel.LAYER_LOCATION, GoryoModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(SamuraiModel.LAYER_LOCATION, SamuraiModel::createBodyLayer);
         // Simple editable models for Kojin, Ningyo, and Akugyo

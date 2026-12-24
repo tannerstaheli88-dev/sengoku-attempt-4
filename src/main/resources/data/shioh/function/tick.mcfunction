@@ -39,6 +39,18 @@ execute at @a if entity @e[type=sengoku:warlord,distance=..10] run bossbar set w
 execute at @a if entity @e[type=sengoku:warlord,distance=10..] run bossbar set warlord visible false
 execute at @a unless entity @e[type=sengoku:warlord,distance=..10] run bossbar set warlord visible false
 
+bossbar set iron_monger players @a
+execute at @a run execute as @e[type=sengoku:iron_monger,distance=..10] run execute store result bossbar iron_monger value run data get entity @s Health
+execute at @a if entity @e[type=sengoku:iron_monger,distance=..10] run bossbar set iron_monger visible true
+execute at @a if entity @e[type=sengoku:iron_monger,distance=10..] run bossbar set iron_monger visible false
+execute at @a unless entity @e[type=sengoku:iron_monger,distance=..10] run bossbar set iron_monger visible false
+
+bossbar set bandit_chief players @a
+execute at @a run execute as @e[type=sengoku:bandit_chief,distance=..10] run execute store result bossbar bandit_chief value run data get entity @s Health
+execute at @a if entity @e[type=sengoku:bandit_chief,distance=..10] run bossbar set bandit_chief visible true
+execute at @a if entity @e[type=sengoku:bandit_chief,distance=10..] run bossbar set bandit_chief visible false
+execute at @a unless entity @e[type=sengoku:bandit_chief,distance=..10] run bossbar set bandit_chief visible false
+
 bossbar set akugyo players @a
 execute at @a run execute as @e[type=sengoku:akugyo,distance=..40,predicate=!shioh:end] run execute store result bossbar akugyo value run data get entity @s Health
 execute at @a if entity @e[type=sengoku:akugyo,distance=..40,predicate=!shioh:end] run bossbar set akugyo visible true
