@@ -129,7 +129,7 @@
       {
         "type": "minecraft:pig",
         "maxCount": 4,
-        "minCount": 4,
+        "minCount": 1,
         "weight": 10
       },
       {
@@ -143,12 +143,6 @@
         "maxCount": 2,
         "minCount": 1,
         "weight": 2
-      },
-      {
-        "type": "minecraft:llama",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 3
       },
       {
         "type": "minecraft:horse",

@@ -1024,19 +1024,19 @@ private static boolean isWithinJukeboxRadius(BlockPos pos, BlockPos jukeboxPos) 
             }
 
             // No active timer: scan nearby for a jukebox with a record inserted
-            BlockPos min = playerPos.offset(-JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS, -JUKEBOX_DETECT_RADIUS);
-            BlockPos max = playerPos.offset(JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS, JUKEBOX_DETECT_RADIUS);
-            for (BlockPos p : BlockPos.betweenClosed(min, max)) {
-                try {
-                    BlockState state = level.getBlockState(p);
-                    if (state.is(Blocks.JUKEBOX)
-                            && state.hasProperty(JukeboxBlock.HAS_RECORD)
-                            && state.getValue(JukeboxBlock.HAS_RECORD)) {
-                        trackedJukeboxPos = p.immutable();
-                        jukeboxSilenceTicksRemaining = JUKEBOX_SILENCE_TICKS;
-                        break;
+            int r = JUKEBOX_DETECT_RADIUS;
+            for (int cx = (playerPos.getX() - r) >> 4; cx <= (playerPos.getX() + r) >> 4; cx++) {
+                for (int cz = (playerPos.getZ() - r) >> 4; cz <= (playerPos.getZ() + r) >> 4; cz++) {
+                    for (BlockPos p : level.getChunk(cx, cz).getBlockEntities().keySet()) {
+                        if (!isWithinJukeboxRadius(playerPos, p)) continue;
+                        BlockState state = level.getBlockState(p);
+                        if (state.is(Blocks.JUKEBOX) && state.getValue(JukeboxBlock.HAS_RECORD)) {
+                            trackedJukeboxPos = p.immutable();
+                            jukeboxSilenceTicksRemaining = JUKEBOX_SILENCE_TICKS;
+                            return;
+                        }
                     }
-                } catch (Throwable ignored) {}
+                }
             }
         } catch (Throwable ignored) {}
     }

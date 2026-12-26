@@ -288,6 +288,13 @@ public class AdvancedMeleeAttackGoal extends Goal {
             return; // skip the advanced phased logic
         }
 
+        if (phase != Phase.WINDUP && phase != Phase.RETREAT && CombatTurns.mustWait(mob, target)) {
+            phase = Phase.GUARD;
+            guardTicks = 4;
+            CombatTurns.holdBack(mob, target);
+            return;
+        }
+
         switch (phase) {
             case GUARD:
                 handleGuard(target, dist);
@@ -415,7 +422,7 @@ private void handlePressure(LivingEntity target, double dist) {
         feint = false;
         this.chainCount = 0;
         primeComboProfile();
-        windupTotal = getQuickWindupTicks();
+        windupTotal = groupWindup(getQuickWindupTicks());
         windupRemaining = windupTotal;
         mob.setAggressive(true);
         ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
@@ -519,7 +526,7 @@ private void handlePressure(LivingEntity target, double dist) {
         phase = Phase.WINDUP;
         this.chainCount = 0;
         primeComboProfile();
-        windupTotal = getStandardWindupTicks();
+        windupTotal = groupWindup(getStandardWindupTicks());
         windupRemaining = windupTotal;
         mob.setAggressive(true);
         ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
@@ -600,7 +607,7 @@ private void handlePressure(LivingEntity target, double dist) {
                 phase = Phase.WINDUP;
                 feint = false;
                 sweepSoundPlayed = false; // allow telegraph to fire again for this chain strike
-                windupTotal = getChainWindupTicks();
+                windupTotal = groupWindup(getChainWindupTicks());
                 windupRemaining = windupTotal;
                 mob.setAggressive(true);
                 ACTIVE_WINDUPS.put(mob, Boolean.TRUE);
@@ -623,6 +630,16 @@ private void handlePressure(LivingEntity target, double dist) {
         // If not chaining, reset chain count so next combo can start fresh
         this.chainCount = 0;
         this.comboFollowupLimit = 0;
+        CombatTurns.endTurn(mob, target);
+    }
+
+    /** Longer, readable windups when more than one enemy is on the player. */
+    private int groupWindup(int ticks) {
+        LivingEntity target = mob.getTarget();
+        if (target == null) return ticks;
+        if (CombatTurns.isGrouped(mob, target)) ticks = Math.max(ticks, CombatTurns.GROUP_MIN_WINDUP);
+        CombatTurns.swinging(mob, target, ticks);
+        return ticks;
     }
 
     private boolean canLandStrike(LivingEntity target) {

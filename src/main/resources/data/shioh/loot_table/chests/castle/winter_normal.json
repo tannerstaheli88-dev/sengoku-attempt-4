@@ -6,21 +6,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:crossbow",
-          "weight": 7
-        }
-      ],
-      "rolls": {
-        "type": "minecraft:uniform",
-        "max": 1,
-        "min": 0
-      }
-    },
-    {
-      "bonus_rolls": 0,
-      "entries": [
-        {
-          "type": "minecraft:item",
           "functions": [
             {
               "add": false,

@@ -38,7 +38,7 @@ import java.util.*;
 public class BabyZombieMountOptimizer {
     
     private static int tickCounter = 0;
-    private static final int CACHE_UPDATE_INTERVAL = 5;
+    private static final int CACHE_UPDATE_INTERVAL = 10;
     private static final int MOUNT_CHECK_INTERVAL = 10; // Check mounting every 10 ticks
     private static final Map<ServerLevel, List<LivingEntity>> entityCache = new HashMap<>();
     
@@ -55,6 +55,7 @@ public class BabyZombieMountOptimizer {
                 // Check mounting only every 10 ticks
                 if (tickCounter % MOUNT_CHECK_INTERVAL == 0) {
                     handleBabyZombieMounting(level);
+                    entityCache.remove(level);
                 }
             }
         });

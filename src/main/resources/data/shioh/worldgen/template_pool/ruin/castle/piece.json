@@ -97,7 +97,7 @@
       "element": {
         "location": "shioh:ruin/castle_ruin/destroyed_rubble_1",
         "processors": "shioh:ruin/castle",
-        "projection": "rigid",
+        "projection": "terrain_matching",
         "element_type": "minecraft:single_pool_element"
       }
     },

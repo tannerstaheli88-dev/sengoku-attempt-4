@@ -9,7 +9,7 @@
       "item": "minecraft:campfire"
     },
     "C": {
-      "item": "minecraft:clay"
+      "tag": "minecraft:furnace_crafting_materials"
     }
   },
   "pattern": [

@@ -659,6 +659,7 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
 
         boolean broken = posture != null && posture.isBroken();
         if (broken) enforceBrokenPoiseState(mob);
+        syncPostureBar(mob, posture);
         syncBrokenPoiseMovementModifier(mob, broken);
 
         try {
@@ -679,6 +680,24 @@ public static void spawnBlockFeedbackParticles(LivingEntity blocker) {
                 }
             }
         } catch (Throwable ignored) {}
+    }
+
+    private static final Map<Mob, Long> LAST_SENT_POSTURE = new WeakHashMap<>();
+
+    private static void syncPostureBar(Mob mob, PostureComponent posture) {
+        if (mob.level().isClientSide || posture == null) return;
+        int max = posture.getMaxPosture();
+        int damage = max - posture.getPosture();
+        long key = ((long) damage << 32) | max;
+        Long last = LAST_SENT_POSTURE.get(mob);
+        boolean changed = last == null ? damage > 0 : last != key;
+        if (!changed && !(damage > 0 && mob.tickCount % 20 == 0)) return;
+
+        LAST_SENT_POSTURE.put(mob, key);
+        var payload = new com.shioh.sengoku.network.MobPosturePayload(mob.getId(), damage, max);
+        for (var player : net.fabricmc.fabric.api.networking.v1.PlayerLookup.tracking(mob)) {
+            net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, payload);
+        }
     }
 
     private static boolean isBlockingDisabled(Mob mob) {

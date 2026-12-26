@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": ["sengoku:tamahagane_ingot"]
+            "items": ["sengoku:tamahagane_upgrade_smithing_template"]
           }
         ]
       }
@@ -18,7 +18,8 @@
       "sengoku:iron_tetsubo",
       "sengoku:iron_odachi",
       "sengoku:iron_tanto",
-      "sengoku:iron_kanabo"
+      "sengoku:iron_kanabo",
+      "sengoku:tamahagane_upgrade_smithing_template_duplicate"
     ]
   }
 }

@@ -99,15 +99,8 @@ public static boolean applyPartialParryPostureDamage(Player player, float damage
     return applyRawPostureDamage(player, computeIncomingPostureDamage(damage, attacker), attacker, true, true);
 }
     public static int getPerfectParryWindowTicks(ItemStack stack, int baseWindow) {
-        int clampedBaseWindow = Math.max(1, baseWindow);
-        PerfectParryTier tier = classifyPerfectParryTier(stack);
-        return switch (tier) {
-            case DIAMOND_AND_ABOVE -> clampedBaseWindow;
-            case IRON -> Math.max(1, clampedBaseWindow - 1);
-            case STONE_OR_GOLD -> Math.max(1, clampedBaseWindow - 1);
-            case WOOD -> Math.max(1, clampedBaseWindow - 1);
-            case UNKNOWN -> clampedBaseWindow;
-        };
+        // Same window for every weapon
+        return Math.max(1, baseWindow - 1);
     }
 
     public static float computeIncomingPostureDamage(float damage, LivingEntity attacker) {

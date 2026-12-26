@@ -162,7 +162,8 @@ public class RedCrownedCraneEntity extends Animal implements FlyingAnimal {
             this.airborneTicks++;
         } else {
             this.airborneTicks = 0;
-            if (this.flightPhase != FlightPhase.GROUNDED && this.flightPhase != FlightPhase.LANDING) {
+            if (this.flightPhase != FlightPhase.GROUNDED && this.flightPhase != FlightPhase.LANDING
+                    && this.flightPhase != FlightPhase.TAKEOFF) {
                 this.flightPhase = FlightPhase.GROUNDED;
                 this.isInFlight = false;
             }
@@ -170,9 +171,9 @@ public class RedCrownedCraneEntity extends Animal implements FlyingAnimal {
 
         // Throttle heavier server-side updates to reduce per-tick CPU cost
         if (!this.level().isClientSide()) {
+            handleFlightBehavior();
             if (this.tickCount % HEAVY_TICK_INTERVAL == 0) {
                 maintainStepHeight();
-                handleFlightBehavior();
 
                 // Rest timer runs on server side: decrement and clear resting when expired
                 if (this.restTimer > 0) {
@@ -208,7 +209,7 @@ public class RedCrownedCraneEntity extends Animal implements FlyingAnimal {
         }
 
         // Apply smooth velocity transitions less often to save CPU
-        if (this.tickCount % VELOCITY_TICK_INTERVAL == 0) {
+        if (this.isInFlight && this.tickCount % VELOCITY_TICK_INTERVAL == 0) {
             applyVelocitySmoothing();
         }
 
@@ -923,6 +924,16 @@ public class RedCrownedCraneEntity extends Animal implements FlyingAnimal {
     @Override
     public net.minecraft.sounds.SoundEvent getDeathSound() {
         return com.shioh.sengoku.registry.SoundRegistry.RED_CROWNED_CRANE_DEATH;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt) {
+            this.isResting = false;
+            this.restTimer = 0;
+        }
+        return hurt;
     }
 
     @Override

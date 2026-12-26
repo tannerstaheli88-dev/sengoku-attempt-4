@@ -65,16 +65,6 @@
                 "minCount": 4,
                 "maxCount": 4
             }, {
-                "type": "minecraft:hoglin",
-                "maxCount": 1,
-                "minCount": 1,
-                "weight": 3
-            }, {
-                "type": "minecraft:zoglin",
-                "maxCount": 1,
-                "minCount": 1,
-                "weight": 3
-            }, {
                 "type": "minecraft:witch",
                 "weight": 5,
                 "minCount": 1,

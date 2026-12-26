@@ -73,6 +73,7 @@ public class BanditMeleeAttackGoal extends Goal {
     @Override
     public void stop() {
         this.windupTicks = 0;
+        this.bandit.setArmRaised(false);
         LivingEntity target = this.bandit.getTarget();
         if (target == null || !target.isAlive()) {
             this.bandit.setAggressive(false);
@@ -92,12 +93,19 @@ public class BanditMeleeAttackGoal extends Goal {
         
         if (WeaponBlockGoal.isPoiseBroken(this.bandit)) {
             this.windupTicks = 0; // a posture break cancels the swing
+            this.bandit.setArmRaised(false);
             this.bandit.getNavigation().stop();
             return;
         }
 
         double distance = this.bandit.distanceTo(target);
         boolean canSeeTarget = this.bandit.getSensing().hasLineOfSight(target);
+
+        if (this.windupTicks == 0 && CombatTurns.mustWait(this.bandit, target)) {
+            this.ticksUntilNextAttack = Math.max(this.ticksUntilNextAttack - 1, 0);
+            CombatTurns.holdBack(this.bandit, target);
+            return;
+        }
 
         // start() only runs once, so restore this if something cleared it mid-fight.
         // Range-limited so it doesn't fight PatrolCautiousEngagementGoal at a distance.
@@ -127,8 +135,11 @@ public class BanditMeleeAttackGoal extends Goal {
             if (this.windupTicks == 0) {
                 this.performAttack(target);
             }
+            // Raise the arm only for the last few ticks before the hit
+            this.bandit.setArmRaised(this.windupTicks > 0 && this.windupTicks <= 6);
         } else if (distance <= 1.5D && canSeeTarget && this.ticksUntilNextAttack <= 0) {
             this.windupTicks = ATTACK_WINDUP_TICKS;
+            CombatTurns.swinging(this.bandit, target, ATTACK_WINDUP_TICKS);
             this.bandit.playWindupVoice();
         }
     }
@@ -139,5 +150,6 @@ public class BanditMeleeAttackGoal extends Goal {
             this.bandit.doHurtTarget(target);
         }
         this.ticksUntilNextAttack = 20; // 1 second cooldown
+        CombatTurns.endTurn(this.bandit, target);
     }
 }

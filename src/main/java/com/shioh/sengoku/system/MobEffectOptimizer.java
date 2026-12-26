@@ -38,15 +38,8 @@ public class MobEffectOptimizer {
     
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            tickCounter++;
-            
+            if (++tickCounter % CACHE_UPDATE_INTERVAL != 0) return;
             for (ServerLevel level : server.getAllLevels()) {
-                // Update cache every 5 ticks
-                if (tickCounter % CACHE_UPDATE_INTERVAL == 0) {
-                    updateEntityCache(level);
-                }
-                
-                // Apply effects smartly
                 applySmartEffects(level);
             }
         });
@@ -69,9 +62,8 @@ public class MobEffectOptimizer {
      * Apply effects only when needed - single pass through all entities
      */
     private static void applySmartEffects(ServerLevel level) {
-        List<LivingEntity> cached = entityCache.getOrDefault(level, Collections.emptyList());
-        
-        for (LivingEntity entity : cached) {
+        for (net.minecraft.world.entity.Entity candidate : level.getAllEntities()) {
+            if (!(candidate instanceof LivingEntity entity)) continue;
             // Pandas get Speed III (level 3)
             if (entity instanceof Panda) {
                 applyEffectIfNeeded(entity, MobEffects.MOVEMENT_SPEED, 40, 3);

@@ -179,7 +179,10 @@ public class FabricEventManager {
             } catch (Throwable ignored) {}
             if (entity instanceof Player player) {
                 boolean immediateWeaponGuard = hasImmediateWeaponGuard(player);
-                if (player.isBlocking() || immediateWeaponGuard) {
+                boolean holdingWeaponGuard = player.isUsingItem()
+                        && isWeaponBlockItem(player.getUseItem())
+                        && !PostureHandler.isGuardBroken(player);
+                if (player.isBlocking() || immediateWeaponGuard || holdingWeaponGuard) {
                     // If this damage source has no attacker (environmental damage like fire/lava/drowning/fall/starve),
                     // don't treat it as a blockable hit — let vanilla damage proceed.
                     if (source.getDirectEntity() == null && source.getEntity() == null) {
@@ -206,7 +209,7 @@ public class FabricEventManager {
                             try {
                                 int ticksUsing = 0;
                                 try { ticksUsing = player.getTicksUsingItem(); } catch (Throwable ignored) {}
-                                final int BASE_PERFECT_WINDOW = 3;
+                                final int BASE_PERFECT_WINDOW = 1;
                                 final int PERFECT_WINDOW = !isShield && isWeaponBlock
                                     ? PostureHandler.getPerfectParryWindowTicks(blockingItem, BASE_PERFECT_WINDOW)
                                     : BASE_PERFECT_WINDOW;
@@ -262,7 +265,7 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                                 net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(
                                                     livingAttacker.getX() - player.getX(), 0.0, livingAttacker.getZ() - player.getZ());
                                                 if (dir.length() > 1.0E-6) dir = dir.normalize(); else dir = new net.minecraft.world.phys.Vec3(0.0, 0.0, 0.0);
-                                                livingAttacker.setDeltaMovement(livingAttacker.getDeltaMovement().add(dir.scale(1.2)));
+                                                livingAttacker.setDeltaMovement(livingAttacker.getDeltaMovement().add(dir.scale(0.25)));
                                                 livingAttacker.hurtMarked = true;
                                                 try { livingAttacker.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 20, 4, false, false, true)); } catch (Throwable ignored) {}
                                             }
@@ -278,6 +281,11 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
 
                                     // Reward the perfect parry with a brief attack-speed boost for a counter-attack
                                     grantPerfectParryAttackSpeedBoost(player);
+
+                                    // Melee parries only, so arrows can't be farmed for food
+                                    if (!(source.getDirectEntity() instanceof net.minecraft.world.entity.projectile.Projectile)) {
+                                        player.getFoodData().eat(2, 0.0F); // 2 = one drumstick, 4 = two
+                                    }
 
                                     // Cancel vanilla damage on perfect parry
                                     return false;
@@ -309,21 +317,6 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                             PostureHandler.applyPartialParryPostureDamage(player, originalAmount * PARTIAL_PARRY_POSTURE_MULTIPLIER, attacker);
                                         } catch (Throwable ignored) {}
 
-                                        // Apply normal attacker pushback (same as regular block)
-                                        try {
-                                            double attackerPower = 0.0;
-                                            try {
-                                                var attr = attacker.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-                                                if (attr != null) attackerPower = attr.getValue();
-                                            } catch (Throwable ignored2) {}
-                                            double damageForScale = Math.max(originalAmount, attackerPower);
-                                            double attackerPushScale = Math.min(0.25 * damageForScale, 1.0);
-                                            net.minecraft.world.phys.Vec3 dir = new net.minecraft.world.phys.Vec3(
-                                                attacker.getX() - player.getX(), 0.0, attacker.getZ() - player.getZ()).normalize();
-                                            attacker.setDeltaMovement(attacker.getDeltaMovement().add(dir.scale(attackerPushScale)));
-                                            attacker.hurtMarked = true;
-                                        } catch (Throwable ignored) {}
-
                                         // Cancel vanilla damage
                                         return false;
                                     }
@@ -349,8 +342,6 @@ serverLevel.sendParticles(com.shioh.sengoku.registry.ParticleRegistry.BLOCK_PART
                                     0.0, // horizontal only
                                     attacker.getZ() - player.getZ()
                                 ).normalize();
-                                attacker.setDeltaMovement(attacker.getDeltaMovement().add(dir.scale(attackerPushScale)));
-                                attacker.hurtMarked = true;
                             } catch (Throwable ignored) {}
                         }
                         // Also apply a knockback to the player when they successfully block.                        // Scale the push magnitude with the incoming damage so heavier blows

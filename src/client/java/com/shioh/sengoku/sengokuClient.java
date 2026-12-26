@@ -898,6 +898,7 @@ com.shioh.sengoku.particle.FireflyParticleSpawner.init();
         HudRenderCallback.EVENT.register((guiGraphics, tickDelta) -> renderYukiOnnaStalkOverlay(guiGraphics));
         HudRenderCallback.EVENT.register((guiGraphics, tickDelta) -> renderConcealOverlay(guiGraphics));
         HudRenderCallback.EVENT.register((guiGraphics, tickDelta) -> renderPoiseMeter(guiGraphics));
+        com.shioh.sengoku.client.render.MobPostureBarRenderer.init();
 
         // Tint warm water brighter via block color provider (affects rendered water quads)
         ColorProviderRegistry.BLOCK.register((state, view, pos, tintIndex) -> {

@@ -114,6 +114,8 @@ public class sengokuFabric implements ModInitializer {
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.PlayerPoisePayload.TYPE, com.shioh.sengoku.network.PlayerPoisePayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
+                .register(com.shioh.sengoku.network.MobPosturePayload.TYPE, com.shioh.sengoku.network.MobPosturePayload.CODEC);
+            net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.DebugTogglePayload.TYPE, com.shioh.sengoku.network.DebugTogglePayload.CODEC);
             net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C()
                 .register(com.shioh.sengoku.network.DebugDataPayload.TYPE, com.shioh.sengoku.network.DebugDataPayload.CODEC);
@@ -393,6 +395,7 @@ public class sengokuFabric implements ModInitializer {
             try {
                 if (!level.dimensionType().natural()) return;
                 if (level.isRaining() || level.isThundering()) return;
+                if (level.getGameTime() % 100L != 0L) return;
                 // Remove any existing Yuki Onna instances when weather is clear
                 // Scan around each player and clear nearby Yuki Onna within 256 blocks
                 level.players().forEach(p -> {

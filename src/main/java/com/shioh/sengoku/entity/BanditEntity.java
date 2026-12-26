@@ -45,10 +45,25 @@ public class BanditEntity extends AbstractIllager implements RangedAttackMob, co
                     net.minecraft.network.syncher.EntityDataSerializers.INT);
     private com.shioh.sengoku.bounty.BountyTarget sengoku$bounty;
 
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> DATA_ARM_RAISED =
+            net.minecraft.network.syncher.SynchedEntityData.defineId(BanditEntity.class,
+                    net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
+
+    public void setArmRaised(boolean raised) {
+        this.entityData.set(DATA_ARM_RAISED, raised);
+    }
+
+    // The client only uses this for the arm pose; the server keeps the normal aggro flag
+    @Override
+    public boolean isAggressive() {
+        return this.level().isClientSide ? this.entityData.get(DATA_ARM_RAISED) : super.isAggressive();
+    }
+
     @Override
     protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(DATA_BOUNTY_TEXTURE, 0);
+        builder.define(DATA_ARM_RAISED, false);
     }
 
     /** Call after finalizeSpawn so it overrides the normal gear. */

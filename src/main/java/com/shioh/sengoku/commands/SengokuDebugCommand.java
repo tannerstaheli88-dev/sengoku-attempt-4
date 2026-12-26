@@ -145,7 +145,7 @@ public class SengokuDebugCommand {
                 if (blocking) {
                     net.minecraft.world.item.ItemStack blockingItem = player.getUseItem();
                     if (blockingItem == null || blockingItem.isEmpty()) blockingItem = player.getMainHandItem();
-                    final int BASE_PERFECT_WINDOW = 3;
+                    final int BASE_PERFECT_WINDOW = 1;
                     int perfectWindow = PostureHandler.getPerfectParryWindowTicks(blockingItem, BASE_PERFECT_WINDOW);
                     int ticksUsing = 0;
                     try { ticksUsing = player.getTicksUsingItem(); } catch (Throwable ignored) {}
